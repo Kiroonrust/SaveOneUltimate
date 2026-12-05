@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save One — Her Music Edition 🎵</title>
+<style>
+  :root {
+    --bg: #12121c;
+    --panel: #1c1c2c;
+    --card: #262640;
+    --accent: #7c5cff;
+    --accent-soft: rgba(124, 92, 255, .18);
+    --text: #efeff7;
+    --muted: #9a9ab5;
+    --danger: #ff5c7a;
+    --ok: #3ecf8e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  header { text-align: center; padding: 36px 16px 10px; }
+  header h1 {
+    font-size: 2rem; letter-spacing: .5px;
+    background: linear-gradient(90deg, #7c5cff, #b89aff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .hidden { display: none !important; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid #2c2c46;
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .panel h2 { font-size: 1.2rem; margin-bottom: 6px; }
+  .hint { color: var(--muted); font-size: .88rem; margin-bottom: 14px; line-height: 1.55; }
+  .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  button.primary {
+    background: var(--accent); border: none; color: #fff;
+    padding: 11px 22px; border-radius: 10px; font-size: 1rem; cursor: pointer;
+    transition: transform .1s, opacity .2s;
+  }
+  button.primary:hover { opacity: .9; }
+  button.primary:active { transform: scale(.97); }
+  button.secondary {
+    background: transparent; border: 1px solid #45456a; color: var(--text);
+    padding: 11px 18px; border-radius: 10px; font-size: .95rem; cursor: pointer;
+  }
+  button.secondary:hover { border-color: var(--accent); }
+  #loadMsg { text-align: center; color: var(--muted); padding: 40px 0; font-size: 1.05rem; }
+  #loadMsg.err { color: var(--danger); }
+
+  /* setup */
+  .years-list { display: flex; gap: 10px; flex-wrap: wrap; }
+  .year-toggle {
+    padding: 9px 18px; border-radius: 999px; border: 1px solid #45456a;
+    background: var(--card); color: var(--muted); cursor: pointer;
+    font-size: .95rem; transition: all .15s; user-select: none;
+  }
+  .year-toggle.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  #setupCount { color: var(--muted); font-size: .92rem; margin: 18px 0 0; text-align: center; }
+
+  /* battle */
+  .stage-banner {
+    text-align: center; margin-bottom: 6px;
+    font-size: 1.15rem; font-weight: 700; color: #c9b8ff; letter-spacing: 1px;
+  }
+  .stage-banner.final { color: #ffb84d; font-size: 1.35rem; }
+  .game-status { text-align: center; margin-bottom: 18px; color: var(--muted); font-size: .95rem; }
+  .arena {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    position: relative;
+  }
+  .arena.many {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 12px;
+  }
+  .arena.many .vs { display: none !important; }
+  @media (max-width: 640px) { .arena:not(.many) { grid-template-columns: 1fr; } }
+  .song-card {
+    background: linear-gradient(160deg, var(--card), #1d1d33);
+    border: 2px solid #3a3a5e; border-radius: 18px;
+    padding: 34px 24px; text-align: center; cursor: pointer;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    animation: popIn .45s ease both;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    justify-content: center; min-height: 240px;
+  }
+  .song-card.compact {
+    padding: 16px 10px; min-height: 150px; border-radius: 12px; gap: 6px;
+    animation: popIn .3s ease both;
+  }
+  .song-card.compact .title { font-size: 1rem; }
+  .song-card.compact .artist { font-size: .82rem; }
+  .song-card.compact .listen { margin-top: 4px; padding: 4px 10px; font-size: .72rem; }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(14px) scale(.96); }
+    to   { opacity: 1; transform: none; }
+  }
+  .song-card:hover {
+    border-color: var(--accent); transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(124, 92, 255, .25);
+  }
+  .song-card .yr {
+    font-size: .78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  .song-card .title { font-size: 1.45rem; font-weight: 700; line-height: 1.3; }
+  .song-card .artist { color: var(--muted); font-size: 1.05rem; }
+  .song-card .listen {
+    margin-top: 8px; color: #c9b8ff; font-size: .88rem; text-decoration: none;
+    border: 1px solid #4a3f7a; padding: 6px 14px; border-radius: 999px;
+    transition: background .2s;
+  }
+  .song-card .listen:hover { background: var(--accent-soft); }
+  .song-card .kbd-hint { color: #5a5a80; font-size: .75rem; margin-top: 4px; }
+  .vs {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 2; background: var(--accent); color: #fff; font-weight: 800;
+    padding: 8px 16px; border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.4); display: none;
+  }
+  @media (min-width: 641px) { .arena:not(.many) .vs { display: block; } }
+  .game-controls { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .progress-bar {
+    height: 6px; background: #2a2a44; border-radius: 99px;
+    margin: 0 auto 26px; max-width: 420px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #7c5cff, #b89aff);
+    border-radius: 99px; transition: width .4s ease;
+  }
+
+  /* interstitial */
+  .interstitial { text-align: center; padding: 40px 20px; animation: popIn .4s ease both; }
+  .interstitial .big { font-size: 2rem; margin-top: 10px; }
+  .interstitial .sub { color: var(--muted); margin-top: 8px; font-size: 1.05rem; }
+  .champ-card {
+    display: inline-block; margin-top: 24px;
+    background: linear-gradient(160deg, #2a2148, #3a2d66);
+    border: 2px solid var(--accent); border-radius: 18px;
+    padding: 28px 40px;
+  }
+  .champ-card .t { font-size: 1.5rem; font-weight: 700; }
+  .champ-card .a { color: var(--muted); margin-top: 4px; }
+  .champ-card .y { font-size: .8rem; letter-spacing: 2px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+
+  /* winner */
+  .winner-box {
+    text-align: center;
+    background: linear-gradient(170deg, var(--card), #241b45);
+    border: 2px solid var(--accent); border-radius: 22px;
+    padding: 50px 26px; animation: popIn .5s ease both;
+  }
+  .trophy { font-size: 4rem; animation: bounce 1.6s infinite alternate ease-in-out; display: inline-block; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+  .winner-title { font-size: 2.1rem; margin-top: 12px; }
+  .winner-artist { color: var(--muted); font-size: 1.2rem; margin-top: 4px; }
+  .road { margin-top: 30px; color: var(--muted); font-size: .92rem; line-height: 1.9; text-align: left; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .road span { color: var(--text); }
+  .road b { color: #c9b8ff; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎵 Save One — Her Music Edition</h1>
+  <p>Pick one survivor per year. Then the survivors deathmatch for the crown.</p>
+</header>
+
+<div class="wrap">
+  <div id="loadMsg">Loading songs.json…</div>
+
+  <!-- ============ SETUP ============ -->
+  <section id="setupPanel" class="panel hidden">
+    <h2>🎬 Choose the years to battle</h2>
+    <p class="hint">Each selected year shows its full lineup — you pick its one survivor. Every year's survivor then goes to the final deathmatch.</p>
+    <div class="years-list" id="yearsList"></div>
+    <p id="setupCount"></p>
+    <div class="btn-row">
+      <button class="primary" onclick="startRun()">▶ Start</button>
+      <button class="secondary" onclick="selectAllYears(true)">Select all</button>
+      <button class="secondary" onclick="selectAllYears(false)">Deselect all</button>
+    </div>
+  </section>
+
+  <!-- ============ INTERSTITIAL ============ -->
+  <section id="interstitial" class="interstitial hidden"></section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="battlePanel" class="hidden">
+    <div class="stage-banner" id="stageBanner"></div>
+    <div class="game-status" id="statusLine"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="arena" id="arena"><div class="vs">VS</div></div>
+    <div class="game-controls">
+      <button class="secondary" onclick="undoPick()">↩ Undo (U)</button>
+      <button class="secondary" onclick="backToSetup()">✕ Quit</button>
+    </div>
+  </section>
+
+  <!-- ============ GRAND WINNER ============ -->
+  <section id="winnerPanel" class="hidden"></section>
+</div>
+
+<script>
+/* ================= LOAD DATA ================= */
+let yearsData = {};   // { "2021": [ {title, artist, link} ] }
+
+async function loadData() {
+  const msg = document.getElementById("loadMsg");
+  try {
+    const res = await fetch("songs.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const raw = await res.json();
+    for (const [year, list] of Object.entries(raw)) {
+      if (!Array.isArray(list) || !list.length) continue;
+      yearsData[year] = list.map(s => ({
+        year, title: s.title, artist: s.artist || "", link: s.link || ""
+      }));
+    }
+    if (!Object.keys(yearsData).length) throw new Error("no songs found in file");
+    msg.classList.add("hidden");
+    showSetup();
+  } catch (e) {
+    msg.classList.add("err");
+    msg.textContent = "⚠ Could not load songs.json (" + e.message + "). " +
+      "Make sure the file sits next to index.html and you're viewing the page over http(s) — not by double-clicking the file.";
+  }
+}
+
+/* ================= RUN STATE ================= */
+const FINAL = "__FINAL__";
+let selectedYears = new Set();
+let stages = [];        // selected years; final = stageIndex === stages.length
+let stageIndex = 0;
+let pools = {};         // stage -> alive songs
+let history = [];       // {type:"elim"|"elimAll"|"complete", stage, ...}
+let yearChampions = {}; // year -> song
+let currentPair = [];   // duel pair (final)
+let selectionList = []; // full shuffled lineup (year stage)
+
+function currentStage() { return stageIndex >= stages.length ? FINAL : stages[stageIndex]; }
+
+function allYears() { return Object.keys(yearsData).sort((a, b) => a - b); }
+
+/* ================= SETUP ================= */
+function showSetup() {
+  ["battlePanel", "winnerPanel", "interstitial"].forEach(id =>
+    document.getElementById(id).classList.add("hidden"));
+  document.getElementById("setupPanel").classList.remove("hidden");
+  const list = document.getElementById("yearsList");
+  const yrs = allYears();
+  for (const y of yrs) if (!selectedYears.has(y)) selectedYears.add(y);
+  for (const y of [...selectedYears]) if (!yrs.includes(y)) selectedYears.delete(y);
+  list.innerHTML = "";
+  for (const y of yrs) {
+    const count = yearsData[y].length;
+    const btn = document.createElement("button");
+    btn.className = "year-toggle" + (selectedYears.has(y) ? " on" : "");
+    btn.textContent = `${y} (${count})`;
+    btn.onclick = () => {
+      selectedYears.has(y) ? selectedYears.delete(y) : selectedYears.add(y);
+      btn.classList.toggle("on");
+      updateSetupCount();
+    };
+    list.appendChild(btn);
+  }
+  updateSetupCount();
+}
+
+function updateSetupCount() {
+  const n = allYears().filter(y => selectedYears.has(y))
+                      .reduce((t, y) => t + yearsData[y].length, 0);
+  document.getElementById("setupCount").textContent =
+    n ? `${n} songs in the arena.` : "Nothing selected — pick at least one year.";
+}
+function selectAllYears(on) {
+  selectedYears = new Set(on ? allYears() : []);
+  showSetup();
+}
+
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ================= RUN ================= */
+function startRun() {
+  stages = allYears().filter(y => selectedYears.has(y)).slice();
+  if (!stages.length) return;
+  pools = {};
+  history = [];
+  yearChampions = {};
+  stageIndex = 0;
+  for (const y of stages) pools[y] = shuffled(yearsData[y]);
+  document.getElementById("setupPanel").classList.add("hidden");
+  beginStage();
+}
+
+function beginStage() {
+  const stage = currentStage();
+  if (stage === FINAL) {
+    const champs = stages.filter(y => yearChampions[y]).map(y => yearChampions[y]);
+    if (champs.length < 2) return showGrandWinner(champs[0] || null);
+    pools[FINAL] = shuffled(champs);
+    showInterstitial(`
+      <div class="big">🔥 THE DEATHMATCH</div>
+      <div class="sub">Every year's survivor is here. Head-to-head until only one song walks away.</div>`,
+      "Enter the arena");
+  } else {
+    showInterstitial(`
+      <div class="big">💿 ${stage}</div>
+      <div class="sub">${pools[stage].length} songs. You'll pick the one survivor of this year.</div>`,
+      pools[stage].length > 1 ? "Show the lineup" : "Continue");
+  }
+}
+
+function showInterstitial(html, btnText) {
+  document.getElementById("battlePanel").classList.add("hidden");
+  document.getElementById("winnerPanel").classList.add("hidden");
+  const box = document.getElementById("interstitial");
+  box.classList.remove("hidden");
+  const stage = currentStage();
+  const champ = stage !== FINAL && pools[stage].length === 1 ? pools[stage][0] : null;
+  let extra = "";
+  if (champ) {
+    extra = `<div class="champ-card">
+      <div class="y">AUTO-SURVIVOR — ONLY SONG OF ${stage}</div>
+      <div class="t">${escapeHtml(champ.title)}</div>
+      <div class="a">${escapeHtml(champ.artist)}</div></div>`;
+  }
+  box.innerHTML = html + extra + `
+    <div class="btn-row">
+      <button class="primary" onclick="enterBattle()">▶ ${btnText}</button>
+      <button class="secondary" onclick="backToSetup()">⚙ Change years</button>
+    </div>`;
+}
+
+function enterBattle() {
+  document.getElementById("interstitial").classList.add("hidden");
+  document.getElementById("battlePanel").classList.remove("hidden");
+  nextRound();
+}
+
+function nextRound() {
+  const stage = currentStage();
+  const pool = pools[stage];
+  const isFinal = stage === FINAL;
+
+  if (pool.length <= 1) {
+    if (isFinal) return showGrandWinner(pool[0] || null);
+    const champ = pool[0];
+    yearChampions[stage] = champ;
+    history.push({ type: "complete", stage, champion: champ });
+    stageIndex++;
+    showChampionScreen(stage, champ);
+    return;
+  }
+
+  const arena = document.getElementById("arena");
+  arena.querySelectorAll(".song-card").forEach(c => c.remove());
+  arena.classList.toggle("many", !isFinal);
+
+  const banner = document.getElementById("stageBanner");
+  banner.classList.toggle("final", isFinal);
+  banner.textContent = isFinal ? "🏆 GRAND FINAL — DEATHMATCH" : "💿 " + stage;
+
+  const elims = history.filter(h => h.stage === stage && (h.type === "elim" || h.type === "elimAll"))
+                       .reduce((t, h) => t + (h.type === "elimAll" ? h.lost.length : 1), 0);
+  const totalStart = isFinal
+    ? Object.values(yearChampions).filter(c =>
+        history.some(h => h.stage === FINAL && h.type === "elim" && h.song === c) || pool.includes(c)
+      ).length
+    : yearsData[stage].length;
+
+  if (isFinal) {
+    currentPair = shuffled(pool).slice(0, 2);
+    currentPair.forEach((s, idx) => arena.appendChild(makeCard(s, idx, false)));
+    document.getElementById("statusLine").textContent =
+      `${elims} eliminated · ${pool.length} remain — save one!`;
+  } else {
+    selectionList = shuffled(pool);
+    selectionList.forEach((s, idx) => arena.appendChild(makeCard(s, idx, true)));
+    document.getElementById("statusLine").textContent =
+      `Listen, compare, and click the ONE song that survives ${stage} (${pool.length} songs).`;
+  }
+  document.getElementById("progressFill").style.width =
+    (100 * Math.min(elims, totalStart - 1) / Math.max(totalStart - 1, 1)) + "%";
+}
+
+function makeCard(song, idx, compact) {
+  const card = document.createElement("div");
+  card.className = "song-card" + (compact ? " compact" : "");
+  const t = document.createElement("div"); t.className = "title"; t.textContent = song.title;
+  const a = document.createElement("div"); a.className = "artist"; a.textContent = song.artist;
+  card.append(t, a);
+  if (!compact) {
+    const yr = document.createElement("div"); yr.className = "yr"; yr.textContent = song.year;
+    card.prepend(yr);
+  }
+  if (song.link) {
+    const l = document.createElement("a");
+    l.className = "listen"; l.href = song.link; l.target = "_blank"; l.rel = "noopener";
+    l.textContent = "🔊 Listen";
+    l.onclick = e => e.stopPropagation();
+    card.appendChild(l);
+  }
+  if (!compact) {
+    const kbd = document.createElement("div"); kbd.className = "kbd-hint";
+    kbd.textContent = `[${idx === 0 ? "1" : "2"}] click to save`;
+    card.appendChild(kbd);
+  }
+  card.onclick = () => compact ? pickYear(idx) : pick(idx);
+  return card;
+}
+
+/* year stage: one click crowns the survivor, everyone else is out */
+function pickYear(idx) {
+  const stage = currentStage();
+  const keeper = selectionList[idx];
+  const lost = selectionList.filter((s, i) => i !== idx);
+  pools[stage] = [keeper];
+  history.push({ type: "elimAll", stage, keeper, lost });
+  nextRound();
+}
+
+/* final stage: classic duel */
+function pick(idx) {
+  const stage = currentStage();
+  if (stage !== FINAL || currentPair.length < 2) return;
+  const loser = currentPair[1 - idx];
+  pools[stage] = pools[stage].filter(s => s !== loser);
+  history.push({ type: "elim", stage, song: loser });
+  nextRound();
+}
+
+function showChampionScreen(stage, champ) {
+  const isLast = stageIndex >= stages.length;
+  const box = document.getElementById("interstitial");
+  document.getElementById("battlePanel").classList.add("hidden");
+  document.getElementById("winnerPanel").classList.add("hidden");
+  box.classList.remove("hidden");
+  box.innerHTML = `
+    <div class="big">🥇 SURVIVOR OF ${stage}</div>
+    <div class="champ-card">
+      <div class="y">YEAR ${stage} CHAMPION</div>
+      <div class="t">${escapeHtml(champ.title)}</div>
+      <div class="a">${escapeHtml(champ.artist)}</div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" onclick="${isLast ? "enterFinal()" : "beginStage()"}">
+        ▶ ${isLast ? "To the deathmatch" : "Next year"}
+      </button>
+      <button class="secondary" onclick="undoPick()">↩ Undo pick (U)</button>
+    </div>`;
+}
+
+function enterFinal() { beginStage(); }
+
+function undoPick() {
+  if (!history.length) return;
+  const ev = history.pop();
+
+  if (ev.type === "elim") {                    // final duel undone
+    pools[ev.stage].push(ev.song);
+    stageIndex = stages.length;                // final lives past the last year slot
+    gotoBattle();
+  } else if (ev.type === "elimAll") {          // year pick undone → full grid again
+    pools[ev.stage] = [ev.keeper, ...ev.lost];
+    stageIndex = stages.indexOf(ev.stage);
+    gotoBattle();
+  } else if (ev.type === "complete") {         // crowned year reopened
+    if (ev.stage === FINAL) {
+      pools[FINAL].push(ev.champion);
+      stageIndex = stages.length;
+      gotoBattle();
+    } else {
+      delete yearChampions[ev.stage];
+      pools[ev.stage].push(ev.champion);
+      if (pools[FINAL]) pools[FINAL] = pools[FINAL].filter(s => s !== ev.champion);
+      stageIndex = stages.indexOf(ev.stage);
+      gotoBattle();
+    }
+  }
+}
+
+function gotoBattle() {
+  document.getElementById("interstitial").classList.add("hidden");
+  document.getElementById("winnerPanel").classList.add("hidden");
+  document.getElementById("battlePanel").classList.remove("hidden");
+  nextRound();
+}
+
+function backToSetup() { showSetup(); }
+
+/* ================= GRAND WINNER ================= */
+function showGrandWinner(w) {
+  document.getElementById("battlePanel").classList.add("hidden");
+  document.getElementById("interstitial").classList.add("hidden");
+  const panel = document.getElementById("winnerPanel");
+  panel.classList.remove("hidden");
+
+  const finalsElims = history.filter(h => h.stage === FINAL && h.type === "elim")
+                             .map(h => h.song).reverse();
+  const roadRows = stages.filter(y => yearChampions[y]).map(y => {
+    const c = yearChampions[y];
+    return `<b>${y}</b> → <span>${escapeHtml(c.title)}</span> — ${escapeHtml(c.artist)}`;
+  }).join("<br>");
+
+  panel.innerHTML = w ? `
+    <div class="winner-box">
+      <div class="trophy">🏆</div>
+      <div class="winner-title">${escapeHtml(w.title)}</div>
+      <div class="winner-artist">${escapeHtml(w.artist)} · ${w.year}</div>
+      ${w.link ? `<a class="listen" style="display:inline-block;margin-top:16px;text-decoration:none;border:1px solid #4a3f7a;color:#c9b8ff;padding:10px 22px;border-radius:999px" href="${escapeAttr(w.link)}" target="_blank" rel="noopener">🔊 Play the winner</a>` : ""}
+      <div class="road">
+        <b>Road to the crown:</b><br>${roadRows}<br>
+        <b>Final showdown eliminated:</b><br>
+        ${finalsElims.map(s => `<span>${escapeHtml(s.title)}</span> (${s.year})`).join(" · ") || "—"}
+      </div>
+      <div class="btn-row" style="justify-content:center;margin-top:28px">
+        <button class="primary" onclick="undoPick()">↩ Undo last duel (U)</button>
+        <button class="secondary" onclick="startRun()">🔁 Run it again</button>
+        <button class="secondary" onclick="backToSetup()">⚙ Change years</button>
+      </div>
+    </div>`
+  : `<div class="winner-box"><div class="winner-title">No winner possible</div>
+     <div class="btn-row" style="justify-content:center;margin-top:20px">
+     <button class="secondary" onclick="backToSetup()">⚙ Back to setup</button></div></div>`;
+}
+
+/* ================= KEYBOARD (final duels only) ================= */
+document.addEventListener("keydown", e => {
+  if (document.getElementById("battlePanel").classList.contains("hidden")) return;
+  const stage = currentStage();
+  if (stage !== FINAL) {
+    if (e.key.toLowerCase() === "u") undoPick();
+    return;
+  }
+  if (e.key === "1") pick(0);
+  else if (e.key === "2") pick(1);
+  else if (e.key.toLowerCase() === "u") undoPick();
+});
+
+/* ================= UTIL ================= */
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+loadData();
+</script>
+</body>
+</html>
