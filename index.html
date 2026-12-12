@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Save One Song — Ultimate Edition 🎵</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Save One — Her Music Edition 🎵</title>
 <style>
   :root {
     --bg: #12121c;
@@ -217,7 +220,10 @@ let yearsData = {};   // { "2021": [ {title, artist, link} ] }
 async function loadData() {
   const msg = document.getElementById("loadMsg");
   try {
-    const res = await fetch("songs.json");
+    // Cache-busting: unique URL on every load so the browser always
+    // re-downloads songs.json after you update it on GitHub.
+    const url = "songs.json?ts=" + Date.now();
+    const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const raw = await res.json();
     for (const [year, list] of Object.entries(raw)) {
@@ -251,90 +257,105 @@ function currentStage() { return stageIndex >= stages.length ? FINAL : stages[st
 
 function allYears() { return Object.keys(yearsData).sort((a, b) => a - b); }
 
-/* ================= ITUNES PREVIEWS + AUTOPLAY =================
-   One shared <audio> player. Songs revealed in a round are queued and
-   played ONE AT A TIME (never overlapped). Each card also gets a
-   replay button to re-hear its extract on demand. */
-const previewCache = {};   // "title|artist" -> previewUrl (or null = not found)
-const audioEl = new Audio();
-let playQueue = [];        // songs waiting to be played
-let currentSong = null;    // song object currently playing
-let seqTimer = null;
+/* ================= ITUNES PREVIEWS + AUTOPLAY (one at a time) ================= */
+const previewCache = {};       // "title|artist" -> {preview, trackUrl}
+const previewPending = {};     // in-flight JSONP requests
+const audioEl = new Audio();   // single global player -> never two songs at once
+let playQueue = [];            // songs waiting to be played
+let queueActive = false;       // is the queue currently draining?
+let currentPreviewSong = null; // song currently playing
 
 function fetchPreview(song) {
   const key = song.title + "|" + song.artist;
-  if (key in previewCache) return Promise.resolve(previewCache[key]);
+  if (previewCache[key]) return Promise.resolve(previewCache[key]);
+  if (previewPending[key]) return previewPending[key];
 
-  return new Promise(resolve => {
-    const cbName = "itCb" + Math.random().toString(36).slice(2);
+  previewPending[key] = new Promise(resolve => {
+    const cbName = "itCb_" + Math.random().toString(36).slice(2);
     const script = document.createElement("script");
-    window[cbName] = data => {
+    const done = data => {
       delete window[cbName];
       script.remove();
+      delete previewPending[key];
       const r = data && data.results && data.results[0];
-      const url = r && r.previewUrl ? r.previewUrl : null;
-      // bonus: backfill the Listen link if none was set in songs.json
-      if (!song.link && r && r.trackViewUrl) song.link = r.trackViewUrl;
-      previewCache[key] = url;
-      resolve(url);
+      const info = {
+        preview: (r && r.previewUrl) || null,
+        trackUrl: (r && r.trackViewUrl) || null
+      };
+      previewCache[key] = info;
+      // Bonus: fill the song's link so the "Listen" button works everywhere.
+      if (info.trackUrl && !song.link) song.link = info.trackUrl;
+      resolve(info);
     };
+    window[cbName] = done;
     const term = encodeURIComponent((song.title + " " + song.artist).trim());
-    script.src = "https://itunes.apple.com/search?term=" + term +
-                 "&entity=song&limit=1&callback=" + cbName;
-    script.onerror = () => { delete window[cbName]; script.remove(); resolve(null); };
+    script.src = "https://itunes.apple.com/search?term=" + term + "&entity=song&limit=1&callback=" + cbName;
+    script.onerror = () => done(null);
     document.body.appendChild(script);
   });
+  return previewPending[key];
+}
+
+async function playSongPreview(song) {
+  try {
+    const info = await fetchPreview(song);
+    if (!info || !info.preview) { nextInQueue(); return; }
+    currentPreviewSong = song;
+    audioEl.src = info.preview;
+    await audioEl.play().catch(() => { /* autoplay blocked until first interaction */ });
+  } catch (e) { nextInQueue(); }
+}
+
+function nextInQueue() {
+  currentPreviewSong = null;
+  if (!playQueue.length) { queueActive = false; return; }
+  const next = playQueue.shift();
+  playSongPreview(next);
+}
+
+// Add songs to the queue; they play strictly one after another.
+function queuePreviews(songs) {
+  playQueue = playQueue.concat(songs);
+  if (!queueActive) {
+    queueActive = true;
+    playSongPreview(playQueue.shift());
+  }
+}
+
+// Replay button: interrupts the queue, replays this extract, then resumes the queue.
+function replayPreview(song, btn) {
+  stopPreview();
+  const wasQueued = playQueue.length > 0;
+  playQueue = playQueue.filter(s => s !== song);
+  if (!wasQueued && !queueActive) queueActive = true;
+  playSongPreview(song).then(() => {
+    if (!audioEl.paused || currentPreviewSong === song) {
+      audioEl.addEventListener("ended", () => { nextInQueue(); }, { once: true });
+    }
+  });
+  if (btn) {
+    btn.textContent = "⏳ …";
+    setTimeout(() => { btn.textContent = "🔁"; }, 800);
+  }
 }
 
 function stopPreview() {
-  clearTimeout(seqTimer);
-  playQueue = [];
-  currentSong = null;
   audioEl.pause();
+  audioEl.currentTime = 0;
+  currentPreviewSong = null;
 }
 
-function enqueuePlayback(songs) {
-  playQueue = playQueue.concat(songs);
-  playNextInQueue();
-}
-
-function playNextInQueue() {
-  clearTimeout(seqTimer);
-  if (!playQueue.length) { currentSong = null; return; }
-  playSongPreview(playQueue.shift());
-}
-
-function playSongPreview(song) {
-  currentSong = song;
-  fetchPreview(song).then(url => {
-    if (!url || currentSong !== song) {
-      // no preview found (or superseded) → move on to the next song
-      if (currentSong === song) seqTimer = setTimeout(playNextInQueue, 500);
-      return;
-    }
-    audioEl.src = url;
-    audioEl.play().catch(() => { /* autoplay blocked before user interaction */ });
-  });
-}
-
-// when a preview finishes (or a replay finishes), continue the queue
-audioEl.addEventListener("ended", () => {
-  seqTimer = setTimeout(playNextInQueue, 400);
-});
-
-// manual replay from a card: interrupt whatever plays, play this song,
-// then the queue resumes automatically when it ends
-function replaySong(song) {
-  clearTimeout(seqTimer);
-  playSongPreview(song);
-}
+// When an extract ends naturally, start the next one in the queue.
+audioEl.addEventListener("ended", () => nextInQueue());
 
 /* ================= SETUP ================= */
 function showSetup() {
+  stopPreview();
+  playQueue = [];
+  queueActive = false;
   ["battlePanel", "winnerPanel", "interstitial"].forEach(id =>
     document.getElementById(id).classList.add("hidden"));
   document.getElementById("setupPanel").classList.remove("hidden");
-  stopPreview();
   const list = document.getElementById("yearsList");
   const yrs = allYears();
   for (const y of yrs) if (!selectedYears.has(y)) selectedYears.add(y);
@@ -389,8 +410,10 @@ function startRun() {
 }
 
 function beginStage() {
-  const stage = currentStage();
   stopPreview();
+  playQueue = [];
+  queueActive = false;
+  const stage = currentStage();
   if (stage === FINAL) {
     const champs = stages.filter(y => yearChampions[y]).map(y => yearChampions[y]);
     if (champs.length < 2) return showGrandWinner(champs[0] || null);
@@ -449,8 +472,6 @@ function nextRound() {
     return;
   }
 
-  stopPreview(); // never let a previous round's audio keep playing
-
   const arena = document.getElementById("arena");
   arena.querySelectorAll(".song-card").forEach(c => c.remove());
   arena.classList.toggle("many", !isFinal);
@@ -467,25 +488,23 @@ function nextRound() {
       ).length
     : yearsData[stage].length;
 
-  let revealedSongs = [];
   if (isFinal) {
     currentPair = shuffled(pool).slice(0, 2);
     currentPair.forEach((s, idx) => arena.appendChild(makeCard(s, idx, false)));
     document.getElementById("statusLine").textContent =
       `${elims} eliminated · ${pool.length} remain — save one!`;
-    revealedSongs = currentPair;
   } else {
     selectionList = shuffled(pool);
     selectionList.forEach((s, idx) => arena.appendChild(makeCard(s, idx, true)));
     document.getElementById("statusLine").textContent =
       `Listen, compare, and click the ONE song that survives ${stage} (${pool.length} songs).`;
-    revealedSongs = selectionList.slice();
   }
   document.getElementById("progressFill").style.width =
     (100 * Math.min(elims, totalStart - 1) / Math.max(totalStart - 1, 1)) + "%";
 
-  // 🎧 autoplay: the revealed songs play one after the other
-  enqueuePlayback(revealedSongs);
+  // Autoplay: queue every revealed song; they play one at a time.
+  if (isFinal) queuePreviews(currentPair.slice());
+  else queuePreviews(selectionList.slice());
 }
 
 function makeCard(song, idx, compact) {
@@ -498,17 +517,16 @@ function makeCard(song, idx, compact) {
     const yr = document.createElement("div"); yr.className = "yr"; yr.textContent = song.year;
     card.prepend(yr);
   }
-  // replay button: hear this song's extract again on demand
-  const rp = document.createElement("button");
-  rp.className = "listen replay";
-  rp.type = "button";
-  rp.textContent = "▶ Replay";
-  rp.onclick = e => { e.stopPropagation(); replaySong(song); };
-  card.appendChild(rp);
+  // Replay button: re-listen to this song's 30s extract.
+  const rep = document.createElement("button");
+  rep.className = "listen";
+  rep.textContent = "🔁 Replay";
+  rep.onclick = e => { e.stopPropagation(); replayPreview(song, rep); };
+  card.appendChild(rep);
   if (song.link) {
     const l = document.createElement("a");
     l.className = "listen"; l.href = song.link; l.target = "_blank"; l.rel = "noopener";
-    l.textContent = "🔊 Full song";
+    l.textContent = "🔊 Listen";
     l.onclick = e => e.stopPropagation();
     card.appendChild(l);
   }
@@ -523,6 +541,9 @@ function makeCard(song, idx, compact) {
 
 /* year stage: one click crowns the survivor, everyone else is out */
 function pickYear(idx) {
+  stopPreview();
+  playQueue = [];
+  queueActive = false;
   const stage = currentStage();
   const keeper = selectionList[idx];
   const lost = selectionList.filter((s, i) => i !== idx);
@@ -535,6 +556,9 @@ function pickYear(idx) {
 function pick(idx) {
   const stage = currentStage();
   if (stage !== FINAL || currentPair.length < 2) return;
+  stopPreview();
+  playQueue = [];
+  queueActive = false;
   const loser = currentPair[1 - idx];
   pools[stage] = pools[stage].filter(s => s !== loser);
   history.push({ type: "elim", stage, song: loser });
@@ -543,7 +567,6 @@ function pick(idx) {
 
 function showChampionScreen(stage, champ) {
   const isLast = stageIndex >= stages.length;
-  stopPreview();
   const box = document.getElementById("interstitial");
   document.getElementById("battlePanel").classList.add("hidden");
   document.getElementById("winnerPanel").classList.add("hidden");
@@ -561,13 +584,16 @@ function showChampionScreen(stage, champ) {
       </button>
       <button class="secondary" onclick="undoPick()">↩ Undo pick (U)</button>
     </div>`;
+  queuePreviews([champ]); // autoplay the year champion's extract
 }
 
 function enterFinal() { beginStage(); }
 
 function undoPick() {
-  if (!history.length) return;
   stopPreview();
+  playQueue = [];
+  queueActive = false;
+  if (!history.length) return;
   const ev = history.pop();
 
   if (ev.type === "elim") {                    // final duel undone
@@ -604,7 +630,6 @@ function backToSetup() { showSetup(); }
 
 /* ================= GRAND WINNER ================= */
 function showGrandWinner(w) {
-  stopPreview();
   document.getElementById("battlePanel").classList.add("hidden");
   document.getElementById("interstitial").classList.add("hidden");
   const panel = document.getElementById("winnerPanel");
@@ -638,7 +663,7 @@ function showGrandWinner(w) {
      <div class="btn-row" style="justify-content:center;margin-top:20px">
      <button class="secondary" onclick="backToSetup()">⚙ Back to setup</button></div></div>`;
 
-  if (w) enqueuePlayback([w]); // crown moment: play the winner's extract
+  if (w) queuePreviews([w]); // autoplay the grand winner's extract
 }
 
 /* ================= KEYBOARD (final duels only) ================= */
