@@ -1,84 +1,9 @@
 {
-  "1970": [
-    {
-      "title": "Song to the Siren",
-      "artist": "Tim Buckley",
-      "link": "https://tidal.com/track/2110882"
-    }
-  ],
-  "1971": [
-    {
-      "title": "Casa Forte",
-      "artist": "Edu Lobo",
-      "link": "https://tidal.com/track/71369311"
-    },
-    {
-      "title": "Zum-Zum",
-      "artist": "Edu Lobo",
-      "link": "https://tidal.com/track/71369314"
-    },
-    {
-      "title": "É Preciso Dar Um Jeito, Meu Amigo",
-      "artist": "Erasmo Carlos",
-      "link": "https://tidal.com/track/13720308"
-    }
-  ],
-  "1972": [
-    {
-      "title": "Aos Barões",
-      "artist": "Lô Borges",
-      "link": "https://tidal.com/track/1439516"
-    },
-    {
-      "title": "Things Behind The Sun",
-      "artist": "Nick Drake",
-      "link": "https://tidal.com/track/189696449"
-    }
-  ],
-  "1973": [
-    {
-      "title": "Falador Passa Mal",
-      "artist": "Os Originais Do Samba",
-      "link": "https://tidal.com/track/76039343"
-    },
-    {
-      "title": "La petite fille de la mer",
-      "artist": "Vangelis",
-      "link": "https://tidal.com/track/73078098"
-    }
-  ],
   "1975": [
-    {
-      "title": "Love To Love You Baby",
-      "artist": "Donna Summer",
-      "link": "https://tidal.com/track/113792119"
-    },
     {
       "title": "Radioactivity (2009 Remaster)",
       "artist": "Kraftwerk",
       "link": "https://tidal.com/track/3131351"
-    }
-  ],
-  "1977": [
-    {
-      "title": "Camby Bolongo",
-      "artist": "Idris Muhammad",
-      "link": "https://tidal.com/track/67944737"
-    },
-    {
-      "title": "Ghost Rider",
-      "artist": "suicide",
-      "link": "https://tidal.com/track/490905594"
-    },
-    {
-      "title": "Rockwrok",
-      "artist": "Ultravox",
-      "link": "https://tidal.com/track/3962831"
-    },
-    {
-      "title": "Thoughts in My Mind",
-      "artist": "Donnie & Joe Emerson",
-      "link": "https://tidal.com/track/411619918"
     }
   ],
   "1978": [
@@ -101,11 +26,6 @@
       "title": "The Robots (2009 Remaster)",
       "artist": "Kraftwerk",
       "link": "https://tidal.com/track/3131372"
-    },
-    {
-      "title": "What You Won't Do for Love",
-      "artist": "Bobby Caldwell",
-      "link": "https://tidal.com/track/213218874"
     }
   ],
   "1979": [
@@ -152,24 +72,9 @@
       "link": "https://tidal.com/track/47706416"
     },
     {
-      "title": "Isolation (2007 Remaster)",
-      "artist": "Joy Division",
-      "link": "https://tidal.com/track/1653049"
-    },
-    {
       "title": "Love Will Tear Us Apart (2020 Remaster)",
       "artist": "Joy Division",
       "link": "https://tidal.com/track/146861398"
-    },
-    {
-      "title": "The Great Curve (2005 Remaster)",
-      "artist": "Talking Heads",
-      "link": "https://tidal.com/track/299143"
-    },
-    {
-      "title": "Trois Gymnopedies (First Movement)",
-      "artist": "Gary Numan",
-      "link": "https://tidal.com/track/2180208"
     }
   ],
   "1981": [
@@ -290,11 +195,6 @@
       "title": "Mother Stands For Comfort",
       "artist": "Kate Bush",
       "link": "https://tidal.com/track/279765009"
-    },
-    {
-      "title": "Phaedra",
-      "artist": "Tangerine Dream",
-      "link": "https://tidal.com/track/2449510"
     }
   ],
   "1986": [
