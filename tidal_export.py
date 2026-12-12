@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Exporte les titres favoris + playlists d'un compte Tidal
-vers songs.json, triés par année (année de sortie de l'album).
+vers songs.json, tries par annee (annee de sortie de l'album).
 
 Usage :
     pip install tidalapi
@@ -14,7 +14,9 @@ Les executions suivantes reutilisent automatiquement la session.
 
 import json
 import os
+import re
 import sys
+import unicodedata
 from collections import defaultdict
 from datetime import date
 
@@ -25,6 +27,25 @@ except ImportError:
 
 SESSION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tidal-session.json")
 OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs.json")
+
+# Suffixes courants de variantes, retires du titre pour le dedoublonnage
+VARIANT_RE = re.compile(
+    r"\b(remaster(ed)?( version)?|remix|radio edit|single version|album version|"
+    r"extended (mix|version|play)|original mix|bonus track|explicit|deluxe|"
+    r"mono|stereo|\d{4}\s*(remaster|mix))\b",
+    re.IGNORECASE,
+)
+
+
+def normalize(text):
+    """Minuscules, sans accents, ponctuation ni espaces superflus."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = text.lower()
+    text = re.sub(r"\(.*?\)|\[.*?\]", " ", text)  # parenth/crochets
+    text = VARIANT_RE.sub(" ", text)
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return text.strip()
 
 
 def connect():
@@ -99,21 +120,37 @@ def main():
     if not tracks:
         sys.exit("Aucun titre recupere. Verifie que ton compte a des favoris ou playlists.")
 
-    # --- Dedoublonnage (titre | artiste) ---
+    # --- Dedoublonnage agressif : (titre normalise | artiste normalise) ---
+    # On garde la version dont l'annee de sortie est la plus ancienne
+    # (l'originale, pas un remix/reissue), et le libelle le plus court.
     seen = {}
+    duplicates = 0
     for t in tracks:
         try:
             artist = t.artist.name if t.artist else "Unknown artist"
         except Exception:
             artist = "Unknown artist"
-        key = (t.name.lower(), artist.lower())
+        key = (normalize(t.name), normalize(artist))
+        year = album_year(t.album)
+        num_year = int(year) if year.isdigit() else 9999
+        entry = {
+            "title": t.name.strip(),
+            "artist": artist.strip(),
+            "link": f"https://tidal.com/track/{t.id}",
+            "album_year": year,
+            "_num_year": num_year,
+        }
         if key not in seen:
-            seen[key] = {
-                "title": t.name,
-                "artist": artist,
-                "link": f"https://tidal.com/track/{t.id}",
-                "album_year": album_year(t.album),
-            }
+            seen[key] = entry
+        else:
+            duplicates += 1
+            old = seen[key]
+            if num_year < old["_num_year"]:
+                entry["title"] = old["title"] if len(old["title"]) <= len(entry["title"]) else entry["title"]
+                seen[key] = entry
+
+    if duplicates:
+        print(f"{duplicates} doublon(s) ignore(s) apres normalisation.")
 
     # --- Regrouper par annee et trier ---
     by_year = defaultdict(list)
