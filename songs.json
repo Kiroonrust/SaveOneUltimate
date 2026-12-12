@@ -1,4 +1,16 @@
 {
+  "1991": [
+    { "title": "Unfinished Sympathy", "artist": "Massive Attack", "link": "" },
+    { "title": "Safe from Harm", "artist": "Massive Attack", "link": "" }
+  ],
+  "1994": [
+    { "title": "Protection", "artist": "Massive Attack", "link": "" }
+  ],
+  "1998": [
+    { "title": "Teardrop", "artist": "Massive Attack", "link": "" },
+    { "title": "Angel", "artist": "Massive Attack", "link": "" },
+    { "title": "Inertia Creeps", "artist": "Massive Attack", "link": "" }
+  ],
   "2019": [
     { "title": "Señorita", "artist": "Shawn Mendes & Camila Cabello", "link": "https://open.spotify.com/track/..." },
     { "title": "Bad Guy", "artist": "Billie Eilish", "link": "https://www.youtube.com/watch?v=..." }

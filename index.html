@@ -251,11 +251,90 @@ function currentStage() { return stageIndex >= stages.length ? FINAL : stages[st
 
 function allYears() { return Object.keys(yearsData).sort((a, b) => a - b); }
 
+/* ================= ITUNES PREVIEWS + AUTOPLAY =================
+   One shared <audio> player. Songs revealed in a round are queued and
+   played ONE AT A TIME (never overlapped). Each card also gets a
+   replay button to re-hear its extract on demand. */
+const previewCache = {};   // "title|artist" -> previewUrl (or null = not found)
+const audioEl = new Audio();
+let playQueue = [];        // songs waiting to be played
+let currentSong = null;    // song object currently playing
+let seqTimer = null;
+
+function fetchPreview(song) {
+  const key = song.title + "|" + song.artist;
+  if (key in previewCache) return Promise.resolve(previewCache[key]);
+
+  return new Promise(resolve => {
+    const cbName = "itCb" + Math.random().toString(36).slice(2);
+    const script = document.createElement("script");
+    window[cbName] = data => {
+      delete window[cbName];
+      script.remove();
+      const r = data && data.results && data.results[0];
+      const url = r && r.previewUrl ? r.previewUrl : null;
+      // bonus: backfill the Listen link if none was set in songs.json
+      if (!song.link && r && r.trackViewUrl) song.link = r.trackViewUrl;
+      previewCache[key] = url;
+      resolve(url);
+    };
+    const term = encodeURIComponent((song.title + " " + song.artist).trim());
+    script.src = "https://itunes.apple.com/search?term=" + term +
+                 "&entity=song&limit=1&callback=" + cbName;
+    script.onerror = () => { delete window[cbName]; script.remove(); resolve(null); };
+    document.body.appendChild(script);
+  });
+}
+
+function stopPreview() {
+  clearTimeout(seqTimer);
+  playQueue = [];
+  currentSong = null;
+  audioEl.pause();
+}
+
+function enqueuePlayback(songs) {
+  playQueue = playQueue.concat(songs);
+  playNextInQueue();
+}
+
+function playNextInQueue() {
+  clearTimeout(seqTimer);
+  if (!playQueue.length) { currentSong = null; return; }
+  playSongPreview(playQueue.shift());
+}
+
+function playSongPreview(song) {
+  currentSong = song;
+  fetchPreview(song).then(url => {
+    if (!url || currentSong !== song) {
+      // no preview found (or superseded) → move on to the next song
+      if (currentSong === song) seqTimer = setTimeout(playNextInQueue, 500);
+      return;
+    }
+    audioEl.src = url;
+    audioEl.play().catch(() => { /* autoplay blocked before user interaction */ });
+  });
+}
+
+// when a preview finishes (or a replay finishes), continue the queue
+audioEl.addEventListener("ended", () => {
+  seqTimer = setTimeout(playNextInQueue, 400);
+});
+
+// manual replay from a card: interrupt whatever plays, play this song,
+// then the queue resumes automatically when it ends
+function replaySong(song) {
+  clearTimeout(seqTimer);
+  playSongPreview(song);
+}
+
 /* ================= SETUP ================= */
 function showSetup() {
   ["battlePanel", "winnerPanel", "interstitial"].forEach(id =>
     document.getElementById(id).classList.add("hidden"));
   document.getElementById("setupPanel").classList.remove("hidden");
+  stopPreview();
   const list = document.getElementById("yearsList");
   const yrs = allYears();
   for (const y of yrs) if (!selectedYears.has(y)) selectedYears.add(y);
@@ -311,6 +390,7 @@ function startRun() {
 
 function beginStage() {
   const stage = currentStage();
+  stopPreview();
   if (stage === FINAL) {
     const champs = stages.filter(y => yearChampions[y]).map(y => yearChampions[y]);
     if (champs.length < 2) return showGrandWinner(champs[0] || null);
@@ -369,6 +449,8 @@ function nextRound() {
     return;
   }
 
+  stopPreview(); // never let a previous round's audio keep playing
+
   const arena = document.getElementById("arena");
   arena.querySelectorAll(".song-card").forEach(c => c.remove());
   arena.classList.toggle("many", !isFinal);
@@ -385,19 +467,25 @@ function nextRound() {
       ).length
     : yearsData[stage].length;
 
+  let revealedSongs = [];
   if (isFinal) {
     currentPair = shuffled(pool).slice(0, 2);
     currentPair.forEach((s, idx) => arena.appendChild(makeCard(s, idx, false)));
     document.getElementById("statusLine").textContent =
       `${elims} eliminated · ${pool.length} remain — save one!`;
+    revealedSongs = currentPair;
   } else {
     selectionList = shuffled(pool);
     selectionList.forEach((s, idx) => arena.appendChild(makeCard(s, idx, true)));
     document.getElementById("statusLine").textContent =
       `Listen, compare, and click the ONE song that survives ${stage} (${pool.length} songs).`;
+    revealedSongs = selectionList.slice();
   }
   document.getElementById("progressFill").style.width =
     (100 * Math.min(elims, totalStart - 1) / Math.max(totalStart - 1, 1)) + "%";
+
+  // 🎧 autoplay: the revealed songs play one after the other
+  enqueuePlayback(revealedSongs);
 }
 
 function makeCard(song, idx, compact) {
@@ -410,10 +498,17 @@ function makeCard(song, idx, compact) {
     const yr = document.createElement("div"); yr.className = "yr"; yr.textContent = song.year;
     card.prepend(yr);
   }
+  // replay button: hear this song's extract again on demand
+  const rp = document.createElement("button");
+  rp.className = "listen replay";
+  rp.type = "button";
+  rp.textContent = "▶ Replay";
+  rp.onclick = e => { e.stopPropagation(); replaySong(song); };
+  card.appendChild(rp);
   if (song.link) {
     const l = document.createElement("a");
     l.className = "listen"; l.href = song.link; l.target = "_blank"; l.rel = "noopener";
-    l.textContent = "🔊 Listen";
+    l.textContent = "🔊 Full song";
     l.onclick = e => e.stopPropagation();
     card.appendChild(l);
   }
@@ -448,6 +543,7 @@ function pick(idx) {
 
 function showChampionScreen(stage, champ) {
   const isLast = stageIndex >= stages.length;
+  stopPreview();
   const box = document.getElementById("interstitial");
   document.getElementById("battlePanel").classList.add("hidden");
   document.getElementById("winnerPanel").classList.add("hidden");
@@ -471,6 +567,7 @@ function enterFinal() { beginStage(); }
 
 function undoPick() {
   if (!history.length) return;
+  stopPreview();
   const ev = history.pop();
 
   if (ev.type === "elim") {                    // final duel undone
@@ -507,6 +604,7 @@ function backToSetup() { showSetup(); }
 
 /* ================= GRAND WINNER ================= */
 function showGrandWinner(w) {
+  stopPreview();
   document.getElementById("battlePanel").classList.add("hidden");
   document.getElementById("interstitial").classList.add("hidden");
   const panel = document.getElementById("winnerPanel");
@@ -539,6 +637,8 @@ function showGrandWinner(w) {
   : `<div class="winner-box"><div class="winner-title">No winner possible</div>
      <div class="btn-row" style="justify-content:center;margin-top:20px">
      <button class="secondary" onclick="backToSetup()">⚙ Back to setup</button></div></div>`;
+
+  if (w) enqueuePlayback([w]); // crown moment: play the winner's extract
 }
 
 /* ================= KEYBOARD (final duels only) ================= */
