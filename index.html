@@ -97,7 +97,7 @@
     justify-content: center; min-height: 240px;
   }
   .song-card.compact {
-    padding: 16px 10px; min-height: 170px; border-radius: 12px; gap: 6px;
+    padding: 16px 10px; min-height: 150px; border-radius: 12px; gap: 6px;
     animation: popIn .3s ease both;
   }
   .song-card.compact .title { font-size: 1rem; }
@@ -143,14 +143,13 @@
 
   /* album cover + clip progress inside cards */
   .song-card .cover {
-    width: 120px; height: 120px; border-radius: 14px;
+    width: 72px; height: 72px; border-radius: 10px;
     background-size: cover; background-position: center;
     background-color: #3a3a5e;
     display: flex; align-items: center; justify-content: center;
-    font-size: 2.4rem; overflow: hidden; flex-shrink: 0;
-    box-shadow: 0 8px 22px rgba(0,0,0,.35);
+    font-size: 1.6rem; overflow: hidden; flex-shrink: 0;
   }
-  .song-card.compact .cover { width: 84px; height: 84px; border-radius: 10px; font-size: 1.6rem; }
+  .song-card.compact .cover { width: 54px; height: 54px; border-radius: 8px; font-size: 1.2rem; }
   .song-card .clip-bar {
     width: 100%; height: 5px; background: #2a2a44; border-radius: 99px;
     overflow: hidden; opacity: 0; transition: opacity .3s; margin-top: 2px;
@@ -165,7 +164,7 @@
     border-color: var(--accent);
     box-shadow: 0 0 26px rgba(124, 92, 255, .4);
   }
-  /* synced reveal: cards start invisible, appear only when their extract starts */
+  /* staggered reveal: cards start invisible, pop in one by one */
   .song-card.pre {
     animation: none; opacity: 0;
     transform: translateY(14px) scale(.96);
@@ -235,6 +234,7 @@
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     <div class="arena" id="arena"><div class="vs">VS</div></div>
     <div class="game-controls">
+      <button class="secondary" id="skipBtn" onclick="skipAll()">⏭ Skip — reveal all (S)</button>
       <button class="secondary" onclick="undoPick()">↩ Undo (U)</button>
       <button class="secondary" onclick="backToSetup()">✕ Quit</button>
     </div>
@@ -287,11 +287,12 @@ let selectionList = [];
 function currentStage() { return stageIndex >= stages.length ? FINAL : stages[stageIndex]; }
 function allYears() { return Object.keys(yearsData).sort((a, b) => a - b); }
 
-/* ============ ITUNES PREVIEWS + AUTOPLAY (one at a time, with fades) ========= */
+/* ================= ITUNES PREVIEWS + AUTOPLAY (one at a time, with fades) ===== */
 const previewCache = {};        // "title|artist" -> {preview, trackUrl, artwork}
 const previewPending = {};      // in-flight JSONP requests
 const audioEl = new Audio();    // single global player -> never two songs at once
 const FIRST_CLIP = 8;           // short teaser (seconds) on first listen
+const REVEAL_STEP = 700;        // ms between two card reveals
 
 let playQueue = [];
 let queueActive = false;
@@ -299,6 +300,8 @@ let currentPreviewSong = null;
 let currentClipLen = 0;
 let clipTimer = null;
 let fadeTimer = null;
+let nearEndFaded = false;       // fade-out already triggered for the current clip
+let revealTimers = [];
 const heard = new Set();        // songs already teased once -> replay = full extract
 const cardRefs = {};            // "title|artist" -> {card, fill, cover}
 
@@ -349,7 +352,7 @@ function fadeIn(dur = 900) {
 function fadeOut(dur = 600, cb) {
   clearInterval(fadeTimer);
   const start = audioEl.volume, steps = 25, dt = dur / steps, dec = start / steps;
-  if (start <= 0) { audioEl.pause(); cb && cb(); return; }
+  if (start <= 0 || audioEl.paused) { audioEl.pause(); cb && cb(); return; }
   let i = 0;
   fadeTimer = setInterval(() => {
     i++; audioEl.volume = Math.max(0, start - i * dec);
@@ -373,21 +376,16 @@ function applyArtwork(song, info) {
     ref.cover.textContent = "";
   }
 }
-/* Card pops in exactly when its extract starts (synced with the music). */
-function revealCard(song) {
-  const ref = cardRefs[songKey(song)];
-  if (ref) ref.card.classList.remove("pre");
-}
 
 /* ---- playback ---- */
 async function playSongPreview(song, full) {
-  revealCard(song); // reveal synced with the start of its turn, even if preview fails
   try {
     const info = await fetchPreview(song);
     if (!info || !info.preview) { nextInQueue(); return; }
     if (currentPreviewSong) setPlaying(currentPreviewSong, false);
     currentPreviewSong = song;
     currentClipLen = full ? 30 : FIRST_CLIP;
+    nearEndFaded = false;
     setPlaying(song, true);
     setBar(song, 0);
     applyArtwork(song, info);
@@ -400,11 +398,15 @@ async function playSongPreview(song, full) {
       clipTimer = setTimeout(() => fadeOut(700, () => nextInQueue()), FIRST_CLIP * 1000);
       heard.add(songKey(song));
     }
+    // full extracts (replay): the fade-out at the very end is handled
+    // in the timeupdate listener below (nearEndFaded).
   } catch (e) { nextInQueue(); }
 }
 
 function nextInQueue() {
+  const was = currentPreviewSong;
   currentPreviewSong = null;
+  if (was) setPlaying(was, false);
   if (!playQueue.length) { queueActive = false; return; }
   queueActive = true;
   playSongPreview(playQueue.shift(), false);
@@ -440,14 +442,32 @@ audioEl.addEventListener("timeupdate", () => {
   if (!currentPreviewSong) return;
   const len = currentClipLen || 30;
   setBar(currentPreviewSong, audioEl.currentTime / len);
+  // Full extract (replay): fade out smoothly at the very end instead of
+  // stopping abruptly, then hand over to the next song in the queue.
+  if (currentClipLen === 30 && !nearEndFaded &&
+      audioEl.duration && (audioEl.duration - audioEl.currentTime) < 0.8) {
+    nearEndFaded = true;
+    fadeOut(700, () => { if (currentPreviewSong) nextInQueue(); });
+  }
 });
-// When an extract (teaser or full replay) ends naturally, start the next in the queue.
-audioEl.addEventListener("ended", () => nextInQueue());
+// Safety net: if a clip still ends naturally (no fade possible), advance the queue.
+audioEl.addEventListener("ended", () => { if (currentPreviewSong) nextInQueue(); });
 
+function clearReveals() {
+  revealTimers.forEach(clearTimeout);
+  revealTimers = [];
+}
 function stopAllAudio() {
+  clearReveals();
   stopPreview();
   playQueue = [];
   queueActive = false;
+}
+
+// Skip: stop the audio and instantly reveal every remaining card of the year.
+function skipAll() {
+  stopAllAudio();
+  document.querySelectorAll("#arena .song-card.pre").forEach(c => c.classList.remove("pre"));
 }
 
 /* ================= SETUP ================= */
@@ -560,6 +580,9 @@ function nextRound() {
   const pool = pools[stage];
   const isFinal = stage === FINAL;
 
+  // Skip button only makes sense during year lineups.
+  document.getElementById("skipBtn").style.display = isFinal ? "none" : "";
+
   if (pool.length <= 1) {
     if (isFinal) return showGrandWinner(pool[0] || null);
     const champ = pool[0];
@@ -589,24 +612,31 @@ function nextRound() {
     : yearsData[stage].length;
 
   if (isFinal) {
-    // Duel: both cards appear immediately, then the two extracts play in turn.
     currentPair = shuffled(pool).slice(0, 2);
-    currentPair.forEach((s, idx) => arena.appendChild(makeCard(s, idx, false)));
+    currentPair.forEach((s, idx) => {
+      const card = makeCard(s, idx, false);
+      card.classList.add("pre");
+      arena.appendChild(card);
+      revealTimers.push(setTimeout(() => {
+        card.classList.remove("pre");
+        queuePreviews([s]);
+      }, 400 + idx * (REVEAL_STEP + 400)));
+    });
     document.getElementById("statusLine").textContent =
       `${elims} eliminated · ${pool.length} remain — save one!`;
-    queuePreviews(currentPair.slice());
   } else {
-    // Year lineup: every card stays hidden until ITS extract starts playing,
-    // so the reveal is perfectly synced with the music, one song at a time.
     selectionList = shuffled(pool);
     selectionList.forEach((s, idx) => {
       const card = makeCard(s, idx, true);
       card.classList.add("pre");
       arena.appendChild(card);
+      revealTimers.push(setTimeout(() => {
+        card.classList.remove("pre");
+        queuePreviews([s]);
+      }, 400 + idx * REVEAL_STEP));
     });
     document.getElementById("statusLine").textContent =
       `Listen, compare, and click the ONE song that survives ${stage} (${pool.length} songs).`;
-    queuePreviews(selectionList.slice());
   }
   document.getElementById("progressFill").style.width =
     (100 * Math.min(elims, totalStart - 1) / Math.max(totalStart - 1, 1)) + "%";
@@ -786,6 +816,7 @@ document.addEventListener("keydown", e => {
   const stage = currentStage();
   if (stage !== FINAL) {
     if (e.key.toLowerCase() === "u") undoPick();
+    else if (e.key.toLowerCase() === "s") skipAll();
     return;
   }
   if (e.key === "1") pick(0);
