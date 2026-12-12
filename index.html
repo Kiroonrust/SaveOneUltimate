@@ -91,7 +91,7 @@
     background: linear-gradient(160deg, var(--card), #1d1d33);
     border: 2px solid #3a3a5e; border-radius: 18px;
     padding: 34px 24px; text-align: center; cursor: pointer;
-    transition: transform .25s, border-color .25s, box-shadow .25s;
+    transition: transform .25s, border-color .25s, box-shadow .25s, opacity .35s;
     animation: popIn .45s ease both;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     justify-content: center; min-height: 240px;
@@ -139,6 +139,36 @@
   .progress-fill {
     height: 100%; background: linear-gradient(90deg, #7c5cff, #b89aff);
     border-radius: 99px; transition: width .4s ease;
+  }
+
+  /* album cover + clip progress inside cards */
+  .song-card .cover {
+    width: 72px; height: 72px; border-radius: 10px;
+    background-size: cover; background-position: center;
+    background-color: #3a3a5e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; overflow: hidden; flex-shrink: 0;
+  }
+  .song-card.compact .cover { width: 54px; height: 54px; border-radius: 8px; font-size: 1.2rem; }
+  .song-card .clip-bar {
+    width: 100%; height: 5px; background: #2a2a44; border-radius: 99px;
+    overflow: hidden; opacity: 0; transition: opacity .3s; margin-top: 2px;
+  }
+  .song-card.playing .clip-bar { opacity: 1; }
+  .song-card .clip-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #7c5cff, #b89aff);
+    border-radius: 99px;
+  }
+  .song-card.playing {
+    border-color: var(--accent);
+    box-shadow: 0 0 26px rgba(124, 92, 255, .4);
+  }
+  /* staggered reveal: cards start invisible, pop in one by one */
+  .song-card.pre {
+    animation: none; opacity: 0;
+    transform: translateY(14px) scale(.96);
+    pointer-events: none;
   }
 
   /* interstitial */
@@ -245,28 +275,38 @@ async function loadData() {
 /* ================= RUN STATE ================= */
 const FINAL = "__FINAL__";
 let selectedYears = new Set();
-let stages = [];        // selected years; final = stageIndex === stages.length
+let stages = [];
 let stageIndex = 0;
-let pools = {};         // stage -> alive songs
-let history = [];       // {type:"elim"|"elimAll"|"complete", stage, ...}
-let yearChampions = {}; // year -> song
-let currentPair = [];   // duel pair (final)
-let selectionList = []; // full shuffled lineup (year stage)
+let pools = {};
+let history = [];
+let yearChampions = {};
+let currentPair = [];
+let selectionList = [];
 
 function currentStage() { return stageIndex >= stages.length ? FINAL : stages[stageIndex]; }
-
 function allYears() { return Object.keys(yearsData).sort((a, b) => a - b); }
 
-/* ================= ITUNES PREVIEWS + AUTOPLAY (one at a time) ================= */
-const previewCache = {};       // "title|artist" -> {preview, trackUrl}
-const previewPending = {};     // in-flight JSONP requests
-const audioEl = new Audio();   // single global player -> never two songs at once
-let playQueue = [];            // songs waiting to be played
-let queueActive = false;       // is the queue currently draining?
-let currentPreviewSong = null; // song currently playing
+/* ================= ITUNES PREVIEWS + AUTOPLAY (one at a time, with fades) ===== */
+const previewCache = {};        // "title|artist" -> {preview, trackUrl, artwork}
+const previewPending = {};      // in-flight JSONP requests
+const audioEl = new Audio();    // single global player -> never two songs at once
+const FIRST_CLIP = 8;           // short teaser (seconds) on first listen
+const REVEAL_STEP = 700;        // ms between two card reveals
+
+let playQueue = [];
+let queueActive = false;
+let currentPreviewSong = null;
+let currentClipLen = 0;
+let clipTimer = null;
+let fadeTimer = null;
+let revealTimers = [];
+const heard = new Set();        // songs already teased once -> replay = full extract
+const cardRefs = {};            // "title|artist" -> {card, fill, cover}
+
+function songKey(s) { return s.title + "|" + s.artist; }
 
 function fetchPreview(song) {
-  const key = song.title + "|" + song.artist;
+  const key = songKey(song);
   if (previewCache[key]) return Promise.resolve(previewCache[key]);
   if (previewPending[key]) return previewPending[key];
 
@@ -280,10 +320,10 @@ function fetchPreview(song) {
       const r = data && data.results && data.results[0];
       const info = {
         preview: (r && r.previewUrl) || null,
-        trackUrl: (r && r.trackViewUrl) || null
+        trackUrl: (r && r.trackViewUrl) || null,
+        artwork: (r && r.artworkUrl100) ? r.artworkUrl100.replace("100x100", "300x300") : null
       };
       previewCache[key] = info;
-      // Bonus: fill the song's link so the "Listen" button works everywhere.
       if (info.trackUrl && !song.link) song.link = info.trackUrl;
       resolve(info);
     };
@@ -296,63 +336,123 @@ function fetchPreview(song) {
   return previewPending[key];
 }
 
-async function playSongPreview(song) {
+/* ---- volume fades ---- */
+function fadeIn(dur = 900) {
+  clearInterval(fadeTimer);
+  audioEl.volume = 0;
+  const steps = 30, dt = dur / steps, inc = 1 / steps;
+  let i = 0;
+  fadeTimer = setInterval(() => {
+    i++; audioEl.volume = Math.min(1, i * inc);
+    if (i >= steps) clearInterval(fadeTimer);
+  }, dt);
+}
+function fadeOut(dur = 600, cb) {
+  clearInterval(fadeTimer);
+  const start = audioEl.volume, steps = 25, dt = dur / steps, dec = start / steps;
+  if (start <= 0) { audioEl.pause(); cb && cb(); return; }
+  let i = 0;
+  fadeTimer = setInterval(() => {
+    i++; audioEl.volume = Math.max(0, start - i * dec);
+    if (i >= steps) { clearInterval(fadeTimer); audioEl.pause(); cb && cb(); }
+  }, dt);
+}
+
+/* ---- card UI helpers ---- */
+function setPlaying(song, on) {
+  const ref = cardRefs[songKey(song)];
+  if (ref) ref.card.classList.toggle("playing", on);
+}
+function setBar(song, pct) {
+  const ref = cardRefs[songKey(song)];
+  if (ref && ref.fill) ref.fill.style.width = Math.min(100, pct * 100) + "%";
+}
+function applyArtwork(song, info) {
+  const ref = cardRefs[songKey(song)];
+  if (ref && info.artwork && ref.cover) {
+    ref.cover.style.backgroundImage = 'url("' + info.artwork + '")';
+    ref.cover.textContent = "";
+  }
+}
+
+/* ---- playback ---- */
+async function playSongPreview(song, full) {
   try {
     const info = await fetchPreview(song);
     if (!info || !info.preview) { nextInQueue(); return; }
+    if (currentPreviewSong) setPlaying(currentPreviewSong, false);
     currentPreviewSong = song;
+    currentClipLen = full ? 30 : FIRST_CLIP;
+    setPlaying(song, true);
+    setBar(song, 0);
+    applyArtwork(song, info);
     audioEl.src = info.preview;
-    await audioEl.play().catch(() => { /* autoplay blocked until first interaction */ });
+    audioEl.currentTime = 0;
+    await audioEl.play();
+    fadeIn(900);
+    clearTimeout(clipTimer);
+    if (!full) {
+      clipTimer = setTimeout(() => fadeOut(700, () => nextInQueue()), FIRST_CLIP * 1000);
+      heard.add(songKey(song));
+    }
   } catch (e) { nextInQueue(); }
 }
 
 function nextInQueue() {
   currentPreviewSong = null;
   if (!playQueue.length) { queueActive = false; return; }
-  const next = playQueue.shift();
-  playSongPreview(next);
+  queueActive = true;
+  playSongPreview(playQueue.shift(), false);
 }
 
-// Add songs to the queue; they play strictly one after another.
 function queuePreviews(songs) {
   playQueue = playQueue.concat(songs);
-  if (!queueActive) {
-    queueActive = true;
-    playSongPreview(playQueue.shift());
-  }
+  if (!queueActive) nextInQueue();
 }
 
-// Replay button: interrupts the queue, replays this extract, then resumes the queue.
+// Replay button: full extract, interrupts the queue, then the queue resumes.
 function replayPreview(song, btn) {
   stopPreview();
-  const wasQueued = playQueue.length > 0;
   playQueue = playQueue.filter(s => s !== song);
-  if (!wasQueued && !queueActive) queueActive = true;
-  playSongPreview(song).then(() => {
-    if (!audioEl.paused || currentPreviewSong === song) {
-      audioEl.addEventListener("ended", () => { nextInQueue(); }, { once: true });
-    }
-  });
+  queueActive = true;
+  playSongPreview(song, true);
   if (btn) {
     btn.textContent = "⏳ …";
-    setTimeout(() => { btn.textContent = "🔁"; }, 800);
+    setTimeout(() => { btn.textContent = "🔁 Replay"; }, 800);
   }
 }
 
 function stopPreview() {
-  audioEl.pause();
-  audioEl.currentTime = 0;
+  clearTimeout(clipTimer);
+  if (!audioEl.paused) fadeOut(250);
+  else clearInterval(fadeTimer);
+  if (currentPreviewSong) setPlaying(currentPreviewSong, false);
   currentPreviewSong = null;
 }
 
-// When an extract ends naturally, start the next one in the queue.
+// Progress bar of the extract inside the currently playing card.
+audioEl.addEventListener("timeupdate", () => {
+  if (!currentPreviewSong) return;
+  const len = currentClipLen || 30;
+  setBar(currentPreviewSong, audioEl.currentTime / len);
+});
+// When a full (replayed) extract ends naturally, start the next in the queue.
 audioEl.addEventListener("ended", () => nextInQueue());
 
-/* ================= SETUP ================= */
-function showSetup() {
+function clearReveals() {
+  revealTimers.forEach(clearTimeout);
+  revealTimers = [];
+}
+function stopAllAudio() {
+  clearReveals();
   stopPreview();
   playQueue = [];
   queueActive = false;
+}
+
+/* ================= SETUP ================= */
+function showSetup() {
+  stopAllAudio();
   ["battlePanel", "winnerPanel", "interstitial"].forEach(id =>
     document.getElementById(id).classList.add("hidden"));
   document.getElementById("setupPanel").classList.remove("hidden");
@@ -410,9 +510,7 @@ function startRun() {
 }
 
 function beginStage() {
-  stopPreview();
-  playQueue = [];
-  queueActive = false;
+  stopAllAudio();
   const stage = currentStage();
   if (stage === FINAL) {
     const champs = stages.filter(y => yearChampions[y]).map(y => yearChampions[y]);
@@ -472,6 +570,8 @@ function nextRound() {
     return;
   }
 
+  stopAllAudio();
+
   const arena = document.getElementById("arena");
   arena.querySelectorAll(".song-card").forEach(c => c.remove());
   arena.classList.toggle("many", !isFinal);
@@ -490,39 +590,65 @@ function nextRound() {
 
   if (isFinal) {
     currentPair = shuffled(pool).slice(0, 2);
-    currentPair.forEach((s, idx) => arena.appendChild(makeCard(s, idx, false)));
+    currentPair.forEach((s, idx) => {
+      const card = makeCard(s, idx, false);
+      card.classList.add("pre");
+      arena.appendChild(card);
+      revealTimers.push(setTimeout(() => {
+        card.classList.remove("pre");
+        queuePreviews([s]);
+      }, 400 + idx * (REVEAL_STEP + 400)));
+    });
     document.getElementById("statusLine").textContent =
       `${elims} eliminated · ${pool.length} remain — save one!`;
   } else {
     selectionList = shuffled(pool);
-    selectionList.forEach((s, idx) => arena.appendChild(makeCard(s, idx, true)));
+    selectionList.forEach((s, idx) => {
+      const card = makeCard(s, idx, true);
+      card.classList.add("pre");
+      arena.appendChild(card);
+      revealTimers.push(setTimeout(() => {
+        card.classList.remove("pre");
+        queuePreviews([s]);
+      }, 400 + idx * REVEAL_STEP));
+    });
     document.getElementById("statusLine").textContent =
       `Listen, compare, and click the ONE song that survives ${stage} (${pool.length} songs).`;
   }
   document.getElementById("progressFill").style.width =
     (100 * Math.min(elims, totalStart - 1) / Math.max(totalStart - 1, 1)) + "%";
-
-  // Autoplay: queue every revealed song; they play one at a time.
-  if (isFinal) queuePreviews(currentPair.slice());
-  else queuePreviews(selectionList.slice());
 }
 
 function makeCard(song, idx, compact) {
   const card = document.createElement("div");
   card.className = "song-card" + (compact ? " compact" : "");
+
+  if (!compact) {
+    const yr = document.createElement("div"); yr.className = "yr"; yr.textContent = song.year;
+    card.appendChild(yr);
+  }
+  const cover = document.createElement("div");
+  cover.className = "cover";
+  cover.textContent = "🎵";
+  card.appendChild(cover);
+
   const t = document.createElement("div"); t.className = "title"; t.textContent = song.title;
   const a = document.createElement("div"); a.className = "artist"; a.textContent = song.artist;
   card.append(t, a);
-  if (!compact) {
-    const yr = document.createElement("div"); yr.className = "yr"; yr.textContent = song.year;
-    card.prepend(yr);
-  }
-  // Replay button: re-listen to this song's 30s extract.
+
+  const bar = document.createElement("div"); bar.className = "clip-bar";
+  const fill = document.createElement("div"); fill.className = "clip-fill";
+  bar.appendChild(fill);
+  card.appendChild(bar);
+
+  cardRefs[songKey(song)] = { card, fill, cover };
+
   const rep = document.createElement("button");
   rep.className = "listen";
   rep.textContent = "🔁 Replay";
   rep.onclick = e => { e.stopPropagation(); replayPreview(song, rep); };
   card.appendChild(rep);
+
   if (song.link) {
     const l = document.createElement("a");
     l.className = "listen"; l.href = song.link; l.target = "_blank"; l.rel = "noopener";
@@ -541,9 +667,7 @@ function makeCard(song, idx, compact) {
 
 /* year stage: one click crowns the survivor, everyone else is out */
 function pickYear(idx) {
-  stopPreview();
-  playQueue = [];
-  queueActive = false;
+  stopAllAudio();
   const stage = currentStage();
   const keeper = selectionList[idx];
   const lost = selectionList.filter((s, i) => i !== idx);
@@ -556,9 +680,7 @@ function pickYear(idx) {
 function pick(idx) {
   const stage = currentStage();
   if (stage !== FINAL || currentPair.length < 2) return;
-  stopPreview();
-  playQueue = [];
-  queueActive = false;
+  stopAllAudio();
   const loser = currentPair[1 - idx];
   pools[stage] = pools[stage].filter(s => s !== loser);
   history.push({ type: "elim", stage, song: loser });
@@ -590,21 +712,19 @@ function showChampionScreen(stage, champ) {
 function enterFinal() { beginStage(); }
 
 function undoPick() {
-  stopPreview();
-  playQueue = [];
-  queueActive = false;
+  stopAllAudio();
   if (!history.length) return;
   const ev = history.pop();
 
-  if (ev.type === "elim") {                    // final duel undone
+  if (ev.type === "elim") {
     pools[ev.stage].push(ev.song);
-    stageIndex = stages.length;                // final lives past the last year slot
+    stageIndex = stages.length;
     gotoBattle();
-  } else if (ev.type === "elimAll") {          // year pick undone → full grid again
+  } else if (ev.type === "elimAll") {
     pools[ev.stage] = [ev.keeper, ...ev.lost];
     stageIndex = stages.indexOf(ev.stage);
     gotoBattle();
-  } else if (ev.type === "complete") {         // crowned year reopened
+  } else if (ev.type === "complete") {
     if (ev.stage === FINAL) {
       pools[FINAL].push(ev.champion);
       stageIndex = stages.length;
@@ -630,6 +750,7 @@ function backToSetup() { showSetup(); }
 
 /* ================= GRAND WINNER ================= */
 function showGrandWinner(w) {
+  stopAllAudio();
   document.getElementById("battlePanel").classList.add("hidden");
   document.getElementById("interstitial").classList.add("hidden");
   const panel = document.getElementById("winnerPanel");
