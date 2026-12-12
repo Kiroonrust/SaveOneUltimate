@@ -10,12 +10,5 @@
     { "title": "Teardrop", "artist": "Massive Attack", "link": "" },
     { "title": "Angel", "artist": "Massive Attack", "link": "" },
     { "title": "Inertia Creeps", "artist": "Massive Attack", "link": "" }
-  ],
-  "2019": [
-    { "title": "Señorita", "artist": "Shawn Mendes & Camila Cabello", "link": "https://open.spotify.com/track/..." },
-    { "title": "Bad Guy", "artist": "Billie Eilish", "link": "https://www.youtube.com/watch?v=..." }
-  ],
-  "2020": [
-    { "title": "Blinding Lights", "artist": "The Weeknd", "link": "" }
   ]
 }
