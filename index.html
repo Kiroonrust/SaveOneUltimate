@@ -61,13 +61,13 @@
   #loadMsg.err { color: var(--danger); }
 
   /* setup */
-  .year-select {
+  .setup-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .setup-row select {
     background: var(--card); color: var(--text);
     border: 1px solid #45456a; border-radius: 10px;
     padding: 11px 14px; font-size: .95rem; cursor: pointer;
   }
-  .year-select:focus { outline: none; border-color: var(--accent); }
-  .start-from { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .setup-row select:hover { border-color: var(--accent); }
 
   /* battle */
   .stage-banner {
@@ -213,13 +213,13 @@
   <!-- ============ SETUP ============ -->
   <section id="setupPanel" class="panel hidden">
     <h2>🎬 Ready to battle</h2>
-    <p class="hint">Every year plays in order — you pick its one survivor. Every year's survivor then goes to the final deathmatch.</p>
-    <div class="btn-row">
-      <button class="primary" onclick="startRun()">▶ Start from the first year</button>
+    <p class="hint">Every year shows its full lineup — you pick its one survivor. Every year's survivor then goes to the final deathmatch.</p>
+    <div class="setup-row">
+      <button class="primary" onclick="startFromFirstYear()">▶ Start from the first year</button>
     </div>
-    <div class="start-from">
-      <select id="yearStart" class="year-select"></select>
-      <button class="primary" onclick="startRunFrom()">▶ Start from this year</button>
+    <div class="setup-row" style="margin-top:12px">
+      <select id="startYearSelect"></select>
+      <button class="primary" onclick="startFromSelectedYear()">▶ Start from this year</button>
     </div>
   </section>
 
@@ -375,6 +375,18 @@ function applyArtwork(song, info) {
   }
 }
 
+/* ---- listen button label, based on the link's platform ---- */
+function listenLabel(link) {
+  if (!link) return "";
+  const l = link.toLowerCase();
+  if (l.includes("tidal.com") || l.includes("tidal://")) return "🌊 Listen on Tidal";
+  if (l.includes("youtube.com") || l.includes("youtu.be")) return "▶ Listen on YouTube";
+  if (l.includes("music.apple.com") || l.includes("itunes.apple.com")) return "🍎 Listen on Apple Music";
+  if (l.includes("open.spotify.com") || l.includes("spotify.com")) return "🟢 Listen on Spotify";
+  if (l.includes("deezer.com")) return "🔴 Listen on Deezer";
+  return "🔊 Listen";
+}
+
 /* ---- playback ---- */
 async function playSongPreview(song, full) {
   try {
@@ -474,10 +486,7 @@ function showSetup() {
   ["battlePanel", "winnerPanel", "interstitial"].forEach(id =>
     document.getElementById(id).classList.add("hidden"));
   document.getElementById("setupPanel").classList.remove("hidden");
-
-  // Dropdown of start years (oldest first).
-  const sel = document.getElementById("yearStart");
-  const previous = sel.value;
+  const sel = document.getElementById("startYearSelect");
   sel.innerHTML = "";
   for (const y of allYears()) {
     const opt = document.createElement("option");
@@ -485,7 +494,6 @@ function showSetup() {
     opt.textContent = y + " (" + yearsData[y].length + " songs)";
     sel.appendChild(opt);
   }
-  if (previous && yearsData[previous]) sel.value = previous;
 }
 
 function shuffled(arr) {
@@ -498,9 +506,17 @@ function shuffled(arr) {
 }
 
 /* ================= RUN ================= */
-function startRunFromYear(startYear) {
+function startFromFirstYear() {
   const yrs = allYears();
-  stages = yrs.filter(y => y >= startYear);
+  if (!yrs.length) return;
+  startRunFrom(yrs[0]);
+}
+function startFromSelectedYear() {
+  const y = document.getElementById("startYearSelect").value;
+  if (y) startRunFrom(y);
+}
+function startRunFrom(startYear) {
+  stages = allYears().filter(y => y >= startYear);
   if (!stages.length) return;
   pools = {};
   history = [];
@@ -509,14 +525,6 @@ function startRunFromYear(startYear) {
   for (const y of stages) pools[y] = shuffled(yearsData[y]);
   document.getElementById("setupPanel").classList.add("hidden");
   beginStage();
-}
-
-function startRun() {
-  startRunFromYear(allYears()[0]);
-}
-
-function startRunFrom() {
-  startRunFromYear(document.getElementById("yearStart").value);
 }
 
 function beginStage() {
@@ -665,7 +673,7 @@ function makeCard(song, idx, compact) {
   if (song.link) {
     const l = document.createElement("a");
     l.className = "listen"; l.href = song.link; l.target = "_blank"; l.rel = "noopener";
-    l.textContent = "🔊 Listen";
+    l.textContent = listenLabel(song.link);
     l.onclick = e => e.stopPropagation();
     card.appendChild(l);
   }
@@ -781,7 +789,7 @@ function showGrandWinner(w) {
       <div class="trophy">🏆</div>
       <div class="winner-title">${escapeHtml(w.title)}</div>
       <div class="winner-artist">${escapeHtml(w.artist)} · ${w.year}</div>
-      ${w.link ? `<a class="listen" style="display:inline-block;margin-top:16px;text-decoration:none;border:1px solid #4a3f7a;color:#c9b8ff;padding:10px 22px;border-radius:999px" href="${escapeAttr(w.link)}" target="_blank" rel="noopener">🔊 Play the winner</a>` : ""}
+      ${w.link ? `<a class="listen" style="display:inline-block;margin-top:16px;text-decoration:none;border:1px solid #4a3f7a;color:#c9b8ff;padding:10px 22px;border-radius:999px" href="${escapeAttr(w.link)}" target="_blank" rel="noopener">${listenLabel(w.link)}</a>` : ""}
       <div class="road">
         <b>Road to the crown:</b><br>${roadRows}<br>
         <b>Final showdown eliminated:</b><br>
@@ -789,7 +797,7 @@ function showGrandWinner(w) {
       </div>
       <div class="btn-row" style="justify-content:center;margin-top:28px">
         <button class="primary" onclick="undoPick()">↩ Undo last duel (U)</button>
-        <button class="secondary" onclick="startRun()">🔁 Run it again</button>
+        <button class="secondary" onclick="startFromFirstYear()">🔁 Run it again</button>
         <button class="secondary" onclick="backToSetup()">⚙ Change years</button>
       </div>
     </div>`
