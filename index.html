@@ -61,14 +61,13 @@
   #loadMsg.err { color: var(--danger); }
 
   /* setup */
-  .years-list { display: flex; gap: 10px; flex-wrap: wrap; }
-  .year-toggle {
-    padding: 9px 18px; border-radius: 999px; border: 1px solid #45456a;
-    background: var(--card); color: var(--muted); cursor: pointer;
-    font-size: .95rem; transition: all .15s; user-select: none;
+  .year-select {
+    background: var(--card); color: var(--text);
+    border: 1px solid #45456a; border-radius: 10px;
+    padding: 11px 14px; font-size: .95rem; cursor: pointer;
   }
-  .year-toggle.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
-  #setupCount { color: var(--muted); font-size: .92rem; margin: 18px 0 0; text-align: center; }
+  .year-select:focus { outline: none; border-color: var(--accent); }
+  .start-from { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
 
   /* battle */
   .stage-banner {
@@ -213,14 +212,14 @@
 
   <!-- ============ SETUP ============ -->
   <section id="setupPanel" class="panel hidden">
-    <h2>🎬 Choose the years to battle</h2>
-    <p class="hint">Each selected year shows its full lineup — you pick its one survivor. Every year's survivor then goes to the final deathmatch.</p>
-    <div class="years-list" id="yearsList"></div>
-    <p id="setupCount"></p>
+    <h2>🎬 Ready to battle</h2>
+    <p class="hint">Every year plays in order — you pick its one survivor. Every year's survivor then goes to the final deathmatch.</p>
     <div class="btn-row">
-      <button class="primary" onclick="startRun()">▶ Start</button>
-      <button class="secondary" onclick="selectAllYears(true)">Select all</button>
-      <button class="secondary" onclick="selectAllYears(false)">Deselect all</button>
+      <button class="primary" onclick="startRun()">▶ Start from the first year</button>
+    </div>
+    <div class="start-from">
+      <select id="yearStart" class="year-select"></select>
+      <button class="primary" onclick="startRunFrom()">▶ Start from this year</button>
     </div>
   </section>
 
@@ -275,7 +274,6 @@ async function loadData() {
 
 /* ================= RUN STATE ================= */
 const FINAL = "__FINAL__";
-let selectedYears = new Set();
 let stages = [];
 let stageIndex = 0;
 let pools = {};
@@ -476,35 +474,18 @@ function showSetup() {
   ["battlePanel", "winnerPanel", "interstitial"].forEach(id =>
     document.getElementById(id).classList.add("hidden"));
   document.getElementById("setupPanel").classList.remove("hidden");
-  const list = document.getElementById("yearsList");
-  const yrs = allYears();
-  for (const y of yrs) if (!selectedYears.has(y)) selectedYears.add(y);
-  for (const y of [...selectedYears]) if (!yrs.includes(y)) selectedYears.delete(y);
-  list.innerHTML = "";
-  for (const y of yrs) {
-    const count = yearsData[y].length;
-    const btn = document.createElement("button");
-    btn.className = "year-toggle" + (selectedYears.has(y) ? " on" : "");
-    btn.textContent = `${y} (${count})`;
-    btn.onclick = () => {
-      selectedYears.has(y) ? selectedYears.delete(y) : selectedYears.add(y);
-      btn.classList.toggle("on");
-      updateSetupCount();
-    };
-    list.appendChild(btn);
-  }
-  updateSetupCount();
-}
 
-function updateSetupCount() {
-  const n = allYears().filter(y => selectedYears.has(y))
-                      .reduce((t, y) => t + yearsData[y].length, 0);
-  document.getElementById("setupCount").textContent =
-    n ? `${n} songs in the arena.` : "Nothing selected — pick at least one year.";
-}
-function selectAllYears(on) {
-  selectedYears = new Set(on ? allYears() : []);
-  showSetup();
+  // Dropdown of start years (oldest first).
+  const sel = document.getElementById("yearStart");
+  const previous = sel.value;
+  sel.innerHTML = "";
+  for (const y of allYears()) {
+    const opt = document.createElement("option");
+    opt.value = y;
+    opt.textContent = y + " (" + yearsData[y].length + " songs)";
+    sel.appendChild(opt);
+  }
+  if (previous && yearsData[previous]) sel.value = previous;
 }
 
 function shuffled(arr) {
@@ -517,8 +498,9 @@ function shuffled(arr) {
 }
 
 /* ================= RUN ================= */
-function startRun() {
-  stages = allYears().filter(y => selectedYears.has(y)).slice();
+function startRunFromYear(startYear) {
+  const yrs = allYears();
+  stages = yrs.filter(y => y >= startYear);
   if (!stages.length) return;
   pools = {};
   history = [];
@@ -527,6 +509,14 @@ function startRun() {
   for (const y of stages) pools[y] = shuffled(yearsData[y]);
   document.getElementById("setupPanel").classList.add("hidden");
   beginStage();
+}
+
+function startRun() {
+  startRunFromYear(allYears()[0]);
+}
+
+function startRunFrom() {
+  startRunFromYear(document.getElementById("yearStart").value);
 }
 
 function beginStage() {
