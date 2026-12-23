@@ -1,0 +1,27 @@
+{
+  "_readme": "Add songs here. Required: id (unique), title, artist. Optional: album, year, searchTerm (overrides the iTunes query), country (iTunes store, default US). One song per album is recommended.",
+  "songs": [
+    { "id": "nicolas-jaar-space-is-only-noise", "title": "Colomb", "artist": "Nicolas Jaar", "album": "Space Is Only Noise", "year": 2011 },
+    { "id": "nicolas-jaar-sirens", "title": "No", "artist": "Nicolas Jaar", "album": "Sirens", "year": 2016 },
+    { "id": "nicolas-jaar-cenizas", "title": "Cenizas", "artist": "Nicolas Jaar", "album": "Cenizas", "year": 2020 },
+
+    { "id": "beach-house-devotion", "title": "Gila", "artist": "Beach House", "album": "Beach House", "year": 2006 },
+    { "id": "beach-house-teen-dream", "title": "Zebra", "artist": "Beach House", "album": "Teen Dream", "year": 2010 },
+    { "id": "beach-house-bloom", "title": "Myth", "artist": "Beach House", "album": "Bloom", "year": 2012 },
+    { "id": "beach-house-depression-cherry", "title": "Sparks", "artist": "Beach House", "album": "Depression Cherry", "year": 2015 },
+    { "id": "beach-house-7", "title": "Dive", "artist": "Beach House", "album": "7", "year": 2018 },
+
+    { "id": "charli-xcx-true-romance", "title": "You're the One", "artist": "Charli XCX", "album": "True Romance", "year": 2013 },
+    { "id": "charli-xcx-sucker", "title": "Boom Clap", "artist": "Charli XCX", "album": "Sucker", "year": 2014 },
+    { "id": "charli-xcx-charli", "title": "Gone", "artist": "Charli XCX", "album": "Charli", "year": 2019 },
+    { "id": "charli-xcx-brat", "title": "360", "artist": "Charli XCX", "album": "BRAT", "year": 2024 },
+
+    { "id": "kompromat-kompromat", "title": "Niemand", "artist": "Kompromat", "album": "Traum und Wahnsinn", "year": 2023, "searchTerm": "Kompromat Vitalic Rebeka Warrior" },
+
+    { "id": "odezenne-jeanine", "title": "Saleter", "artist": "Odezenne", "album": "Odezenne", "year": 2015 },
+    { "id": "odezenne-dolziger", "title": "Bouche à lèvres", "artist": "Odezenne", "album": "Dolziger Str. 2", "year": 2015 },
+    { "id": "odezenne-au-baccara", "title": "Au baccara", "artist": "Odezenne", "album": "Au baccara", "year": 2012 },
+
+    { "id": "gybe-coney-island", "title": "Peasantry or 'Light! Inside of Light!'", "artist": "Godspeed You! Black Emperor", "album": "Lift Your Skinny Fists Like Antennas to Heaven", "year": 2000, "searchTerm": "Godspeed You! Black Emperor Lift Your Skinny Fists" }
+  ]
+}
