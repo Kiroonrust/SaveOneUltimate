@@ -1,78 +1,22 @@
-// Entry point: screen router, data loading, game start and results.
+// Entry point: screens, persistent run history and sharing.
 import { loadPlaylist } from './data/loader.js';
 import { startGame, stopAudio } from './ui/game-ui.js';
-
-const screens = {
-  start: document.getElementById('screen-start'),
-  game: document.getElementById('screen-game'),
-  results: document.getElementById('screen-results'),
-};
-
-export function showScreen(name) {
-  if (name !== 'game') {
-    stopAudio();
-    activeGame?.stop();
-    activeGame = null;
-  }
-  for (const [key, el] of Object.entries(screens)) {
-    el.classList.toggle('is-active', key === name);
-  }
-}
-
-const howto = document.getElementById('dlg-howto');
-const arena = document.getElementById('arena');
-const champion = document.getElementById('champion');
-let playlist = null;
-let activeGame = null;
-
-function renderResults(game) {
-  champion.replaceChildren();
-  const title = document.createElement('h2');
-  title.textContent = game.champion.title;
-  const artist = document.createElement('p');
-  artist.textContent = game.champion.artist;
-  if (game.champion.cover) {
-    const img = document.createElement('img');
-    img.className = 'card__cover'; img.src = game.champion.cover; img.alt = '';
-    champion.append(img);
-  }
-  champion.append(title, artist);
-  if (game.ranking.length > 1) {
-    const ol = document.createElement('ol');
-    ol.className = 'ranking';
-    game.ranking.forEach((s) => {
-      const li = document.createElement('li');
-      li.textContent = `${s.title} (${s.artist})`;
-      ol.append(li);
-    });
-    champion.append(ol);
-  }
-  showScreen('results');
-}
-
-async function play() {
-  showScreen('game');
-  arena.innerHTML = '<p class="placeholder">Loading songs…</p>';
-  try {
-    if (!playlist) {
-      playlist = await loadPlaylist({
-        onProgress: (d, t) => { arena.innerHTML = `<p class="placeholder">Loading songs… ${d}/${t}</p>`; },
-      });
-    }
-    if (playlist.songs.length < 2) throw new Error('Not enough songs in data/songs.json.');
-    activeGame = startGame({ songs: playlist.songs, onFinish: renderResults });
-  } catch (err) {
-    arena.innerHTML = '';
-    const p = document.createElement('p');
-    p.className = 'placeholder';
-    p.textContent = `Error: ${err.message}`;
-    arena.append(p);
-  }
-}
-
-document.getElementById('btn-play').addEventListener('click', play);
-document.getElementById('btn-again').addEventListener('click', play);
-document.getElementById('btn-home-game').addEventListener('click', () => showScreen('start'));
-document.getElementById('btn-home-results').addEventListener('click', () => showScreen('start'));
-document.getElementById('btn-howto').addEventListener('click', () => howto.showModal());
-document.getElementById('btn-close-howto').addEventListener('click', () => howto.close());
+const screens={start:document.getElementById('screen-start'),game:document.getElementById('screen-game'),results:document.getElementById('screen-results')};
+const arena=document.getElementById('arena'), champion=document.getElementById('champion'), howto=document.getElementById('dlg-howto');
+let playlist=null,activeGame=null,current=null,audio=null;
+const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+const key='saveoneultimate.results.v1';
+function runs(){try{return JSON.parse(localStorage.getItem(key)||'[]')||[];}catch(_){return[];}}
+function save(list){try{localStorage.setItem(key,JSON.stringify(list));return true;}catch(_){return false;}}
+export function showScreen(name){if(name!=='game'){stopAudio();activeGame?.stop();activeGame=null;}for(const[k,v]of Object.entries(screens))v.classList.toggle('is-active',k===name);if(name==='start')historyList();}
+function historyList(){let box=document.getElementById('past-results');if(!box){box=node('section','past-results');box.id='past-results';const start=screens.start;start.append(node('h2','', 'Past results'),box);}box.replaceChildren();runs().forEach(r=>{const row=node('p');const open=node('button','btn',`${r.champion?.title||'Champion'} · ${new Date(r.timestamp).toLocaleString()}`);open.onclick=()=>renderResults(r);const del=node('button','btn btn--ghost','Delete');del.onclick=()=>{save(runs().filter(x=>x.id!==r.id));historyList();};row.append(open,del);box.append(row);});if(!box.childElementCount)box.append(node('p','card__meta','No saved runs yet.'));}
+function describe(r){return [`Save One Ultimate results`,`Champion: ${r.champion?.title||''} — ${r.champion?.artist||''}`,`${r.champion?.album||''} · ${r.champion?.year||''}`,`Deathmatch duels: ${r.duels}`,`Survivors by year: ${Object.entries(r.survivorsPerYear||{}).map(([y,n])=>`${y}: ${n}`).join(', ')}`,`Ranking:`,...(r.ranking||[]).map((s,i)=>`${i+1}. ${s.title} — ${s.artist}`)].join('\n');}
+function download(name,blob){const a=node('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function renderResults(r){current=r;champion.replaceChildren();const s=r.champion||{};if(s.cover){const img=node('img','result-cover');img.src=s.cover;img.alt=`${s.album||s.title} cover`;champion.append(img);}champion.append(node('h2','result-title',s.title||'Champion'),node('p','',s.artist||''),node('p','card__meta',[s.album,s.year].filter(Boolean).join(' · ')));
+if(s.previewUrl&&!s.noPreview){const b=node('button','btn','▶ Preview');b.onclick=()=>{if(audio){audio.pause();audio=null;b.textContent='▶ Preview';return;}audio=new Audio(s.previewUrl);audio.addEventListener('ended',()=>{audio=null;b.textContent='▶ Preview';});audio.play().catch(()=>{});b.textContent='■ Stop';};champion.append(b);}else{const a=node('a','btn','▶ YouTube');a.href=`https://www.youtube.com/results?search_query=${encodeURIComponent(`${s.title||''} ${s.artist||''}`)}`;a.target='_blank';a.rel='noopener noreferrer';champion.append(a);}
+const heading=node('h3','','Final ranking'),ol=node('ol','ranking');(r.ranking||[]).forEach((x,i)=>ol.append(node('li',i<3?`rank-${i+1}`:'',`${['🥇','🥈','🥉'][i]||`${i+1}.`} ${x.title} — ${x.artist}`)));champion.append(heading,ol,node('h3','','Run stats'),node('p','',`${r.duels} duels · Survivors per year: ${Object.entries(r.survivorsPerYear||{}).map(([y,n])=>`${y}: ${n}`).join(' · ')}`));
+let actions=document.getElementById('result-sharing');if(!actions){actions=node('div','result-actions');actions.id='result-sharing';document.getElementById('btn-again').before(actions);}actions.replaceChildren();const btn=(label,fn)=>{const b=node('button','btn',label);b.type='button';b.onclick=fn;actions.append(b);};btn('Copy results as text',async()=>{const t=describe(r);try{await navigator.clipboard.writeText(t);}catch(_){const x=node('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();}});btn('Download results as JSON',()=>download('saveoneultimate-results.json',new Blob([JSON.stringify(r,null,2)],{type:'application/json'})));btn('Download results as image',()=>imageCard(r));if(navigator.share)btn('Share',()=>navigator.share({title:'Save One Ultimate',text:describe(r)}).catch(()=>{}));showScreen('results');}
+function imageCard(r){const c=document.createElement('canvas');c.width=1200;c.height=700;const x=c.getContext('2d');function draw(){x.fillStyle='#071016';x.fillRect(0,0,1200,700);x.strokeStyle='#ffb347';x.lineWidth=5;x.strokeRect(24,24,1152,652);x.fillStyle='#ffb347';x.font='bold 34px sans-serif';x.fillText('SAVE ONE ULTIMATE',65,95);const s=r.champion||{};x.fillStyle='#fff';x.font='bold 48px sans-serif';x.fillText((s.title||'Champion').slice(0,28),65,230);x.font='32px sans-serif';x.fillText((s.artist||'').slice(0,36),65,285);x.font='24px sans-serif';x.fillText(`${s.album||''} · ${s.year||''} · ${r.duels} duels`,65,335);x.font='23px sans-serif';(r.ranking||[]).slice(0,5).forEach((s,i)=>x.fillText(`${i+1}. ${s.title} — ${s.artist}`,65,410+i*42));c.toBlob(b=>b&&download('saveoneultimate-results.png',b));}if(r.champion?.cover){const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{x.drawImage(img,800,130,300,300);draw();}catch(_){draw();}};img.onerror=draw;img.src=r.champion.cover;}else draw();}
+function finish(game){const result=game.finalResults||{},d=game.deathmatch;const survivors=(game.survivors||[]).reduce((a,s)=>{const y=String(s.year||'Unknown');a[y]=(a[y]||0)+1;return a;},{});const r={id:`${Date.now()}-${Math.random()}`,timestamp:new Date().toISOString(),champion:game.champion,ranking:game.ranking||[],survivorsPerYear:result.survivorsPerYear||survivors,bracketResults:result.bracketResults||(d?.eliminatedByRound||[]).map((songs,i)=>({round:d.rounds[i]?.bracketSize,eliminated:songs})),duels:d?d.duelNumber-1:0};const list=runs();list.unshift(r);save(list);renderResults(r);}
+async function play(){showScreen('game');arena.replaceChildren(node('p','placeholder','Loading songs…'));try{if(!playlist)playlist=await loadPlaylist({onProgress:(d,t)=>arena.replaceChildren(node('p','placeholder',`Loading songs… ${d}/${t}`))});if(playlist.songs.length<2)throw Error('Not enough songs in data/songs.json.');activeGame=startGame({songs:playlist.songs,onFinish:finish});}catch(e){arena.replaceChildren(node('p','placeholder',`Error: ${e.message}`));}}
+document.getElementById('btn-play').onclick=play;document.getElementById('btn-again').onclick=play;document.getElementById('btn-home-game').onclick=()=>showScreen('start');document.getElementById('btn-home-results').onclick=()=>showScreen('start');document.getElementById('btn-howto').onclick=()=>howto.showModal();document.getElementById('btn-close-howto').onclick=()=>howto.close();historyList();
