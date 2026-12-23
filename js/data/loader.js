@@ -1,5 +1,5 @@
 import { validateSongs } from './validate.js';
-import { resolveSongs } from './itunes.js';
+import { resolveSongs, getSwaps } from './itunes.js';
 
 // Resolve relative to the page (works on GitHub Pages sub-paths, never file:///).
 function toUrl(path) {
@@ -8,6 +8,7 @@ function toUrl(path) {
 
 // Loads data/songs.json, validates it, then resolves previews and covers from iTunes.
 // Songs with no iTunes preview are kept (flagged noPreview) so a YouTube link can be offered.
+// Swaps chosen earlier by the player (another track from the same album) are re-applied.
 export async function loadPlaylist({ url = 'data/songs.json', onProgress } = {}) {
   const target = toUrl(url);
   if (location.protocol === 'file:') {
@@ -29,7 +30,22 @@ export async function loadPlaylist({ url = 'data/songs.json', onProgress } = {})
 
   // Keep unresolved songs, playable through a YouTube link instead of a preview.
   const fallback = missing.map((m) => ({ ...m.song, noPreview: true }));
-  return { songs: [...songs, ...fallback], missing, warnings: report.warnings };
+  const all = [...songs, ...fallback];
+
+  // Re-apply the player's saved swaps (same album, different track).
+  const swaps = getSwaps();
+  const final = all.map((s) => (swaps[s.id] ? { ...s, ...swaps[s.id], swapped: true } : s));
+
+  logYearCounts(final);
+  return { songs: final, missing, warnings: report.warnings };
+}
+
+// Helps the playlist author spot years with fewer than 5 songs.
+function logYearCounts(songs) {
+  const counts = {};
+  songs.forEach((s) => { const y = s.year || 'Unknown'; counts[y] = (counts[y] || 0) + 1; });
+  const rows = Object.keys(counts).sort().map((y) => `${y}: ${counts[y]}${counts[y] < 5 ? '  <-- fewer than 5' : ''}`);
+  console.info('[songs per year]\n' + rows.join('\n'));
 }
 
 export function youtubeLink(song) {

@@ -16,7 +16,9 @@
 .hud { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; width: 100%; max-width: 1100px; }
 .btn { font: inherit; cursor: pointer; padding: 0.55rem 1rem; color: inherit; background: transparent; border: 1px solid rgba(120, 220, 230, 0.5); text-decoration: none; display: inline-block; text-align: center; }
 .btn:hover { box-shadow: 0 0 12px rgba(120, 220, 230, 0.45); }
+.btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 .btn--primary { border-color: #ffb347; color: #ffb347; }
+.btn--ghost { font-size: 0.85rem; opacity: 0.8; border-style: dashed; }
 .btn--back { opacity: 0.9; }
 .arena { width: 100%; max-width: 1100px; }
 .arena__hint { text-align: center; opacity: 0.8; margin: 1rem 0; }
@@ -28,3 +30,8 @@
 .card__artist, .card__meta { margin: 0; opacity: 0.8; }
 .card__actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; padding-top: 0.6rem; }
 .ranking { text-align: left; max-height: 40vh; overflow: auto; }
+
+/* Swap dialog */
+.swap { max-width: 480px; width: 92vw; }
+.swap__list { list-style: none; margin: 0.8rem 0; padding: 0; max-height: 50vh; overflow: auto; display: flex; flex-direction: column; gap: 0.4rem; }
+.swap__item { width: 100%; text-align: left; }
