@@ -82,13 +82,15 @@ async function openSwapDialog(song, onPick) {
 // mode: 'keep' (year battle, swap allowed) or 'duel' (deathmatch, no swap, pick the one you prefer).
 function card(song, mode, onChoose, onSwap) {
   const c = el('article', mode === 'duel' ? 'card card--duel' : 'card');
+  const artwork = mode === 'keep' ? el('div', 'card__artwork') : c;
   if (song.cover) {
     const img = el('img', 'card__cover');
     img.src = song.cover; img.alt = `${song.album || song.title} cover`;
-    c.append(img);
+    artwork.append(img);
   } else {
-    c.append(el('div', 'card__cover card__cover--empty', '♪'));
+    artwork.append(el('div', 'card__cover card__cover--empty', '♪'));
   }
+  if (mode === 'keep') c.append(artwork);
   c.append(el('h3', 'card__title', song.title), el('p', 'card__artist', song.artist));
   if (song.album) c.append(el('p', 'card__meta', `${song.album}${song.year ? ' · ' + song.year : ''}`));
 
@@ -106,7 +108,8 @@ function card(song, mode, onChoose, onSwap) {
       play.textContent = '■ Stop';
       audio.addEventListener('ended', stopAudio);
     });
-    row.append(play);
+    if (mode === 'keep') { play.classList.add('card__play--overlay'); artwork.append(play); }
+    else row.append(play);
   } else {
     const yt = el('a', 'btn card__play', '▶ Listen on YouTube');
     yt.href = youtubeLink(song); yt.target = '_blank'; yt.rel = 'noopener noreferrer';
@@ -117,7 +120,7 @@ function card(song, mode, onChoose, onSwap) {
   choose.addEventListener('click', () => onChoose(song));
   row.append(choose);
   if (mode === 'keep') {
-    const swap = el('button', 'btn btn--ghost', '⇄ Another song from this album');
+    const swap = el('button', 'btn btn--ghost card__swap', '⇄ Another song from this album');
     swap.type = 'button';
     swap.addEventListener('click', () => onSwap(song));
     row.append(swap);
@@ -156,14 +159,14 @@ export function startGame({ songs, onFinish }) {
   }
 
   function updateOverflow() {
-    const grid = arena.querySelector('.grid');
-    const overflowing = Boolean(grid && grid.scrollWidth > grid.clientWidth + 1);
+    const grid = arena.querySelector('.grid--year');
+    const overflowing = Boolean(grid && grid.scrollHeight > grid.clientHeight + 1);
     arena.classList.toggle('has-overflow', overflowing);
     if (grid) grid.classList.toggle('has-overflow', overflowing);
   }
 
   function renderYearCards(b) {
-    const grid = el('div', 'grid');
+    const grid = el('div', 'grid grid--year');
     b.contenders.forEach((s) => grid.append(card(
       s, 'keep',
       (x) => { keep(game, x.id); render(); },

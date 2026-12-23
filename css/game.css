@@ -13,7 +13,7 @@
 .logo__small { font-size: clamp(0.9rem, 2.6vw, 1.3rem); opacity: 0.8; letter-spacing: 0.3em; text-transform: uppercase; display: block; }
 
 /* Game layout */
-.hud { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; width: 100%; max-width: 1100px; }
+.hud { display: grid; grid-template-columns: auto auto minmax(3rem, 1fr) auto; align-items: center; gap: clamp(.4rem, 1vw, .9rem); width: 100%; max-width: none; }
 .btn { font: inherit; cursor: pointer; padding: 0.55rem 1rem; color: inherit; background: transparent; border: 1px solid rgba(120, 220, 230, 0.5); text-decoration: none; display: inline-block; text-align: center; }
 .btn:hover { box-shadow: 0 0 12px rgba(120, 220, 230, 0.45); }
 .btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
@@ -23,44 +23,50 @@
 /* Give the game the full desktop canvas instead of the narrow content column. */
 #screen-game { width: 100%; max-width: none; align-items: stretch; }
 .arena { position: relative; width: 100%; max-width: none; min-width: 0; }
+#screen-game { width: calc(100vw - 3rem); max-width: none; align-items: stretch; gap: clamp(.5rem, 1.2vh, .85rem); }
+#screen-game > .hud { flex: 0 0 auto; }
+#screen-game > .arena { flex: 1 1 auto; min-height: 0; }
+#screen-game .arena__hint { margin: .1rem 0 .35rem; font-size: .88rem; }
 .arena__hint { text-align: center; opacity: 0.8; margin: 1rem 0; }
-/* Year battles are a single horizontal strip; cards never wrap on desktop. */
-.grid {
-  display: flex;
+/* The arena inherits a multi-column grid from components.css. Span the entire
+   arena track so the year grid cannot collapse to one ~14rem grid cell. */
+.arena > .grid--year { grid-column: 1 / -1; }
+.grid--year {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   justify-content: center;
+  align-content: start;
   align-items: stretch;
-  gap: clamp(.75rem, 1vw, 1rem);
+  gap: clamp(.6rem, 1vw, .9rem);
   width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: .25rem .25rem .85rem;
-  scroll-snap-type: x proximity;
+  max-height: calc(100vh - 10rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: .2rem .35rem .9rem;
   scrollbar-width: thin;
   scrollbar-color: var(--amber, #ffb347) rgba(94, 231, 240, .14);
 }
-.grid::-webkit-scrollbar { height: 8px; }
-.grid::-webkit-scrollbar-track { background: rgba(94, 231, 240, .12); border-radius: 8px; }
-.grid::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--amber, #ffb347), var(--cyan, #5ee7f0)); border-radius: 8px; }
-.grid.has-overflow { justify-content: flex-start; }
+.grid--year::-webkit-scrollbar { width: 8px; }
+.grid--year::-webkit-scrollbar-track { background: rgba(94, 231, 240, .12); border-radius: 8px; }
+.grid--year::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--amber, #ffb347), var(--cyan, #5ee7f0)); border-radius: 8px; }
 .arena.has-overflow::after {
-  content: 'scroll →';
+  content: 'scroll ↓';
   position: absolute;
   z-index: 2;
   right: .65rem;
-  bottom: .9rem;
-  padding: .25rem .55rem;
+  bottom: .4rem;
+  padding: .2rem .5rem;
   border: 1px solid rgba(255, 179, 71, .55);
   border-radius: 2px;
   background: rgba(7, 16, 22, .88);
   color: var(--amber, #ffb347);
-  font: 700 .72rem/1.2 var(--font-display, sans-serif);
+  font: 700 .68rem/1.2 var(--font-display, sans-serif);
   letter-spacing: .08em;
   text-transform: uppercase;
   pointer-events: none;
 }
 .card {
-  flex: 0 0 clamp(250px, 17.4vw, 300px);
   min-width: 0;
   border: 1px solid rgba(120, 220, 230, 0.35);
   padding: clamp(.6rem, 1vw, .85rem);
@@ -68,13 +74,26 @@
   flex-direction: column;
   gap: .3rem;
   background: rgba(10, 25, 30, 0.6);
-  scroll-snap-align: start;
 }
+.grid--year > .card { width: 100%; max-width: 260px; justify-self: center; padding: clamp(.45rem, .7vw, .7rem); gap: .25rem; }
+.grid--year .card__title { margin: .1rem 0 0; font-size: clamp(.95rem, 1.1vw, 1.15rem); line-height: 1.15; }
+.grid--year .card__artist { font-size: .82rem; line-height: 1.1; text-transform: uppercase; letter-spacing: .06em; }
+.grid--year .card__meta { font-size: .74rem; line-height: 1.1; }
+.grid--year .card__cover { width: 100%; height: auto; max-height: min(21vh, 210px); aspect-ratio: 1; object-fit: cover; }
+.grid--year .card__artwork { position: relative; width: min(100%, clamp(130px, 20vh, 190px)); aspect-ratio: 1; align-self: center; overflow: hidden; }
+.grid--year .card__artwork .card__cover { width: 100%; height: 100%; max-height: none; }
+.grid--year .card__play--overlay { position: absolute; right: .45rem; bottom: .45rem; z-index: 1; width: auto; min-width: 2.5rem; padding: .35rem .55rem; background: rgba(5, 9, 13, .86); }
+.grid--year .card__actions { gap: .3rem; padding-top: .25rem; }
+.grid--year .card__actions .btn { padding: .36rem .5rem; font-size: .84rem; line-height: 1.05; }
+.grid--year .card__swap { padding: .16rem .25rem; font-size: .7rem; line-height: 1.05; border: 0; text-decoration: underline; text-underline-offset: 2px; }
+
 .card__cover { display: block; width: min(100%, 30vh); height: min(30vh, 300px); aspect-ratio: 1; object-fit: cover; align-self: center; }
 .card__cover--empty { display: grid; place-items: center; font-size: 3rem; background: rgba(120, 220, 230, 0.08); }
 .card__title { margin: 0.3rem 0 0; font-size: 1.15rem; }
 .card__artist, .card__meta { margin: 0; opacity: 0.8; }
 .card__actions { display: flex; flex-direction: column; gap: .35rem; margin-top: auto; padding-top: .4rem; }
+.grid--year .card__actions { margin-top: .1rem; }
+.grid--year .card__actions .btn--primary { font-weight: 800; }
 .card__actions .btn { padding: .42rem .65rem; font-size: .9rem; line-height: 1.15; }
 .ranking { text-align: left; max-height: 40vh; overflow: auto; }
 
@@ -116,14 +135,20 @@
   .hud { display: grid; grid-template-columns: 1fr auto; gap: .65rem; }
   .hud__progress { grid-column: 1 / -1; grid-row: 2; }
   .arena { grid-template-columns: 1fr; }
-  .grid { justify-content: flex-start; }
-  .card { flex-basis: min(82vw, 28rem); max-width: 28rem; width: 100%; margin-inline: auto; }
+  .grid--year { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); max-height: calc(100vh - 9rem); }
+  .grid--year > .card { max-width: 28rem; }
+  #screen-game { width: calc(100vw - 2rem); }
+  .hud { grid-template-columns: auto 1fr auto; gap: .4rem; }
+  .hud__round { grid-column: 2; grid-row: 1; }
+  .hud__progress { display: none; }
+  .grid--year .card__cover { max-height: 24vh; }
   .card__cover { width: min(100%, 30vh); height: min(30vh, 280px); }
   .duel { grid-template-columns: 1fr; }
   .duel .card { max-width: 28rem; }
   .duel__vs { justify-self: center; }
   .bracket-progress { flex-wrap: wrap; }
   .card__actions .btn { width: 100%; }
+  .grid--year .card__actions .card__swap { width: auto; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .btn, .hud__bar { transition: none; }
