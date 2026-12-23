@@ -20,16 +20,12 @@
 .btn--primary { border-color: #ffb347; color: #ffb347; }
 .btn--ghost { font-size: 0.85rem; opacity: 0.8; border-style: dashed; }
 .btn--back { opacity: 0.9; }
-/* Give the game the full desktop canvas instead of the narrow content column. */
-#screen-game { width: 100%; max-width: none; align-items: stretch; }
-.arena { position: relative; width: 100%; max-width: none; min-width: 0; }
 #screen-game { width: calc(100vw - 3rem); max-width: none; align-items: stretch; gap: clamp(.5rem, 1.2vh, .85rem); }
 #screen-game > .hud { flex: 0 0 auto; }
 #screen-game > .arena { flex: 1 1 auto; min-height: 0; }
 #screen-game .arena__hint { margin: .1rem 0 .35rem; font-size: .88rem; }
+.arena { position: relative; width: 100%; max-width: none; min-width: 0; }
 .arena__hint { text-align: center; opacity: 0.8; margin: 1rem 0; }
-/* The arena inherits a multi-column grid from components.css. Span the entire
-   arena track so the year grid cannot collapse to one ~14rem grid cell. */
 .arena > .grid--year { grid-column: 1 / -1; }
 .grid--year {
   display: grid;
@@ -110,15 +106,53 @@
 @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
-/* Deathmatch duel: two cards side by side with VS between them */
-.duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; width: min(100%, 1120px); margin: 0 auto; animation: fadein 0.3s ease; }
-.duel .card { width: 100%; max-width: 460px; justify-self: center; }
-.duel .card__cover { width: min(100%, 34vh); height: min(34vh, 420px); }
-.duel__vs { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--accent, #ffb347); text-shadow: 0 0 14px rgba(255, 179, 71, 0.6); }
+/* Deathmatch: bracket row on top, then two large duel cards with VS between them */
+.bracket-progress {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display, sans-serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+.bracket-progress li { padding: .3rem .7rem; border: 1px solid rgba(120, 220, 230, .35); opacity: .7; }
+.bracket-progress li.is-current { color: var(--amber, #ffb347); border-color: var(--amber, #ffb347); opacity: 1; }
+.bracket-progress li.is-complete { color: var(--cyan, #5ee7f0); border-color: var(--cyan, #5ee7f0); opacity: .9; }
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: stretch;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadein 0.3s ease;
+}
+.duel .card {
+  width: 100%;
+  padding: clamp(.9rem, 1.6vw, 1.4rem);
+  gap: .6rem;
+  align-items: center;
+  text-align: center;
+}
+.duel .card__artwork { width: min(100%, 46vh); aspect-ratio: 1; }
+.duel .card__artwork .card__cover,
+.duel .card__cover { width: 100%; height: 100%; max-height: none; aspect-ratio: 1; object-fit: cover; }
+.duel .card__title { font-size: clamp(1.3rem, 2.2vw, 1.9rem); margin: .3rem 0 0; }
+.duel .card__artist { font-size: clamp(1rem, 1.4vw, 1.25rem); }
+.duel .card__meta { font-size: .95rem; }
+.duel .card__actions { width: 100%; margin-top: .6rem; gap: .5rem; }
+.duel .card__actions .btn { padding: .7rem 1rem; font-size: 1rem; width: 100%; }
+.duel__vs { align-self: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.6rem); color: var(--accent, #ffb347); text-shadow: 0 0 14px rgba(255, 179, 71, 0.6); }
 @media (max-width: 640px) {
   .duel { grid-template-columns: 1fr; }
-  .duel .card { max-width: 28rem; }
   .duel__vs { justify-self: center; }
+  .duel .card__artwork { width: min(100%, 60vw); }
 }
 
 /* Finish states, bracket orientation, and compact-screen polish. */
@@ -128,8 +162,6 @@
 .btn:hover { transform: translateY(-1px); }
 .btn--primary:hover, .btn--primary:focus-visible { color: var(--bg-0); background: var(--amber); box-shadow: 0 0 18px var(--amber-glow); }
 .arena__hint { width: 100%; grid-column: 1 / -1; }
-.duel { width: 100%; }
-.bracket-progress li.is-complete { color: var(--cyan); border-color: var(--cyan); }
 @media (max-width: 640px) {
   #app { padding: 1rem; }
   .hud { display: grid; grid-template-columns: 1fr auto; gap: .65rem; }
@@ -143,10 +175,6 @@
   .hud__progress { display: none; }
   .grid--year .card__cover { max-height: 24vh; }
   .card__cover { width: min(100%, 30vh); height: min(30vh, 280px); }
-  .duel { grid-template-columns: 1fr; }
-  .duel .card { max-width: 28rem; }
-  .duel__vs { justify-self: center; }
-  .bracket-progress { flex-wrap: wrap; }
   .card__actions .btn { width: 100%; }
   .grid--year .card__actions .card__swap { width: auto; align-self: center; }
 }

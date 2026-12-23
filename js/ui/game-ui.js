@@ -82,7 +82,8 @@ async function openSwapDialog(song, onPick) {
 // mode: 'keep' (year battle, swap allowed) or 'duel' (deathmatch, no swap, pick the one you prefer).
 function card(song, mode, onChoose, onSwap) {
   const c = el('article', mode === 'duel' ? 'card card--duel' : 'card');
-  const artwork = mode === 'keep' ? el('div', 'card__artwork') : c;
+  // Both modes wrap the cover in .card__artwork so the cover is sized by its box.
+  const artwork = el('div', 'card__artwork');
   if (song.cover) {
     const img = el('img', 'card__cover');
     img.src = song.cover; img.alt = `${song.album || song.title} cover`;
@@ -90,7 +91,7 @@ function card(song, mode, onChoose, onSwap) {
   } else {
     artwork.append(el('div', 'card__cover card__cover--empty', '♪'));
   }
-  if (mode === 'keep') c.append(artwork);
+  c.append(artwork);
   c.append(el('h3', 'card__title', song.title), el('p', 'card__artist', song.artist));
   if (song.album) c.append(el('p', 'card__meta', `${song.album}${song.year ? ' · ' + song.year : ''}`));
 
@@ -189,7 +190,12 @@ export function startGame({ songs, onFinish }) {
   function bracketProgress(duel) {
     const track = el('ol', 'bracket-progress');
     track.setAttribute('aria-label', `Bracket round ${duel.roundIndex + 1} of ${duel.roundCount}`);
-    for (let i = 0; i < duel.roundCount; i++) { const size = 2 ** (duel.roundCount - i); const label = size === 16 ? 'R16' : size === 8 ? 'QF' : size === 4 ? 'SF' : size === 2 ? 'F' : `R${size}`; const step = el('li', i === duel.roundIndex ? 'is-current' : (i < duel.roundIndex ? 'is-complete' : ''), label); track.append(step); }
+    for (let i = 0; i < duel.roundCount; i++) {
+      const size = 2 ** (duel.roundCount - i);
+      const label = size === 16 ? 'R16' : size === 8 ? 'QF' : size === 4 ? 'SF' : size === 2 ? 'F' : `R${size}`;
+      const cls = i === duel.roundIndex ? 'is-current' : (i < duel.roundIndex ? 'is-complete' : '');
+      track.append(el('li', cls, label));
+    }
     return track;
   }
 
