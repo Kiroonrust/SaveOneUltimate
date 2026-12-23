@@ -149,9 +149,17 @@ export function startGame({ songs, onFinish }) {
   }
 
   function showTransition(title, subtitle) {
+    arena.classList.remove('has-overflow');
     const box = el('div', 'transition');
     box.append(el('p', 'eyebrow', subtitle), el('h2', 'transition__title', title), el('div', 'loader'));
     arena.replaceChildren(box);
+  }
+
+  function updateOverflow() {
+    const grid = arena.querySelector('.grid');
+    const overflowing = Boolean(grid && grid.scrollWidth > grid.clientWidth + 1);
+    arena.classList.toggle('has-overflow', overflowing);
+    if (grid) grid.classList.toggle('has-overflow', overflowing);
   }
 
   function renderYearCards(b) {
@@ -162,6 +170,7 @@ export function startGame({ songs, onFinish }) {
       (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); renderYearCards(b); }),
     )));
     arena.replaceChildren(el('p', 'arena__hint', 'Keep your favourite. The others are out.'), grid);
+    requestAnimationFrame(updateOverflow);
   }
 
   async function renderYear(b, my) {
@@ -213,9 +222,10 @@ export function startGame({ songs, onFinish }) {
     if (e.code === 'Space' && !e.repeat && (e.target === document.body || e.target === arena || e.target.classList?.contains('arena__hint'))) { e.preventDefault(); toggleAudio(); return; }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '1' || e.key === '2') { const cards = [...arena.querySelectorAll('.card')]; if (!cards.length) return; const i = (e.key === 'ArrowRight' || e.key === '2') ? cards.length - 1 : 0; const pick = cards[i].querySelector('.btn--primary'); if (pick) pick.click(); }
   }
+  window.addEventListener('resize', updateOverflow);
   document.addEventListener('keydown', onKeydown);
   render();
-  return { stop() { document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
+  return { stop() { window.removeEventListener('resize', updateOverflow); document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
   };
 }
 

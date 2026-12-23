@@ -20,15 +20,62 @@
 .btn--primary { border-color: #ffb347; color: #ffb347; }
 .btn--ghost { font-size: 0.85rem; opacity: 0.8; border-style: dashed; }
 .btn--back { opacity: 0.9; }
-.arena { width: 100%; max-width: 1100px; }
+/* Give the game the full desktop canvas instead of the narrow content column. */
+#screen-game { width: 100%; max-width: none; align-items: stretch; }
+.arena { position: relative; width: 100%; max-width: none; min-width: 0; }
 .arena__hint { text-align: center; opacity: 0.8; margin: 1rem 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
-.card { border: 1px solid rgba(120, 220, 230, 0.35); padding: 1rem; display: flex; flex-direction: column; gap: 0.4rem; background: rgba(10, 25, 30, 0.6); }
-.card__cover { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Year battles are a single horizontal strip; cards never wrap on desktop. */
+.grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(.75rem, 1vw, 1rem);
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .25rem .25rem .85rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--amber, #ffb347) rgba(94, 231, 240, .14);
+}
+.grid::-webkit-scrollbar { height: 8px; }
+.grid::-webkit-scrollbar-track { background: rgba(94, 231, 240, .12); border-radius: 8px; }
+.grid::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--amber, #ffb347), var(--cyan, #5ee7f0)); border-radius: 8px; }
+.grid.has-overflow { justify-content: flex-start; }
+.arena.has-overflow::after {
+  content: 'scroll →';
+  position: absolute;
+  z-index: 2;
+  right: .65rem;
+  bottom: .9rem;
+  padding: .25rem .55rem;
+  border: 1px solid rgba(255, 179, 71, .55);
+  border-radius: 2px;
+  background: rgba(7, 16, 22, .88);
+  color: var(--amber, #ffb347);
+  font: 700 .72rem/1.2 var(--font-display, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.card {
+  flex: 0 0 clamp(250px, 17.4vw, 300px);
+  min-width: 0;
+  border: 1px solid rgba(120, 220, 230, 0.35);
+  padding: clamp(.6rem, 1vw, .85rem);
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  background: rgba(10, 25, 30, 0.6);
+  scroll-snap-align: start;
+}
+.card__cover { display: block; width: min(100%, 30vh); height: min(30vh, 300px); aspect-ratio: 1; object-fit: cover; align-self: center; }
 .card__cover--empty { display: grid; place-items: center; font-size: 3rem; background: rgba(120, 220, 230, 0.08); }
 .card__title { margin: 0.3rem 0 0; font-size: 1.15rem; }
 .card__artist, .card__meta { margin: 0; opacity: 0.8; }
-.card__actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; padding-top: 0.6rem; }
+.card__actions { display: flex; flex-direction: column; gap: .35rem; margin-top: auto; padding-top: .4rem; }
+.card__actions .btn { padding: .42rem .65rem; font-size: .9rem; line-height: 1.15; }
 .ranking { text-align: left; max-height: 40vh; overflow: auto; }
 
 /* Swap dialog */
@@ -45,10 +92,13 @@
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
 /* Deathmatch duel: two cards side by side with VS between them */
-.duel { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; max-width: 820px; margin: 0 auto; animation: fadein 0.3s ease; }
+.duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; width: min(100%, 1120px); margin: 0 auto; animation: fadein 0.3s ease; }
+.duel .card { width: 100%; max-width: 460px; justify-self: center; }
+.duel .card__cover { width: min(100%, 34vh); height: min(34vh, 420px); }
 .duel__vs { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--accent, #ffb347); text-shadow: 0 0 14px rgba(255, 179, 71, 0.6); }
 @media (max-width: 640px) {
   .duel { grid-template-columns: 1fr; }
+  .duel .card { max-width: 28rem; }
   .duel__vs { justify-self: center; }
 }
 
@@ -66,8 +116,11 @@
   .hud { display: grid; grid-template-columns: 1fr auto; gap: .65rem; }
   .hud__progress { grid-column: 1 / -1; grid-row: 2; }
   .arena { grid-template-columns: 1fr; }
-  .card { max-width: 28rem; width: 100%; margin-inline: auto; }
+  .grid { justify-content: flex-start; }
+  .card { flex-basis: min(82vw, 28rem); max-width: 28rem; width: 100%; margin-inline: auto; }
+  .card__cover { width: min(100%, 30vh); height: min(30vh, 280px); }
   .duel { grid-template-columns: 1fr; }
+  .duel .card { max-width: 28rem; }
   .duel__vs { justify-self: center; }
   .bracket-progress { flex-wrap: wrap; }
   .card__actions .btn { width: 100%; }
