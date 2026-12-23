@@ -1,6 +1,6 @@
 import { youtubeLink } from '../data/loader.js';
 import { getAlbumTracks, saveSwap } from '../data/itunes.js';
-import { createGame, currentBattle, keep, drop, progress } from '../game/engine.js';
+import { createGame, currentBattle, currentDuel, keep, pickDuelWinner, progress } from '../game/engine.js';
 
 let audio = null;
 let playingId = null;
@@ -17,6 +17,18 @@ function el(tag, cls, text) {
   if (text !== undefined) e.textContent = text;
   return e;
 }
+
+// Preloads cover images. Never blocks longer than timeoutMs, so a slow image can't stall the game.
+function preloadCovers(songs, timeoutMs = 8000) {
+  const loads = songs.filter((s) => s.cover).map((s) => new Promise((resolve) => {
+    const img = new Image();
+    img.onload = img.onerror = () => resolve();
+    img.src = s.cover;
+  }));
+  return Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, timeoutMs))]);
+}
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Opens a dialog listing the other tracks of the song's album. Calls onPick(replacement) on choice.
 async function openSwapDialog(song, onPick) {
@@ -62,8 +74,9 @@ async function openSwapDialog(song, onPick) {
   }
 }
 
-function card(song, battle, onKeep, onDrop, onSwap) {
-  const c = el('article', 'card');
+// mode: 'keep' (year battle, swap allowed) or 'duel' (deathmatch, no swap, pick the one you prefer).
+function card(song, mode, onChoose, onSwap) {
+  const c = el('article', mode === 'duel' ? 'card card--duel' : 'card');
   if (song.cover) {
     const img = el('img', 'card__cover');
     img.src = song.cover; img.alt = `${song.album || song.title} cover`;
@@ -93,13 +106,16 @@ function card(song, battle, onKeep, onDrop, onSwap) {
     yt.href = youtubeLink(song); yt.target = '_blank'; yt.rel = 'noopener noreferrer';
     row.append(yt);
   }
-  const choose = el('button', 'btn btn--primary', battle.kind === 'deathmatch' ? 'Drop' : 'Keep');
+  const choose = el('button', 'btn btn--primary', mode === 'duel' ? 'I prefer this one' : 'Keep');
   choose.type = 'button';
-  choose.addEventListener('click', () => (battle.kind === 'deathmatch' ? onDrop(song) : onKeep(song)));
-  const swap = el('button', 'btn btn--ghost', '⇄ Another song from this album');
-  swap.type = 'button';
-  swap.addEventListener('click', () => onSwap(song));
-  row.append(choose, swap);
+  choose.addEventListener('click', () => onChoose(song));
+  row.append(choose);
+  if (mode === 'keep') {
+    const swap = el('button', 'btn btn--ghost', '⇄ Another song from this album');
+    swap.type = 'button';
+    swap.addEventListener('click', () => onSwap(song));
+    row.append(swap);
+  }
   c.append(row);
   return c;
 }
@@ -110,42 +126,73 @@ export function startGame({ songs, onFinish }) {
   const round = document.getElementById('hud-round');
   const bar = document.getElementById('hud-bar');
   const count = document.getElementById('hud-count');
+  let token = 0; // invalidates stale async renders (e.g. user left the game)
 
-  // Replace a song everywhere it lives in the game state (battles, survivors, deathmatch).
+  // Replace a song everywhere it lives in the game state (battles, survivors).
   function applySwap(song, replacement) {
     const patch = (s) => (s.id === song.id ? Object.assign(s, replacement, { swapped: true }) : s);
     game.battles.forEach((b) => b.contenders.forEach(patch));
     game.survivors.forEach(patch);
-    game.deathmatch?.contenders.forEach(patch);
     saveSwap(song.id, replacement);
+  }
+
+  function setHud(label, p) {
+    round.textContent = label;
+    bar.style.width = `${Math.round(((p.step - 1) / Math.max(p.total, 1)) * 100)}%`;
+    count.textContent = `${p.step} / ${p.total}`;
+  }
+
+  function showTransition(title, subtitle) {
+    const box = el('div', 'transition');
+    box.append(el('p', 'eyebrow', subtitle), el('h2', 'transition__title', title), el('div', 'loader'));
+    arena.replaceChildren(box);
+  }
+
+  async function renderYear(b, my) {
+    const p = progress(game);
+    setHud(`Battle ${p.label}`, p);
+    showTransition(p.label, 'Next battle');
+    // Load this year's covers now (not all years at the start), but show the screen at least briefly.
+    await Promise.all([preloadCovers(b.contenders), wait(900)]);
+    if (my !== token) return;
+    const grid = el('div', 'grid');
+    b.contenders.forEach((s) => grid.append(card(
+      s, 'keep',
+      (x) => { keep(game, x.id); render(); },
+      (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); renderYear(b, ++token); }),
+    )));
+    arena.replaceChildren(el('p', 'arena__hint', 'Keep your favourite. The others are out.'), grid);
+  }
+
+  async function renderDuel(my) {
+    const duel = currentDuel(game);
+    const p = progress(game);
+    setHud('Deathmatch', p);
+    if (duel.number === 1) {
+      showTransition('Deathmatch', 'The survivors face off');
+      await Promise.all([preloadCovers(game.survivors), wait(1200)]);
+      if (my !== token) return;
+    } else {
+      await preloadCovers(duel.contenders, 4000);
+      if (my !== token) return;
+    }
+    const wrap = el('div', 'duel');
+    duel.contenders.forEach((s, i) => {
+      wrap.append(card(s, 'duel', (x) => { pickDuelWinner(game, x.id); render(); }));
+      if (i === 0) wrap.append(el('div', 'duel__vs', 'VS'));
+    });
+    arena.replaceChildren(el('p', 'arena__hint', `Duel ${duel.number} of ${duel.total}: pick the song you prefer. The other is eliminated.`), wrap);
   }
 
   function render() {
     stopAudio();
+    const my = ++token;
     if (game.phase === 'done') { onFinish(game); return; }
-    // Guard: no current battle but several survivors left.
-    if (!currentBattle(game)) { if (game.survivors.length > 1) { keep(game, null); } }
-    const b = currentBattle(game);
-    const p = progress(game);
-    round.textContent = b.kind === 'deathmatch' ? 'Deathmatch' : `Battle ${p.label}`;
-    bar.style.width = `${Math.round(((p.step - 1) / p.total) * 100)}%`;
-    count.textContent = `${p.step} / ${p.total}`;
-    arena.replaceChildren(
-      ...(b.kind === 'deathmatch' ? [el('p', 'arena__hint', 'Drop the song you like least. Last one standing wins.')] : [el('p', 'arena__hint', 'Keep your favourite. The others are out.')]),
-      (() => {
-        const grid = el('div', 'grid');
-        b.contenders.forEach((s) => grid.append(card(
-          s, b,
-          (x) => { keep(game, x.id); render(); },
-          (x) => { drop(game, x.id); render(); },
-          (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); render(); }),
-        )));
-        return grid;
-      })()
-    );
+    if (game.phase === 'years') { renderYear(currentBattle(game), my); return; }
+    renderDuel(my);
   }
   render();
-  return { stop: stopAudio };
+  return { stop() { token++; stopAudio(); } };
 }
 
 export { stopAudio };
