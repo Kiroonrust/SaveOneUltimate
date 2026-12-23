@@ -1,5 +1,5 @@
 {
-  "_readme": "Add songs here. Required: id (unique), title, artist. Optional: album, year, searchTerm (overrides the iTunes query), country (iTunes store, default US). One song per album is recommended.",
+  "_readme": "Add songs here. Required: id (unique), title, artist. Optional: album, year, searchTerm (overrides the iTunes query), country (iTunes store, default US), youtube (a YouTube URL used when iTunes has no preview). One song per album is recommended.",
   "songs": [
     { "id": "nicolas-jaar-space-is-only-noise", "title": "Colomb", "artist": "Nicolas Jaar", "album": "Space Is Only Noise", "year": 2011 },
     { "id": "nicolas-jaar-sirens", "title": "No", "artist": "Nicolas Jaar", "album": "Sirens", "year": 2016 },
@@ -18,10 +18,9 @@
 
     { "id": "kompromat-kompromat", "title": "Niemand", "artist": "Kompromat", "album": "Traum und Wahnsinn", "year": 2023, "searchTerm": "Kompromat Vitalic Rebeka Warrior" },
 
-    { "id": "odezenne-jeanine", "title": "Saleter", "artist": "Odezenne", "album": "Odezenne", "year": 2015 },
     { "id": "odezenne-dolziger", "title": "Bouche à lèvres", "artist": "Odezenne", "album": "Dolziger Str. 2", "year": 2015 },
     { "id": "odezenne-au-baccara", "title": "Au baccara", "artist": "Odezenne", "album": "Au baccara", "year": 2012 },
 
-    { "id": "gybe-coney-island", "title": "Peasantry or 'Light! Inside of Light!'", "artist": "Godspeed You! Black Emperor", "album": "Lift Your Skinny Fists Like Antennas to Heaven", "year": 2000, "searchTerm": "Godspeed You! Black Emperor Lift Your Skinny Fists" }
+    { "id": "gybe-lift-your-skinny-fists", "title": "Sleep", "artist": "Godspeed You! Black Emperor", "album": "Lift Your Skinny Fists Like Antennas to Heaven", "year": 2000, "searchTerm": "Godspeed You! Black Emperor Lift Your Skinny Fists" }
   ]
 }
