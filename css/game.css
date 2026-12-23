@@ -106,51 +106,40 @@
 @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
-/* Deathmatch: bracket row on top, then two large duel cards with VS between them */
-.bracket-progress {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-display, sans-serif);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  font-size: .85rem;
-}
-.bracket-progress li { padding: .3rem .7rem; border: 1px solid rgba(120, 220, 230, .35); opacity: .7; }
-.bracket-progress li.is-current { color: var(--amber, #ffb347); border-color: var(--amber, #ffb347); opacity: 1; }
-.bracket-progress li.is-complete { color: var(--cyan, #5ee7f0); border-color: var(--cyan, #5ee7f0); opacity: .9; }
+/* Deathmatch: give the duel the full arena width, with balanced cards. */
+.arena > .duel { grid-column: 1 / -1; min-width: 0; }
 .duel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 2.5rem);
   align-items: stretch;
   width: 100%;
-  max-width: 1400px;
+  min-width: 0;
+  max-width: 1200px;
   margin: 0 auto;
   animation: fadein 0.3s ease;
 }
 .duel .card {
   width: 100%;
+  min-width: 0;
   padding: clamp(.9rem, 1.6vw, 1.4rem);
   gap: .6rem;
   align-items: center;
   text-align: center;
 }
-.duel .card__artwork { width: min(100%, 46vh); aspect-ratio: 1; }
+.duel .card__artwork { width: min(100%, 40vh, 480px); aspect-ratio: 1; }
 .duel .card__artwork .card__cover,
 .duel .card__cover { width: 100%; height: 100%; max-height: none; aspect-ratio: 1; object-fit: cover; }
-.duel .card__title { font-size: clamp(1.3rem, 2.2vw, 1.9rem); margin: .3rem 0 0; }
+.duel .card__title { max-width: 100%; overflow-wrap: anywhere; font-size: clamp(1.3rem, 2.2vw, 1.9rem); margin: .3rem 0 0; }
+.duel .card__artist, .duel .card__meta { max-width: 100%; overflow-wrap: anywhere; }
 .duel .card__artist { font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .duel .card__meta { font-size: .95rem; }
 .duel .card__actions { width: 100%; margin-top: .6rem; gap: .5rem; }
 .duel .card__actions .btn { padding: .7rem 1rem; font-size: 1rem; width: 100%; }
 .duel__vs { align-self: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.6rem); color: var(--accent, #ffb347); text-shadow: 0 0 14px rgba(255, 179, 71, 0.6); }
-@media (max-width: 640px) {
-  .duel { grid-template-columns: 1fr; }
+@media (max-width: 700px) {
+  .arena > .duel { grid-column: 1 / -1; }
+  .duel { grid-template-columns: minmax(0, 1fr); }
   .duel__vs { justify-self: center; }
   .duel .card__artwork { width: min(100%, 60vw); }
 }

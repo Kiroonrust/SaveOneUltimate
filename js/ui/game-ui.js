@@ -187,18 +187,6 @@ export function startGame({ songs, onFinish }) {
     renderYearCards(b);
   }
 
-  function bracketProgress(duel) {
-    const track = el('ol', 'bracket-progress');
-    track.setAttribute('aria-label', `Bracket round ${duel.roundIndex + 1} of ${duel.roundCount}`);
-    for (let i = 0; i < duel.roundCount; i++) {
-      const size = 2 ** (duel.roundCount - i);
-      const label = size === 16 ? 'R16' : size === 8 ? 'QF' : size === 4 ? 'SF' : size === 2 ? 'F' : `R${size}`;
-      const cls = i === duel.roundIndex ? 'is-current' : (i < duel.roundIndex ? 'is-complete' : '');
-      track.append(el('li', cls, label));
-    }
-    return track;
-  }
-
   async function renderDuel(my) {
     const duel = currentDuel(game);
     const p = progress(game);
@@ -216,7 +204,7 @@ export function startGame({ songs, onFinish }) {
       wrap.append(card(s, 'duel', (x) => { pickDuelWinner(game, x.id); render(); }));
       if (i === 0) wrap.append(el('div', 'duel__vs', 'VS'));
     });
-    arena.replaceChildren(el('p', 'arena__hint', `${duel.round} · Match ${duel.number}/${duel.total} — the loser is eliminated.`), bracketProgress(duel), wrap);
+    arena.replaceChildren(el('p', 'arena__hint', 'The loser is eliminated.'), wrap);
   }
 
   function render() {
