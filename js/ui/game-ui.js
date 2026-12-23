@@ -4,6 +4,7 @@ import { createGame, currentBattle, currentDuel, keep, pickDuelWinner, progress 
 
 let audio = null;
 let playingId = null;
+let cancelActiveSequence = null;
 function toggleAudio() {
   if (!audio) { const play = document.querySelector('.card__play[data-song-id]'); if (play) play.click(); return; }
   if (audio.paused) { audio.play(); document.querySelectorAll('.card__play').forEach((b) => { if (b.dataset.songId === playingId) b.textContent = 'Ⅱ Pause'; }); }
@@ -11,6 +12,9 @@ function toggleAudio() {
 }
 
 function stopAudio() {
+  const cancel = cancelActiveSequence;
+  cancelActiveSequence = null;
+  if (cancel) cancel();
   if (audio) { audio.pause(); audio = null; }
   playingId = null;
   document.querySelectorAll('.card__play').forEach((b) => { if (b.tagName === 'BUTTON') b.textContent = '▶ Preview'; });
@@ -101,11 +105,13 @@ function card(song, mode, onChoose, onSwap) {
     play.type = 'button';
     play.dataset.songId = song.id;
     play.addEventListener('click', () => {
+      if (cancelActiveSequence) { const cancel = cancelActiveSequence; cancelActiveSequence = null; cancel(); }
       if (playingId === song.id) { toggleAudio(); return; }
       stopAudio();
       audio = new Audio(song.previewUrl);
       playingId = song.id;
-      audio.play();
+      const result = audio.play();
+      if (result && typeof result.catch === 'function') result.catch(() => { if (playingId === song.id) stopAudio(); });
       play.textContent = '■ Stop';
       audio.addEventListener('ended', stopAudio);
     });
@@ -137,6 +143,7 @@ export function startGame({ songs, onFinish }) {
   const bar = document.getElementById('hud-bar');
   const count = document.getElementById('hud-count');
   let token = 0; // invalidates stale async renders (e.g. user left the game)
+  let sequence = null;
 
   // Replace a song everywhere it lives in the game state (battles, survivors).
   function applySwap(song, replacement) {
@@ -166,15 +173,150 @@ export function startGame({ songs, onFinish }) {
     if (grid) grid.classList.toggle('has-overflow', overflowing);
   }
 
-  function renderYearCards(b) {
-    const grid = el('div', 'grid grid--year');
-    b.contenders.forEach((s) => grid.append(card(
-      s, 'keep',
-      (x) => { keep(game, x.id); render(); },
-      (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); renderYearCards(b); }),
-    )));
-    arena.replaceChildren(el('p', 'arena__hint', 'Keep your favourite. The others are out.'), grid);
+  function makeYearCard(song) {
+    const c = card(song, 'keep',
+      (x) => { if (!c.classList.contains('is-unrevealed')) { keep(game, x.id); render(); } },
+      (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); refreshYearCard(x); }),
+    );
+    c.dataset.songId = song.id;
+    return c;
+  }
+
+  function refreshYearCard(song) {
+    const old = arena.querySelector(`.grid--year [data-song-id="${CSS.escape(song.id)}"]`);
+    if (!old || old.classList.contains('is-unrevealed')) return;
+    old.replaceWith(makeYearCard(song));
+  }
+
+  function revealYearSong(index) {
+    if (!sequence || sequence.done || sequence.my !== token) return;
+    const song = sequence.b.contenders[index];
+    if (!song) { finishYearSequence(sequence); return; }
+    const old = sequence.grid.children[index];
+    if (old) old.replaceWith(makeYearCard(song));
+    sequence.revealed = index + 1;
+    const revealed = sequence.grid.children[index];
+    revealed?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
     requestAnimationFrame(updateOverflow);
+    if (song.previewUrl && !song.noPreview) {
+      stopSequenceAudio();
+      audio = new Audio(song.previewUrl);
+      playingId = song.id;
+      const currentAudio = audio;
+      currentAudio.volume = 1;
+      sequence.currentAudio = currentAudio;
+      const playResult = currentAudio.play();
+      if (playResult && typeof playResult.catch === 'function') playResult.catch(() => {
+        if (sequence !== seq || seq.done || seq.currentAudio !== currentAudio) return;
+        const prompt = el('button', 'btn year-audio-prompt', 'Tap to enable song previews');
+        prompt.type = 'button';
+        prompt.addEventListener('click', () => {
+          const retry = currentAudio.play();
+          if (retry && typeof retry.catch === 'function') retry.catch(() => {});
+          prompt.remove();
+        }, { once: true });
+        arena.append(prompt);
+      });
+      sequence.timer = setTimeout(() => fadeAndAdvance(sequence, index), 4200);
+    } else {
+      sequence.timer = setTimeout(() => advanceYearSequence(sequence, index), 3000);
+    }
+  }
+
+  function stopSequenceAudio() {
+    if (audio) { audio.pause(); audio = null; }
+    playingId = null;
+  }
+
+  function fadeAndAdvance(seq, index) {
+    if (sequence !== seq || seq.done) return;
+    const currentAudio = seq.currentAudio;
+    if (!currentAudio) { advanceYearSequence(seq, index); return; }
+    const originalVolume = Number.isFinite(currentAudio.volume) ? currentAudio.volume : 1;
+    const started = Date.now();
+    const fadeMs = 800;
+    seq.fade = setInterval(() => {
+      if (sequence !== seq || seq.done) return;
+      const fraction = Math.min(1, (Date.now() - started) / fadeMs);
+      try { currentAudio.volume = originalVolume * (1 - fraction); } catch (_) { /* iOS volume may be read-only. */ }
+      if (fraction >= 1) {
+        clearInterval(seq.fade); seq.fade = null;
+        currentAudio.pause();
+        arena.querySelector('.year-audio-prompt')?.remove();
+        try { currentAudio.volume = originalVolume; } catch (_) { /* iOS volume may be read-only. */ }
+        if (audio === currentAudio) audio = null;
+        seq.currentAudio = null;
+        advanceYearSequence(seq, index);
+      }
+    }, 50);
+  }
+
+  function advanceYearSequence(seq, index) {
+    if (sequence !== seq || seq.done) return;
+    clearTimeout(seq.timer); seq.timer = null;
+    if (seq.fade) { clearInterval(seq.fade); seq.fade = null; }
+    if (seq.currentAudio) {
+      seq.currentAudio.pause();
+      arena.querySelector('.year-audio-prompt')?.remove();
+      try { seq.currentAudio.volume = 1; } catch (_) { /* iOS volume may be read-only. */ }
+      if (audio === seq.currentAudio) audio = null;
+      seq.currentAudio = null;
+    }
+    playingId = null;
+    revealYearSong(index + 1);
+  }
+
+  function finishYearSequence(seq) {
+    if (sequence !== seq) return;
+    seq.done = true;
+    clearTimeout(seq.timer); if (seq.fade) clearInterval(seq.fade);
+    seq.timer = seq.fade = null;
+    sequence = null;
+    cancelActiveSequence = null;
+    stopSequenceAudio();
+    requestAnimationFrame(updateOverflow);
+  }
+
+  function cancelYearSequence(showAll = false) {
+    const seq = sequence;
+    if (!seq) return;
+    seq.done = true;
+    clearTimeout(seq.timer); if (seq.fade) clearInterval(seq.fade);
+    if (seq.currentAudio) {
+      seq.currentAudio.pause();
+      arena.querySelector('.year-audio-prompt')?.remove();
+      try { seq.currentAudio.volume = 1; } catch (_) { /* iOS volume may be read-only. */ }
+    }
+    if (audio === seq.currentAudio) audio = null;
+    seq.currentAudio = null;
+    sequence = null;
+    cancelActiveSequence = null;
+    if (showAll) {
+      seq.b.contenders.forEach((song, i) => { if (seq.grid.children[i]?.classList.contains('is-unrevealed')) seq.grid.children[i].replaceWith(makeYearCard(song)); });
+      seq.revealed = seq.b.contenders.length;
+      requestAnimationFrame(updateOverflow);
+    }
+  }
+
+  function renderYearCards(b, my) {
+    const grid = el('div', 'grid grid--year');
+    b.contenders.forEach((song) => {
+      const placeholder = el('article', 'card card--unrevealed is-unrevealed');
+      placeholder.append(el('div', 'card__artwork card__artwork--placeholder', '♪'), el('h3', 'card__title', 'Up next…'), el('p', 'card__artist', 'Listen and choose'));
+      placeholder.dataset.songId = song.id;
+      grid.append(placeholder);
+    });
+    const hint = el('p', 'arena__hint', 'Keep your favourite. The others are out.');
+    const skip = el('button', 'btn btn--ghost year-skip', 'Skip previews · Show all songs');
+    skip.type = 'button';
+    skip.addEventListener('click', () => cancelYearSequence(true));
+    arena.replaceChildren(hint, skip, grid);
+    sequence = { b, my, grid, revealed: 0, timer: null, fade: null, currentAudio: null, done: false };
+    const seq = sequence;
+    const cancel = () => cancelYearSequence(false);
+    cancelActiveSequence = cancel;
+    requestAnimationFrame(updateOverflow);
+    revealYearSong(0);
   }
 
   async function renderYear(b, my) {
@@ -184,7 +326,7 @@ export function startGame({ songs, onFinish }) {
     // Load this year's covers now (not all years at the start), but show the screen at least briefly.
     await Promise.all([preloadCovers(b.contenders), wait(900)]);
     if (my !== token) return;
-    renderYearCards(b);
+    renderYearCards(b, my);
   }
 
   async function renderDuel(my) {
@@ -215,14 +357,17 @@ export function startGame({ songs, onFinish }) {
     renderDuel(my);
   }
   function onKeydown(e) {
+    if (sequence && e.code === 'Space' && !e.repeat) { const t=e.target; if (t.closest?.('button, a, input, select, textarea, [role=button]')) { e.preventDefault(); e.stopPropagation(); return; } e.preventDefault(); e.stopPropagation(); if (sequence) advanceYearSequence(sequence, sequence.revealed - 1); return; }
     if (e.key === 'Escape') { if (confirm('Leave this game and return to the main menu?')) { stopAudio(); document.getElementById('btn-home-game').click(); } return; }
-    if (e.code === 'Space' && !e.repeat && (e.target === document.body || e.target === arena || e.target.classList?.contains('arena__hint'))) { e.preventDefault(); toggleAudio(); return; }
+    if (e.code === 'Space' && !e.repeat) { const t=e.target; if (t.closest?.('button, a, input, select, textarea, [role=button]')) { e.preventDefault(); e.stopPropagation(); return; } e.preventDefault(); toggleAudio(); return; }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '1' || e.key === '2') { const cards = [...arena.querySelectorAll('.card')]; if (!cards.length) return; const i = (e.key === 'ArrowRight' || e.key === '2') ? cards.length - 1 : 0; const pick = cards[i].querySelector('.btn--primary'); if (pick) pick.click(); }
   }
+  function onArenaClick(e) { if (!sequence || e.target.closest('button, a, input, select, textarea, [role=button], .card__actions')) return; advanceYearSequence(sequence, sequence.revealed - 1); }
+  arena.addEventListener('click', onArenaClick);
   window.addEventListener('resize', updateOverflow);
   document.addEventListener('keydown', onKeydown);
   render();
-  return { stop() { window.removeEventListener('resize', updateOverflow); document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
+  return { stop() { window.removeEventListener('resize', updateOverflow); arena.removeEventListener('click', onArenaClick); document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
   };
 }
 
