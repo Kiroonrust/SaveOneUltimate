@@ -4,6 +4,11 @@ import { createGame, currentBattle, currentDuel, keep, pickDuelWinner, progress 
 
 let audio = null;
 let playingId = null;
+function toggleAudio() {
+  if (!audio) { const play = document.querySelector('.card__play[data-song-id]'); if (play) play.click(); return; }
+  if (audio.paused) { audio.play(); document.querySelectorAll('.card__play').forEach((b) => { if (b.dataset.songId === playingId) b.textContent = 'Ⅱ Pause'; }); }
+  else { audio.pause(); document.querySelectorAll('.card__play').forEach((b) => { if (b.dataset.songId === playingId) b.textContent = '▶ Resume'; }); }
+}
 
 function stopAudio() {
   if (audio) { audio.pause(); audio = null; }
@@ -91,8 +96,9 @@ function card(song, mode, onChoose, onSwap) {
   if (song.previewUrl && !song.noPreview) {
     const play = el('button', 'btn card__play', '▶ Preview');
     play.type = 'button';
+    play.dataset.songId = song.id;
     play.addEventListener('click', () => {
-      if (playingId === song.id) { stopAudio(); return; }
+      if (playingId === song.id) { toggleAudio(); return; }
       stopAudio();
       audio = new Audio(song.previewUrl);
       playingId = song.id;
@@ -148,6 +154,16 @@ export function startGame({ songs, onFinish }) {
     arena.replaceChildren(box);
   }
 
+  function renderYearCards(b) {
+    const grid = el('div', 'grid');
+    b.contenders.forEach((s) => grid.append(card(
+      s, 'keep',
+      (x) => { keep(game, x.id); render(); },
+      (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); renderYearCards(b); }),
+    )));
+    arena.replaceChildren(el('p', 'arena__hint', 'Keep your favourite. The others are out.'), grid);
+  }
+
   async function renderYear(b, my) {
     const p = progress(game);
     setHud(`Battle ${p.label}`, p);
@@ -155,20 +171,21 @@ export function startGame({ songs, onFinish }) {
     // Load this year's covers now (not all years at the start), but show the screen at least briefly.
     await Promise.all([preloadCovers(b.contenders), wait(900)]);
     if (my !== token) return;
-    const grid = el('div', 'grid');
-    b.contenders.forEach((s) => grid.append(card(
-      s, 'keep',
-      (x) => { keep(game, x.id); render(); },
-      (x) => openSwapDialog(x, (replacement) => { applySwap(x, replacement); renderYear(b, ++token); }),
-    )));
-    arena.replaceChildren(el('p', 'arena__hint', 'Keep your favourite. The others are out.'), grid);
+    renderYearCards(b);
+  }
+
+  function bracketProgress(duel) {
+    const track = el('ol', 'bracket-progress');
+    track.setAttribute('aria-label', `Bracket round ${duel.roundIndex + 1} of ${duel.roundCount}`);
+    for (let i = 0; i < duel.roundCount; i++) { const size = 2 ** (duel.roundCount - i); const label = size === 16 ? 'R16' : size === 8 ? 'QF' : size === 4 ? 'SF' : size === 2 ? 'F' : `R${size}`; const step = el('li', i === duel.roundIndex ? 'is-current' : (i < duel.roundIndex ? 'is-complete' : ''), label); track.append(step); }
+    return track;
   }
 
   async function renderDuel(my) {
     const duel = currentDuel(game);
     const p = progress(game);
-    setHud('Deathmatch', p);
-    if (duel.number === 1) {
+    setHud(`${currentDuel(game)?.round || 'Deathmatch'} · Match ${p.step}/${p.total}`, p);
+    if (duel.overallNumber === 1) {
       showTransition('Deathmatch', 'The survivors face off');
       await Promise.all([preloadCovers(game.survivors), wait(1200)]);
       if (my !== token) return;
@@ -181,7 +198,7 @@ export function startGame({ songs, onFinish }) {
       wrap.append(card(s, 'duel', (x) => { pickDuelWinner(game, x.id); render(); }));
       if (i === 0) wrap.append(el('div', 'duel__vs', 'VS'));
     });
-    arena.replaceChildren(el('p', 'arena__hint', `Duel ${duel.number} of ${duel.total}: pick the song you prefer. The other is eliminated.`), wrap);
+    arena.replaceChildren(el('p', 'arena__hint', `${duel.round} · Match ${duel.number}/${duel.total} — the loser is eliminated.`), bracketProgress(duel), wrap);
   }
 
   function render() {
@@ -191,8 +208,15 @@ export function startGame({ songs, onFinish }) {
     if (game.phase === 'years') { renderYear(currentBattle(game), my); return; }
     renderDuel(my);
   }
+  function onKeydown(e) {
+    if (e.key === 'Escape') { if (confirm('Leave this game and return to the main menu?')) { stopAudio(); document.getElementById('btn-home-game').click(); } return; }
+    if (e.code === 'Space' && !e.repeat && (e.target === document.body || e.target === arena || e.target.classList?.contains('arena__hint'))) { e.preventDefault(); toggleAudio(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '1' || e.key === '2') { const cards = [...arena.querySelectorAll('.card')]; if (!cards.length) return; const i = (e.key === 'ArrowRight' || e.key === '2') ? cards.length - 1 : 0; const pick = cards[i].querySelector('.btn--primary'); if (pick) pick.click(); }
+  }
+  document.addEventListener('keydown', onKeydown);
   render();
-  return { stop() { token++; stopAudio(); } };
+  return { stop() { document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
+  };
 }
 
 export { stopAudio };

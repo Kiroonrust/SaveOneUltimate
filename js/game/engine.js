@@ -1,23 +1,19 @@
-// Pure game logic, no DOM.
-// Format: one battle per year (keep your favourite), then a deathmatch of the survivors
-// played as random 1v1 duels (king of the hill): the winner of a duel faces the next challenger.
-
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
+// Pure game logic: one favourite per year, then a shuffled single-elimination bracket.
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [result[i], result[j]] = [result[j], result[i]];
   }
-  return a;
+  return result;
 }
 
-// Builds the list of year battles (years with 2+ songs). Years with a single song advance directly.
 export function createGame(songs) {
   const byYear = new Map();
-  for (const s of songs) {
-    const y = s.year || 'Unknown';
-    if (!byYear.has(y)) byYear.set(y, []);
-    byYear.get(y).push(s);
+  for (const song of songs) {
+    const year = song.year || 'Unknown';
+    if (!byYear.has(year)) byYear.set(year, []);
+    byYear.get(year).push(song);
   }
   const battles = [];
   const survivors = [];
@@ -27,7 +23,7 @@ export function createGame(songs) {
     else battles.push({ label: String(year), contenders: shuffle(group), kind: 'year' });
   });
   const game = { battles, survivors, index: 0, phase: 'years', deathmatch: null, champion: null, ranking: [] };
-  if (battles.length === 0) advanceAfterYears(game);
+  if (!battles.length) advanceAfterYears(game);
   return game;
 }
 
@@ -37,42 +33,55 @@ function advanceAfterYears(game) {
 }
 
 function startDeathmatch(game) {
-  const queue = shuffle(game.survivors);
-  const champion = queue.shift();
+  const shuffled = shuffle(game.survivors);
+  const initialCount = shuffled.length;
+  let bracketSize = 1;
+  while (bracketSize < initialCount) bracketSize *= 2;
+  const byeCount = bracketSize - initialCount;
+  const byes = shuffled.splice(0, byeCount);
+  const matches = [];
+  while (shuffled.length) matches.push([shuffled.shift(), shuffled.shift()]);
+  const roundCount = Math.ceil(Math.log2(initialCount));
   game.phase = 'deathmatch';
   game.deathmatch = {
-    label: 'Deathmatch',
-    kind: 'deathmatch',
-    king: champion,
-    queue,
-    total: queue.length, // number of duels
-    duelNumber: 1,
-    eliminated: [], // in order of elimination
+    kind: 'deathmatch', initialCount, roundIndex: 0, roundCount,
+    rounds: [{ entrants: byes, matches, winners: [], bracketSize }],
+    eliminatedByRound: [], matchIndex: 0, duelNumber: 1, total: initialCount - 1, pair: null,
   };
 }
 
 export function currentBattle(game) {
-  if (game.phase === 'years') return game.battles[game.index] || null;
-  return null;
+  return game.phase === 'years' ? game.battles[game.index] || null : null;
 }
 
-// The current duel: two songs in random order (left/right shuffled each time).
+function roundLabel(size) {
+  if (size === 2) return 'Final';
+  if (size === 4) return 'Semi-final';
+  if (size === 8) return 'Quarter-final';
+  return `Round of ${size}`;
+}
+
 export function currentDuel(game) {
-  if (game.phase !== 'deathmatch') return null;
+  if (game.phase !== 'deathmatch' || !game.deathmatch) return null;
   const d = game.deathmatch;
-  if (!d.queue.length) return null;
-  if (!d.pair || d.pair.challenger !== d.queue[0] || d.pair.king !== d.king) {
-    d.pair = { king: d.king, challenger: d.queue[0], order: Math.random() < 0.5 };
+  const round = d.rounds[d.roundIndex];
+  if (!round || !round.matches[d.matchIndex]) return null;
+  if (!d.pair || d.pair.matchIndex !== d.matchIndex) {
+    d.pair = { matchIndex: d.matchIndex, order: Math.random() < 0.5 };
   }
-  const { king, challenger, order } = d.pair;
-  return { number: d.duelNumber, total: d.total, contenders: order ? [king, challenger] : [challenger, king] };
+  const [a, b] = round.matches[d.matchIndex];
+  return {
+    number: d.matchIndex + 1, total: round.matches.length,
+    overallNumber: d.duelNumber, overallTotal: d.total,
+    round: roundLabel(round.bracketSize), roundIndex: d.roundIndex, roundCount: d.roundCount,
+    contenders: d.pair.order ? [a, b] : [b, a],
+  };
 }
 
-// Year battle: the chosen song advances.
 export function keep(game, songId) {
-  const b = currentBattle(game);
-  if (!b) return game;
-  const winner = b.contenders.find((s) => s.id === songId);
+  const battle = currentBattle(game);
+  if (!battle) return game;
+  const winner = battle.contenders.find((song) => song.id === songId);
   if (!winner) return game;
   game.survivors.push(winner);
   game.index++;
@@ -80,40 +89,49 @@ export function keep(game, songId) {
   return game;
 }
 
-// Deathmatch duel: the chosen song wins, the other is eliminated.
 export function pickDuelWinner(game, songId) {
   const d = game.deathmatch;
-  if (game.phase !== 'deathmatch' || !d || !d.queue.length) return game;
-  const challenger = d.queue[0];
-  const king = d.king;
-  let winner;
-  let loser;
-  if (songId === king.id) { winner = king; loser = challenger; }
-  else if (songId === challenger.id) { winner = challenger; loser = king; }
-  else return game;
-  d.eliminated.push(loser);
-  d.king = winner;
-  d.queue.shift();
-  d.pair = null;
+  if (game.phase !== 'deathmatch' || !d) return game;
+  const round = d.rounds[d.roundIndex];
+  const duel = currentDuel(game);
+  if (!duel) return game;
+  const winner = duel.contenders.find((song) => song.id === songId);
+  if (!winner) return game;
+  const loser = duel.contenders.find((song) => song.id !== songId);
+  (d.eliminatedByRound[d.roundIndex] ||= []).push(loser);
+  round.winners.push(winner);
+  d.matchIndex++;
   d.duelNumber++;
-  if (!d.queue.length) finish(game, [winner]);
+  d.pair = null;
+
+  if (d.matchIndex >= round.matches.length) {
+    const advancing = shuffle([...round.entrants, ...round.winners]);
+    if (advancing.length === 1) {
+      finish(game, advancing);
+      return game;
+    }
+    const nextMatches = [];
+    for (let i = 0; i < advancing.length; i += 2) nextMatches.push([advancing[i], advancing[i + 1]]);
+    d.roundIndex++;
+    d.rounds.push({ entrants: [], matches: nextMatches, winners: [], bracketSize: advancing.length });
+    d.matchIndex = 0;
+  }
   return game;
 }
 
 function finish(game, winners) {
   game.phase = 'done';
-  game.champion = winners[0];
-  const out = game.deathmatch ? [...game.deathmatch.eliminated].reverse() : [];
-  game.ranking = [winners[0], ...out];
+  game.champion = winners[0] || null;
+  const d = game.deathmatch;
+  game.ranking = d ? [game.champion, ...d.eliminatedByRound.slice().reverse().flat()].filter(Boolean) : [...winners];
 }
 
 export function progress(game) {
-  if (game.phase === 'years') {
-    return { step: game.index + 1, total: game.battles.length, label: game.battles[game.index]?.label };
-  }
+  if (game.phase === 'years') return { step: game.index + 1, total: game.battles.length, label: game.battles[game.index]?.label };
   if (game.phase === 'deathmatch') {
     const d = game.deathmatch;
-    return { step: Math.min(d.duelNumber, d.total), total: d.total, label: 'Deathmatch' };
+    const round = d.rounds[d.roundIndex];
+    return { step: d.matchIndex + 1, total: round.matches.length, label: roundLabel(round.bracketSize), roundIndex: d.roundIndex, roundCount: d.roundCount };
   }
   return { step: 1, total: 1, label: 'Done' };
 }

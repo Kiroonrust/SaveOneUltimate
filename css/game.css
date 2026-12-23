@@ -51,3 +51,28 @@
   .duel { grid-template-columns: 1fr; }
   .duel__vs { justify-self: center; }
 }
+
+/* Finish states, bracket orientation, and compact-screen polish. */
+.card { transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease); }
+.card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--amber); box-shadow: 0 0 24px rgba(255,179,71,.18); background: rgba(16,32,41,.85); }
+.btn { transition: color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); border-radius: 3px; }
+.btn:hover { transform: translateY(-1px); }
+.btn--primary:hover, .btn--primary:focus-visible { color: var(--bg-0); background: var(--amber); box-shadow: 0 0 18px var(--amber-glow); }
+.arena__hint { width: 100%; grid-column: 1 / -1; }
+.duel { width: 100%; }
+.bracket-progress li.is-complete { color: var(--cyan); border-color: var(--cyan); }
+@media (max-width: 640px) {
+  #app { padding: 1rem; }
+  .hud { display: grid; grid-template-columns: 1fr auto; gap: .65rem; }
+  .hud__progress { grid-column: 1 / -1; grid-row: 2; }
+  .arena { grid-template-columns: 1fr; }
+  .card { max-width: 28rem; width: 100%; margin-inline: auto; }
+  .duel { grid-template-columns: 1fr; }
+  .duel__vs { justify-self: center; }
+  .bracket-progress { flex-wrap: wrap; }
+  .card__actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .hud__bar { transition: none; }
+  .transition, .duel, .loader::after { animation: none; }
+}

@@ -9,7 +9,11 @@ const screens = {
 };
 
 export function showScreen(name) {
-  if (name !== 'game') stopAudio();
+  if (name !== 'game') {
+    stopAudio();
+    activeGame?.stop();
+    activeGame = null;
+  }
   for (const [key, el] of Object.entries(screens)) {
     el.classList.toggle('is-active', key === name);
   }
@@ -19,6 +23,7 @@ const howto = document.getElementById('dlg-howto');
 const arena = document.getElementById('arena');
 const champion = document.getElementById('champion');
 let playlist = null;
+let activeGame = null;
 
 function renderResults(game) {
   champion.replaceChildren();
@@ -55,7 +60,7 @@ async function play() {
       });
     }
     if (playlist.songs.length < 2) throw new Error('Not enough songs in data/songs.json.');
-    startGame({ songs: playlist.songs, onFinish: renderResults });
+    activeGame = startGame({ songs: playlist.songs, onFinish: renderResults });
   } catch (err) {
     arena.innerHTML = '';
     const p = document.createElement('p');
