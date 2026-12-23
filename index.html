@@ -12,57 +12,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/results.css">
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-  <div class="bg-scanlines" aria-hidden="true"></div>
-
+  <div class="bg-glow" aria-hidden="true"></div><div class="bg-scanlines" aria-hidden="true"></div>
   <main id="app">
-    <!-- START SCREEN -->
     <section class="screen is-active" id="screen-start" aria-labelledby="title">
-      <p class="eyebrow">Music elimination game</p>
-      <h1 id="title" class="logo">
-        <span class="logo__small">Super Smash</span>
-        <span class="logo__songs">Songs</span>
-        <span class="logo__small">Brawl Ultimate</span>
-      </h1>
-      <nav class="menu" aria-label="Main menu">
-        <button class="menu__item" id="btn-play" type="button">Start</button>
-        <button class="menu__item" id="btn-howto" type="button">How to play</button>
-      </nav>
-      <p class="hint">Keep one. Drop the rest.</p>
+      <p class="eyebrow">Music elimination game</p><h1 id="title" class="logo"><span class="logo__small">Super Smash</span><span class="logo__songs">Songs</span><span class="logo__small">Brawl Ultimate</span></h1>
+      <nav class="menu" aria-label="Main menu"><button class="menu__item" id="btn-play" type="button">Start</button><button class="menu__item" id="btn-howto" type="button">How to play</button></nav><p class="hint">Keep one. Drop the rest.</p>
     </section>
-
-    <!-- GAME SCREEN -->
-    <section class="screen" id="screen-game" aria-label="Game">
-      <header class="hud">
-        <button class="btn btn--back" id="btn-home-game" type="button">← Main menu</button>
-        <span class="hud__round" id="hud-round">Battle</span>
-        <div class="hud__progress"><div class="hud__bar" id="hud-bar"></div></div>
-        <span class="hud__count" id="hud-count">0 / 0</span>
-      </header>
-      <div class="arena" id="arena">
-        <p class="placeholder">Song cards appear here.</p>
-      </div>
-    </section>
-
-    <!-- RESULTS SCREEN -->
-    <section class="screen" id="screen-results" aria-label="Results">
-      <p class="eyebrow">Your ultimate song</p>
-      <div class="panel" id="champion">
-        <p class="placeholder">The champion appears here.</p>
-      </div>
-      <button class="menu__item" id="btn-again" type="button">Play again</button>
-      <button class="btn btn--back" id="btn-home-results" type="button">← Main menu</button>
-    </section>
+    <section class="screen" id="screen-game" aria-label="Game"><header class="hud"><button class="btn btn--back" id="btn-home-game" type="button">← Main menu</button><span class="hud__round" id="hud-round">Battle</span><div class="hud__progress"><div class="hud__bar" id="hud-bar"></div></div><span class="hud__count" id="hud-count">0 / 0</span></header><div class="arena" id="arena"><p class="placeholder">Song cards appear here.</p></div></section>
+    <section class="screen" id="screen-results" aria-label="Results"><p class="eyebrow">Your ultimate song</p><div class="panel" id="champion"><p class="placeholder">The champion appears here.</p></div><button class="menu__item" id="btn-again" type="button">Play again</button><button class="btn btn--back" id="btn-home-results" type="button">← Main menu</button></section>
   </main>
-
-  <dialog id="dlg-howto" class="dialog">
-    <h2>How to play</h2>
-    <p>First, one battle per release year: listen to the previews and keep your favourite. The winners of every year then enter a deathmatch where you drop the song you like least, until one song remains.</p>
-    <button class="menu__item" id="btn-close-howto" type="button">Got it</button>
-  </dialog>
-
+  <dialog id="dlg-howto" class="dialog"><h2>How to play</h2><p>First, one battle per release year: listen to the previews and keep your favourite. The winners of every year then enter a deathmatch where you drop the song you like least, until one song remains.</p><button class="menu__item" id="btn-close-howto" type="button">Got it</button></dialog>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
