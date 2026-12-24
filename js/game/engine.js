@@ -8,8 +8,8 @@ function shuffle(items) {
   }
   return result;
 }
-export function createGame(songs, { applyRunLength = true } = {}) {
-  const runSongs = applyRunLength ? applyLength(songs) : songs;
+export function createGame(songs, { applyRunLength = true, runMode, decade } = {}) {
+  const runSongs = applyRunLength ? applyLength(songs, runMode, decade) : songs;
   const byYear = new Map();
   for (const song of runSongs) { const year = song.year || 'Unknown'; if (!byYear.has(year)) byYear.set(year, []); byYear.get(year).push(song); }
   const battles = [], survivors = [];

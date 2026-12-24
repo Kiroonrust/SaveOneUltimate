@@ -19,6 +19,23 @@ export async function loadPlaylist({ url = playlistUrl(), onProgress } = {}) {
   const res = await fetch(target);
   if (!res.ok) throw new Error(`Could not load ${target} (HTTP ${res.status})`);
   const data = await res.json();
+  if (!data || !Array.isArray(data.songs)) {
+    const report = validateSongs(data);
+    throw new Error('The song list is invalid:\n' + report.errors.join('\n'));
+  }
+
+  // Assign stable unique runtime ids, preserving any source id for exports/debugging.
+  const seenIds = new Set();
+  data.songs = data.songs.map((song, index) => {
+    const sourceId = song && song.id != null ? String(song.id) : '';
+    const candidate = sourceId.trim();
+    const base = candidate || `song-${index + 1}`;
+    let id = base;
+    let suffix = 2;
+    while (seenIds.has(id)) id = `${base}__${suffix++}`;
+    seenIds.add(id);
+    return { ...song, ...(sourceId ? { sourceId } : {}), id };
+  });
 
   const report = validateSongs(data);
   report.warnings.forEach((w) => console.warn('[songs]', w));
@@ -27,17 +44,26 @@ export async function loadPlaylist({ url = playlistUrl(), onProgress } = {}) {
     throw new Error('The song list is invalid:\n' + report.errors.join('\n'));
   }
 
-  const ready = data.songs.filter((s) => s.previewUrl || s.noPreview);
-  const { songs, missing } = await resolveSongs(data.songs.filter((s) => !s.previewUrl && !s.noPreview), { onProgress });
+  // Resolve missing audio and artwork at runtime, including entries marked noPreview.
+  const needsLookup = data.songs.filter((song) => !song.previewUrl || !song.cover || song.noPreview);
+  const { songs: found, missing } = await resolveSongs(needsLookup, { onProgress });
   missing.forEach((m) => console.warn(`[iTunes] ${m.song.id}: ${m.reason}`));
-
-  // Keep unresolved songs, playable through a YouTube link instead of a preview.
-  const fallback = missing.map((m) => ({ ...m.song, noPreview: true }));
-  const all = [...ready, ...songs, ...fallback];
+  const foundById = new Map(found.map((song) => [song.id, song]));
+  const all = data.songs.map((song) => {
+    const resolved = foundById.get(song.id);
+    if (!resolved) return { ...song, noPreview: !song.previewUrl || Boolean(song.noPreview) };
+    const merged = { ...song, ...resolved, previewUrl: resolved.previewUrl || (song.noPreview ? undefined : song.previewUrl), cover: resolved.cover || song.cover };
+    if (!merged.previewUrl) merged.noPreview = true;
+    else delete merged.noPreview;
+    return merged;
+  });
 
   // Re-apply the player's saved swaps (same album, different track).
   const swaps = getSwaps();
-  const final = all.map((s) => (swaps[s.id] ? { ...s, ...swaps[s.id], swapped: true } : s));
+  const final = all.map((song) => {
+    const replacement = swaps[`song:${String(song.id)}`] || swaps[song.id];
+    return replacement ? { ...song, ...replacement, swapped: true } : song;
+  });
 
   logYearCounts(final);
   return { songs: final, missing, warnings: report.warnings };

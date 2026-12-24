@@ -136,9 +136,11 @@ function card(song, mode, onChoose, onSwap) {
   return c;
 }
 
-export function startGame({ songs, onFinish, testRun = false }) {
-  const game = createGame(songs, { applyRunLength: !testRun });
+export function startGame({ songs, onFinish, testRun = false, runMode, decade }) {
+  const game = createGame(songs, { applyRunLength: !testRun, runMode, decade });
   game.testRun = Boolean(testRun);
+  game.runMode = runMode || localStorage.getItem('ssbu:length') || 'medium';
+  game.decade = decade == null ? null : String(decade);
   const arena = document.getElementById('arena');
   const round = document.getElementById('hud-round');
   const bar = document.getElementById('hud-bar');
@@ -185,7 +187,7 @@ export function startGame({ songs, onFinish, testRun = false }) {
   }
 
   function refreshYearCard(song) {
-    const old = arena.querySelector(`.grid--year [data-song-id="${CSS.escape(song.id)}"]`);
+    const old = [...arena.querySelectorAll('.grid--year [data-song-id]')].find((node) => node.dataset.songId === String(song.id));
     if (!old || old.classList.contains('is-unrevealed')) return;
     old.replaceWith(makeYearCard(song));
   }
@@ -442,53 +444,4 @@ export function startGame({ songs, onFinish, testRun = false }) {
       showTransition('FINAL', `${game.playerName} presents the finalists`);
       teaserTimer = setTimeout(() => {
         teaserTimer = null;
-        if (my === token && game.phase === 'deathmatch') renderDuelChoices(duel, my);
-      }, 3600);
-      return;
-    }
-    if (duel.overallNumber === 1) {
-      showTransition('Deathmatch', 'The survivors face off');
-      await Promise.all([preloadCovers(game.survivors), wait(1200)]);
-      if (my !== token) return;
-    } else {
-      await preloadCovers(duel.contenders, 4000);
-      if (my !== token) return;
-    }
-    renderDuelChoices(duel, my);
-  }
-
-  function render() {
-    if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; }
-    stopAudio();
-    const my = ++token;
-    if (game.phase === 'done') { onFinish(game); return; }
-    if (game.phase === 'years') { renderYear(currentBattle(game), my); return; }
-    renderDuel(my);
-  }
-  function onKeydown(e) {
-    if (arena.querySelector('.transition__title')?.textContent === 'FINAL') {
-      // No keyboard interaction can reveal or select a finalist before the timer expires.
-      e.preventDefault(); e.stopImmediatePropagation();
-      return;
-    }
-    if (arena.querySelector('.final-name')) {
-      if (e.code === 'Space' || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '1' || e.key === '2' || (e.key === 'Enter' && !e.target?.matches?.('input, button'))) {
-        e.preventDefault(); e.stopPropagation();
-      }
-      return;
-    }
-    if (sequence && e.code === 'Space' && !e.repeat) { const t=e.target; if (t.closest?.('button, a, input, select, textarea, [role=button]')) { e.preventDefault(); e.stopPropagation(); return; } e.preventDefault(); e.stopPropagation(); if (sequence) advanceYearSequence(sequence, sequence.revealed - 1); return; }
-    if (e.key === 'Escape') { if (confirm('Leave this game and return to the main menu?')) { stopAudio(); document.getElementById('btn-home-game').click(); } return; }
-    if (e.code === 'Space' && !e.repeat) { const t=e.target; if (t.closest?.('button, a, input, select, textarea, [role=button]')) { e.preventDefault(); e.stopPropagation(); return; } e.preventDefault(); toggleAudio(); return; }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '1' || e.key === '2') { const cards = [...arena.querySelectorAll('.card')]; if (!cards.length) return; const i = (e.key === 'ArrowRight' || e.key === '2') ? cards.length - 1 : 0; const pick = cards[i].querySelector('.btn--primary'); if (pick) pick.click(); }
-  }
-  function onArenaClick(e) { if (!sequence || e.target.closest('button, a, input, select, textarea, [role=button], .card__actions')) return; advanceYearSequence(sequence, sequence.revealed - 1); }
-  arena.addEventListener('click', onArenaClick);
-  window.addEventListener('resize', updateOverflow);
-  document.addEventListener('keydown', onKeydown);
-  render();
-  return { stop() { if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; } window.removeEventListener('resize', updateOverflow); arena.removeEventListener('click', onArenaClick); document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
-  };
-}
-
-export { stopAudio };
+        if (my ===

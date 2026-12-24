@@ -1,11 +1,11 @@
 // Playlist and length choices on the main screen.
-const PLAYLISTS = { hand: 'data/songs.json', tidal: 'data/friend.json' };
+const DEFAULT_PLAYLIST = 'data/songs.json';
 const TARGET_SONGS = 128;
 const SONGS_PER_YEAR = 3;
 const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
 const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
 
-export const playlistUrl = () => PLAYLISTS.tidal;
+export const playlistUrl = () => DEFAULT_PLAYLIST;
 
 function shuffle(items) {
   const a = [...items];
@@ -23,10 +23,14 @@ export function midSongCount(songs) {
   return [...songsByYear(songs).values()].reduce((total, group) => total + Math.min(SONGS_PER_YEAR, group.length), 0);
 }
 
+export function shortSongCount(songs) {
+  return [...songsByYear(songs).values()].map((group) => Math.min(4, group.length)).sort((a, b) => b - a).slice(0, 8).reduce((a, b) => a + b, 0);
+}
+
 // A random, year-balanced run. The three-per-year floor wins when it exceeds the target.
-export function applyLength(songs, mode = read('ssbu:length', 'medium')) {
+export function applyLength(songs, mode = read('ssbu:length', 'medium'), decadeOverride = null) {
   if (mode === 'decade') {
-    const decade = read('ssbu:decade', '2000');
+    const decade = decadeOverride == null ? read('ssbu:decade', '2000') : String(decadeOverride);
     return songs.filter((song) => { const year = Number(song.year); return Number.isFinite(year) && Math.floor(year / 10) * 10 === Number(decade); });
   }
   if (mode === 'full') return songs;
@@ -41,7 +45,7 @@ export function applyLength(songs, mode = read('ssbu:length', 'medium')) {
   }
   if (mode !== 'short') return songs;
   const groups = shuffle([...years.values()]);
-  groups.sort((a, b) => Number(b.length > 1) - Number(a.length > 1));
+  groups.sort((a, b) => b.length - a.length);
   return groups.slice(0, 8).flatMap((group) => shuffle(group).slice(0, 4));
 }
 
@@ -53,8 +57,7 @@ async function mount() {
   settings.innerHTML = '<legend>Choose your run</legend><p class="run-settings__intro">Pick the size of your soundtrack battle.</p>';
   const choices = document.createElement('div');
   choices.className = 'run-settings__choices';
-  const activePlaylist = read('ssbu:playlist', 'tidal');
-  const file = PLAYLISTS[activePlaylist] || PLAYLISTS.tidal;
+  const file = DEFAULT_PLAYLIST;
   const options = [
     { value: 'short', title: 'Short Brawl', note: 'Up to 8 years · 4 tracks per year' },
     { value: 'medium', title: 'Mid Brawl', note: 'Random selection · at least 3 tracks per year' },
@@ -88,7 +91,7 @@ async function mount() {
     if (fullCount == null) count.textContent = 'Song count unavailable';
     else if (option.value === 'full') count.textContent = `${fullCount.toLocaleString()} songs`;
     else if (option.value === 'decade') count.textContent = `${decadeGroups.size} decades available`;
-    else if (option.value === 'short') count.textContent = `Random selection · up to ${Math.min(32, fullCount)} songs`;
+    else if (option.value === 'short') count.textContent = `Random selection · up to ${shortSongCount(songs).toLocaleString()} songs`;
     else count.textContent = `Random selection · ${midSongCount(songs).toLocaleString()} songs`;
     content.append(title, note, count); label.append(input, content); choices.append(label);
   }

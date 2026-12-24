@@ -7,19 +7,14 @@ export function validateSongs(data) {
     return { ok: false, errors: ['songs.json must contain a "songs" array.'], warnings };
   }
 
-  const seenIds = new Set();
   const seenAlbums = new Map();
 
   data.songs.forEach((s, i) => {
     const where = `songs[${i}]${s && s.id ? ` (${s.id})` : ''}`;
-    for (const key of ['id', 'title', 'artist']) {
+    for (const key of ['title', 'artist']) {
       if (typeof s?.[key] !== 'string' || !s[key].trim()) {
         errors.push(`${where}: missing required field "${key}".`);
       }
-    }
-    if (s?.id) {
-      if (seenIds.has(s.id)) errors.push(`${where}: duplicate id.`);
-      seenIds.add(s.id);
     }
     if (s?.album && s?.artist) {
       const k = `${s.artist}::${s.album}`.toLowerCase();
