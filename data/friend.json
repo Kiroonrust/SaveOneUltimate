@@ -357,6 +357,13 @@
       "albumId": 286659190
     },
     {
+      "id": "londoncalling",
+      "title": "London Calling",
+      "artist": "The Clash",
+      "album": "London Calling",
+      "year": 1979
+    },
+    {
       "id": "tidal-55391466",
       "title": "Comfortably Numb",
       "artist": "Pink Floyd",
@@ -523,6 +530,13 @@
       "albumId": 1440517668
     },
     {
+      "id": "rockthecasbah",
+      "title": "Rock the Casbah",
+      "artist": "The Clash",
+      "album": "Combat Rock",
+      "year": 1979
+    },
+    {
       "id": "tidal-1804762",
       "title": "Eye of the Tiger",
       "artist": "Survivor",
@@ -670,16 +684,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/11/51/9711512f-2cff-9c03-7700-03b4813dfd36/mzaf_14959053674112909183.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/df/31/b6df310e-6ba1-bac5-8929-68e48bf56033/825646642854.jpg/600x600bb.jpg",
       "albumId": 799969670
-    },
-    {
-      "id": "tidal-77653270",
-      "title": "Heaven's On Fire",
-      "artist": "Kiss",
-      "album": "Animalize",
-      "year": 1984,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/92/b2/0092b262-4f62-a248-fad1-0690529f6574/mzaf_16747736585938435168.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/da/e8/19/dae8194f-24bf-708e-7cc7-f330df508695/00602537855636.rgb.jpg/600x600bb.jpg",
-      "albumId": 1442844700
     },
     {
       "id": "tidal-49794654",
@@ -937,16 +941,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/01/f8/2301f8c5-68aa-548d-f044-948de38f88d3/mzaf_1886212620794412993.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/39/67/75/396775b5-242b-9235-f3d9-0a6b6d011f04/075992585927.jpg/600x600bb.jpg",
       "albumId": 300947363
-    },
-    {
-      "id": "tidal-77634244",
-      "title": "Forever",
-      "artist": "Kiss",
-      "album": "Hot In The Shade",
-      "year": 1989,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/66/71/bc66712d-b7f6-c4ee-c34a-e8787ee43af6/mzaf_2779818239657136516.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/7e/58/0c/7e580c05-c50c-eb90-168e-b43933e2d6f8/00602537856008.rgb.jpg/600x600bb.jpg",
-      "albumId": 1442951646
     },
     {
       "id": "tidal-5140778",
@@ -1236,16 +1230,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/c5/13/b0c51371-3400-f4bd-6c10-f344c21fc7e7/mzaf_3215842591454222636.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fb/d9/e2/fbd9e203-818c-06cf-405d-8906f2eae6ec/00888072396258.rgb.jpg/600x600bb.jpg",
       "albumId": 1440949853
-    },
-    {
-      "id": "tidal-77669220",
-      "title": "God Gave Rock 'N' Roll To You II",
-      "artist": "Kiss",
-      "album": "Revenge",
-      "year": 1992,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/58/ee/8558eefd-fcf1-5fe7-5e63-725148caa59c/mzaf_6929298609622489069.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e0/b5/b6/e0b5b643-d0e2-7460-0260-030b2c31ad3b/14UMGIM16029.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440852086
     },
     {
       "id": "tidal-17953421",
@@ -1878,16 +1862,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/be/20/ecbe207f-cc0c-0715-55fd-5e0ee29deed9/mzaf_8073139112641061698.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg/600x600bb.jpg",
       "albumId": 696884422
-    },
-    {
-      "id": "tidal-77666705",
-      "title": "Detroit Rock City",
-      "artist": "Kiss",
-      "album": "Greatest Kiss",
-      "year": 1997,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/84/d7/9784d7c3-28ba-54af-9bd7-dd51cb8e952b/mzaf_4502003520750891556.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/d3/62/a2d3622d-eb35-c2cc-9c54-c7e05f56db8e/06UMGIM10660.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440779755
     },
     {
       "id": "tidal-58990514",
@@ -2634,16 +2608,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-2385277",
-      "title": "The Man With The Red Face (Video Edit)",
-      "artist": "Laurent Garnier",
-      "album": "Unreasonable Behaviour",
-      "year": 2000,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/c6/25/66c62502-04d2-dbab-37c6-8f3b12a53699/mzaf_14127747017309095366.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bf/13/93/bf139312-1772-0170-de7c-f6c30053f31b/mzm.ilvcaicz.jpg/600x600bb.jpg",
-      "albumId": 1052536572
-    },
-    {
       "id": "tidal-132821996",
       "title": "The Night",
       "artist": "Morphine",
@@ -3102,34 +3066,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/97/d5/14/97d51416-5f64-c285-1f6d-a8eae8f09669/mzaf_11196818281136687087.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c2/1a/3b/c21a3b7f-7e4f-c0da-efaf-8f1d2ed7750a/190374951234.jpg/600x600bb.jpg",
       "albumId": 1551593631
-    },
-    {
-      "id": "tidal-16736414",
-      "title": "Dal'ouna On The Return",
-      "artist": "Gilad Atzmon",
-      "album": "Exile",
-      "year": 2003,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/9f/5d/69/9f5d6986-7e0a-f7af-0b36-b6d4a05c9edb/mzaf_217292760883275062.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/27/91/a1/2791a1ef-c8d2-aabd-3b10-da751b8f07f6/cover.jpg/600x600bb.jpg",
-      "albumId": 310156790
-    },
-    {
-      "id": "tidal-234683010",
-      "title": "Dancing with Myself",
-      "artist": "Billy Idol",
-      "album": "Anthology",
-      "year": 2003,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/d9/85/0ed9850e-ce39-5c3e-8d49-66d666b9192c/mzaf_6376003994568221956.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f1/ed/5b/f1ed5bde-54d1-f74b-8abf-0f6cc5c3880b/0810098500791.png/600x600bb.jpg",
-      "albumId": 1631046720
-    },
-    {
-      "id": "tidal-1765942",
-      "title": "End of the Road",
-      "artist": "Babyface",
-      "album": "The Essential Babyface",
-      "year": 2003,
-      "noPreview": true
     },
     {
       "id": "tidal-155676",
@@ -3783,16 +3719,6 @@
       "albumId": 251042367
     },
     {
-      "id": "tidal-9667355",
-      "title": "A Strange Education",
-      "artist": "The Cinematics",
-      "album": "A Strange Education",
-      "year": 2007,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/2f/f1/de2ff1d7-2d6a-0545-635e-80fd1c571140/mzaf_18339340629000500932.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/72/3b/e7/723be711-12f0-797a-48b8-943b272a4086/dj.qwkjtsem.jpg/600x600bb.jpg",
-      "albumId": 311273237
-    },
-    {
       "id": "tidal-406464",
       "title": "Bleed It Out",
       "artist": "Linkin Park",
@@ -3849,16 +3775,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/78/97/3578979e-d2bf-62e8-e361-586574e08789/mzaf_17810693716096082380.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e2/9a/6f/e29a6f5e-f04c-30c5-7708-891749f0e7a7/cover.jpg/600x600bb.jpg",
       "albumId": 1526713589
-    },
-    {
-      "id": "tidal-78929814",
-      "title": "Indian Stomp",
-      "artist": "cyrus",
-      "album": "From the Shadows",
-      "year": 2007,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/eb/f4/d2/ebf4d242-7270-50a1-5de0-264ad24f3020/mzaf_10846887897295256647.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/14/8d/20/148d204f-78e2-1310-cd7b-f35cdf7a83a5/5060096472469_cover.jpg/600x600bb.jpg",
-      "albumId": 1282901722
     },
     {
       "id": "tidal-1317019",
@@ -4711,16 +4627,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/59/8d/2d598dbf-bbde-4cb6-65d9-46595ff38be3/mzaf_13537401481047404027.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ad/8c/1c/ad8c1cf2-e8d9-8bdd-13cc-7532736484a3/20UM1IM11916.rgb.jpg/600x600bb.jpg",
       "albumId": 1543824814
-    },
-    {
-      "id": "tidal-438903581",
-      "title": "Erida",
-      "artist": "Stick To Your Guns",
-      "album": "The Hope Division",
-      "year": 2010,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/8c/2e/338c2e9e-d9fd-1320-3f94-0df4336650d8/mzaf_11647605969370841888.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/df/05/55/df055567-64e9-e289-cede-40afbeb6efa1/00817424012157_Cover.jpg/600x600bb.jpg",
-      "albumId": 1817403044
     },
     {
       "id": "tidal-3932416",
@@ -5914,16 +5820,6 @@
       "albumId": 1440743635
     },
     {
-      "id": "tidal-62498306",
-      "title": "Blind Trust",
-      "artist": "Cabaret Nocturne",
-      "album": "Rotten Citizens Vol.1",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/cf/3d/cbcf3d34-35d4-0c02-c8c8-706477b82a07/mzaf_3079876106871837232.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music30/v4/16/78/12/1678120e-dd05-955d-7bef-1e161a742cb2/5054281980785.png/600x600bb.jpg",
-      "albumId": 1129231602
-    },
-    {
       "id": "tidal-91115699",
       "title": "Bouche à lèvres",
       "artist": "Odezenne",
@@ -5944,84 +5840,6 @@
       "albumId": 959983132
     },
     {
-      "id": "tidal-51671955",
-      "title": "Charlemagne",
-      "artist": "Blossoms",
-      "album": "Charlemagne",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/06/f7/2c06f700-fff6-d1bb-453f-9349c0541ca2/mzaf_4035967112848375965.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/c9/c3/45/c9c345a4-7d5e-299c-f807-156975bd4282/00602547762245.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440840592
-    },
-    {
-      "id": "tidal-217807605",
-      "title": "Chronic Gangster Boogie",
-      "artist": "Hodini",
-      "album": "M$r003",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/af/de/c3/afdec3e0-360c-172e-1490-32abe5e8cd43/mzaf_3535268996689181614.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/27/3d/96/273d968f-c0fb-1d12-b25b-168c837c5d29/artwork.jpg/600x600bb.jpg",
-      "albumId": 1611338127
-    },
-    {
-      "id": "tidal-144533725",
-      "title": "Citizens Of Earth",
-      "artist": "Neck Deep",
-      "album": "Life's Not Out To Get You",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-63263803",
-      "title": "Clearest Blue",
-      "artist": "CHVRCHES",
-      "album": "Every Open Eye",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/b8/a5/bbb8a54c-889d-85a6-1fa0-da26db42e3a8/mzaf_10559248168543990373.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ea/12/24/ea12245a-4336-23cf-d349-2c5592358312/0044003182073_Cover.jpg/600x600bb.jpg",
-      "albumId": 1771710302
-    },
-    {
-      "id": "tidal-59021990",
-      "title": "Cold Fever",
-      "artist": "Last Train",
-      "album": "The Holy Family",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/fb/a0/33fba02e-caec-e088-0d87-8f923122c2b3/mzaf_6310970426758152964.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3e/e8/4d/3ee84d11-38ce-f160-d290-a931ea612f5d/00602557452976.rgb.jpg/600x600bb.jpg",
-      "albumId": 1443307936
-    },
-    {
-      "id": "tidal-51684088",
-      "title": "Collors",
-      "artist": "Fractal System",
-      "album": "Collors",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/32/89/1a3289de-5dd2-563e-4f1d-fa0871668952/mzaf_6214185959685424088.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/37/45/10/374510b8-a055-ad7c-188c-517f6aa77db8/5054316920618_cover.jpg/600x600bb.jpg",
-      "albumId": 1042308825
-    },
-    {
-      "id": "tidal-358305998",
-      "title": "Colombe",
-      "artist": "Turzi",
-      "album": "Colombe",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/b7/0d/6fb70d14-ff3d-6af8-d581-6aa190b891c7/mzaf_18291581779119799510.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/65/04/30/650430c1-b2dc-c261-ab73-851c19968647/3700551775637.png/600x600bb.jpg",
-      "albumId": 1742754729
-    },
-    {
-      "id": "tidal-78923239",
-      "title": "Come & Join Us",
-      "artist": "BCee",
-      "album": "Come & Join Us",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/70/ad/04/70ad0457-fea0-5656-afa2-5006b6db0525/mzaf_6199667586354926046.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/3d/9a/41/3d9a41d0-d537-ec1b-5645-2db1455af7fe/0666017288727_cover.jpg/600x600bb.jpg",
-      "albumId": 1284422844
-    },
-    {
       "id": "tidal-58944505",
       "title": "Condolence",
       "artist": "Benjamin Clementine",
@@ -6032,32 +5850,6 @@
       "albumId": 1440836362
     },
     {
-      "id": "tidal-77723394",
-      "title": "Copain de soupe",
-      "artist": "Salut C'est Cool",
-      "album": "Mon premier EP",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-245661224",
-      "title": "Corduroy Dreams",
-      "artist": "Rex Orange County",
-      "album": "Bcos U Will Never B Free",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-51799228",
-      "title": "Cowards Starve",
-      "artist": "Protomartyr",
-      "album": "The Agent Intellect",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/aa/a1/3eaaa14d-b6e9-3d7b-18cc-d7d8be8e4fb5/mzaf_10901352292360794968.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/84/45/00844562-8cfe-6397-92e4-b64343431156/098787309164.png/600x600bb.jpg",
-      "albumId": 1012127888
-    },
-    {
       "id": "tidal-184599637",
       "title": "Cumbia del Olvido",
       "artist": "Nicola Cruz",
@@ -6066,94 +5858,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/de/cc/fbdecc54-9fd2-8fc3-b389-fe9385c338fe/mzaf_17376716460829595833.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ac/01/b3/ac01b32c-8151-0117-1497-a80e36ab5a63/8176.jpg/600x600bb.jpg",
       "albumId": 1568195429
-    },
-    {
-      "id": "tidal-58948271",
-      "title": "Dial Tones",
-      "artist": "AS IT IS",
-      "album": "Never Happy, Ever After",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/7b/4f/017b4f18-4a2a-5ebf-44af-b36d3867d624/mzaf_9816023028610170186.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/38/e3/7438e3f4-a0e3-440d-5bbc-f18e9cba1e3c/00714753920866.rgb.jpg/600x600bb.jpg",
-      "albumId": 1443641564
-    },
-    {
-      "id": "tidal-40303980",
-      "title": "diskhat1",
-      "artist": "Aphex Twin",
-      "album": "Computer Controlled Acoustic Instruments pt2 EP",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/6c/b1/ed6cb1dc-2c06-251f-c963-08a3e969892f/mzaf_1840796340488932066.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/46/c3/7f/46c37fe6-ea94-ef2e-6900-871c49dc8990/WAP375CDD_DigitalPackshot_2400.jpg/600x600bb.jpg",
-      "albumId": 955440196
-    },
-    {
-      "id": "tidal-49776944",
-      "title": "Dollhouse",
-      "artist": "Melanie Martinez",
-      "album": "Cry Baby",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/86/bb/7086bb90-c6ed-bdb3-585c-e9183cfe5e55/mzaf_5189014125163423196.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4e/8a/da/4e8ada12-5602-fc2c-f75b-167697e140d8/075679921369.jpg/600x600bb.jpg",
-      "albumId": 1021871522
-    },
-    {
-      "id": "tidal-41084320",
-      "title": "Don't Sing",
-      "artist": "Data",
-      "album": "Don't Sing",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-51792728",
-      "title": "Dream On",
-      "artist": "Sidekicks",
-      "album": "Dream On",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music3/v4/74/45/d1/7445d1e1-8211-1f70-36a3-96237b1ed225/mzaf_1888271391878476339.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/29/35/72/293572f2-118f-1278-8719-b640de691557/artwork.jpg/600x600bb.jpg",
-      "albumId": 1043714286
-    },
-    {
-      "id": "tidal-321514526",
-      "title": "Drinkee (Carl Cox Remix)",
-      "artist": "SOFI TUKKER",
-      "album": "Drinkee (Carl Cox Remix)",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/38/26/4d3826c8-6770-9417-343c-69893ee5c203/mzaf_14107940604882211627.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/61/ec/74/61ec7466-e60b-2fa6-07f8-7d7587305c1d/0617465032400_cover.jpg/600x600bb.jpg",
-      "albumId": 1762714916
-    },
-    {
-      "id": "tidal-46286129",
-      "title": "Drones",
-      "artist": "Muse",
-      "album": "Drones",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/a5/13/aea51325-3d16-9fed-55e5-7f21ac808507/mzaf_6946817182102892099.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/e2/d0/fee2d0c2-a1cc-4804-97d5-0db67a7895ed/825646121205.jpg/600x600bb.jpg",
-      "albumId": 973555620
-    },
-    {
-      "id": "tidal-54961854",
-      "title": "Drown",
-      "artist": "Bring Me The Horizon",
-      "album": "Drown (Live from Maida Vale)",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/26/55/7a265541-9393-489d-2e86-836a6539518a/mzaf_8588067707782207709.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/72/ca/40/72ca4080-e677-c038-40c8-d884e7634c22/0045778740062.png/600x600bb.jpg",
-      "albumId": 1485060613
-    },
-    {
-      "id": "tidal-40890343",
-      "title": "English Girls",
-      "artist": "The Maine",
-      "album": "American Candy",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/da/e1/dcdae187-fb14-1f72-dfd8-c2be8712771a/mzaf_8194929131916171023.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/71/e8/80/71e8809d-7865-4c5a-03dd-1c89743ed605/850477007084_cover.jpg/600x600bb.jpg",
-      "albumId": 1514794737
     },
     {
       "id": "tidal-49439013",
@@ -6176,56 +5880,6 @@
       "albumId": 1744592881
     },
     {
-      "id": "tidal-79152931",
-      "title": "Fragile",
-      "artist": "Last Train",
-      "album": "Fragile",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/93/b9/5393b976-6e9d-7728-ff4a-cb88a0352bef/mzaf_228533045655097066.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/91/5d/64/915d643b-007b-007c-c9fa-74db080db05e/cover.jpg/600x600bb.jpg",
-      "albumId": 1574305744
-    },
-    {
-      "id": "tidal-413814806",
-      "title": "Frankincense and Myrrh",
-      "artist": "Tzusing",
-      "album": "A Name out of Place Pt. II",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/a8/7a/39a87a34-2510-3d1a-da0a-3e253e4c76dc/mzaf_16482756592525007335.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/f0/e1/56f0e1ff-2ccb-a557-1cea-eabfc60608be/589900.jpg/600x600bb.jpg",
-      "albumId": 1792885632
-    },
-    {
-      "id": "tidal-68007303",
-      "title": "Free",
-      "artist": "Zodiac",
-      "album": "Road Tapes Vol 1",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/d4/29/47/d42947ab-73bc-745a-8f69-aed899a8c42e/mzaf_3879956092835291131.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/61/3a/c0/613ac012-dd6e-d2ad-283d-3fae8855b1cd/656191924320.jpg/600x600bb.jpg",
-      "albumId": 988986923
-    },
-    {
-      "id": "tidal-122491569",
-      "title": "Gemini",
-      "artist": "Alabama Shakes",
-      "album": "Sound & Color",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/9c/be/b89cbe23-0d3f-54c4-9a24-6ef7b18256b0/mzaf_3216868363208695452.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/6c/30/aa/6c30aa11-b842-105c-da48-d569c45604fc/mzm.rrxxfbbw.jpg/600x600bb.jpg",
-      "albumId": 1053742064
-    },
-    {
-      "id": "tidal-144544004",
-      "title": "Godzilla",
-      "artist": "With Confidence",
-      "album": "Distance",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/42/aa/8742aac1-9fda-0ce9-0fd4-1eba40831e7a/mzaf_8625595587955351623.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/f4/28/31/f4283149-49bf-4bba-e58e-7a397c3390a2/790692220861.jpg/600x600bb.jpg",
-      "albumId": 1068318010
-    },
-    {
       "id": "tidal-40859114",
       "title": "Goodbye (feat. Lyse) [Radio Edit]",
       "artist": "Feder",
@@ -6246,26 +5900,6 @@
       "albumId": 1022197503
     },
     {
-      "id": "tidal-129725049",
-      "title": "Heavy Wave",
-      "artist": "Motorama",
-      "album": "Heavy Wave",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/76/ae/d976ae0b-bffd-986c-4828-28468976dd0c/mzaf_17073130376196188534.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ee/17/04/ee17042a-9034-ea27-8a87-52f0ccdfc9cd/194660738295.jpg/600x600bb.jpg",
-      "albumId": 1497059528
-    },
-    {
-      "id": "tidal-52363664",
-      "title": "Jet Black Heart",
-      "artist": "5 Seconds Of Summer",
-      "album": "Sounds Good Feels Good",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/d2/f5/3fd2f5c4-fdf0-eeb1-2fc2-bd539999c9b9/mzaf_3965517387448666340.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ab/c6/ea/abc6ea4b-b4c9-f19f-3950-dd305b7a7153/15UMGIM42291.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440832184
-    },
-    {
       "id": "tidal-76903530",
       "title": "Keep on Loving You",
       "artist": "Cigarettes After Sex",
@@ -6274,44 +5908,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/23/1d/63231da3-c8db-6d93-1198-e1e4e6236580/mzaf_250850109477465319.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2f/8b/0f/2f8b0f19-8a25-b331-c52a-de8ec18b90d1/859715999853_Cover.jpg/600x600bb.jpg",
       "albumId": 1266085857
-    },
-    {
-      "id": "tidal-121045603",
-      "title": "Kick Me",
-      "artist": "Sleeping With Sirens",
-      "album": "Madness",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-45514347",
-      "title": "L$D",
-      "artist": "A$AP Rocky",
-      "album": "AT.LONG.LAST.A$AP",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/84/1c/51841cf5-e1b9-8b90-6c0e-daba3bd14d34/mzaf_4970177553591423769.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/9b/4c/9f9b4cbc-5910-51fb-8486-adf3b89bc973/886444594837.jpg/600x600bb.jpg",
-      "albumId": 994721471
-    },
-    {
-      "id": "tidal-87372540",
-      "title": "Lamb Ji",
-      "artist": "Mark Ernestus’ Ndagga Rhythm Force",
-      "album": "Yermande",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/60/db/7e60db37-4737-34e5-a66a-79c3eb8e52fd/mzaf_17306495829624275558.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/44/d4/be/44d4be22-b3fe-3ede-d293-18dc13031a5d/827670201120_cover.jpg/600x600bb.jpg",
-      "albumId": 1152454414
-    },
-    {
-      "id": "tidal-53152047",
-      "title": "Last Day",
-      "artist": "Kollektiv Turmstrasse",
-      "album": "Auto.Matic.Music (Electronic Flashback, Vol. 5)",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/6c/15/3a6c15cd-1d84-3b78-3d05-1081eac65341/mzaf_10326656704203174283.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/40/a7/5f/40a75f2f-51e5-f9e5-bbfa-8b926278dc33/827170318663.jpg/600x600bb.jpg",
-      "albumId": 1729656574
     },
     {
       "id": "tidal-70136770",
@@ -6324,22 +5920,6 @@
       "albumId": 1203034305
     },
     {
-      "id": "tidal-49635082",
-      "title": "Leather Forever",
-      "artist": "Miss Kittin",
-      "album": "Lost Tracks, Vol. 1",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-438709765",
-      "title": "Left You Behind",
-      "artist": "Stick To Your Guns",
-      "album": "Disobedient",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
       "id": "tidal-47696789",
       "title": "Let It Happen",
       "artist": "Tame Impala",
@@ -6348,16 +5928,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/68/1f/77681ffc-56e6-813c-e1bc-d94a9b5893c1/mzaf_570579359857462588.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg",
       "albumId": 1440838039
-    },
-    {
-      "id": "tidal-79178087",
-      "title": "Lift Me Up",
-      "artist": "Vince Staples",
-      "album": "Summertime '06",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/b8/da/85b8da52-5a0e-e6ec-665e-cc60f8a836c0/mzaf_141241684782535914.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e2/47/dc/e247dc24-8dc9-f136-16f0-b2c42f35a4c0/15UMGIM30085.rgb.jpg/600x600bb.jpg",
-      "albumId": 1442881975
     },
     {
       "id": "tidal-93642124",
@@ -6380,32 +5950,6 @@
       "albumId": 1051876257
     },
     {
-      "id": "tidal-181436080",
-      "title": "Messenger",
-      "artist": "Potatohead People",
-      "album": "Big Luxury",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-51979287",
-      "title": "Mine",
-      "artist": "Kill The Noise",
-      "album": "OCCULT CLASSIC",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-428170986",
-      "title": "No Hope In Sight",
-      "artist": "Paradise Lost",
-      "album": "The Plague Within",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/94/12/aa9412e2-301f-918f-0c71-566d407c17f5/mzaf_12481976046642173427.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/17/ac/01/17ac01b7-c33c-776e-da7d-56aabe7fe573/5053760131274_cover.jpg/600x600bb.jpg",
-      "albumId": 1806605577
-    },
-    {
       "id": "tidal-211959443",
       "title": "North Star ",
       "artist": "IAMX",
@@ -6426,16 +5970,6 @@
       "albumId": 1039418251
     },
     {
-      "id": "tidal-45261728",
-      "title": "Places You Will Go",
-      "artist": "Patrick Watson",
-      "album": "Love Songs For Robots",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/a1/ca/e6a1caba-07ab-d7fb-28f5-5fe727330d9f/mzaf_5598944337038762417.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/99/8c/e0/998ce014-c7a8-e4e2-1f5d-0d92150c09cd/887828036066.png/600x600bb.jpg",
-      "albumId": 966956751
-    },
-    {
       "id": "tidal-423791818",
       "title": "Promises",
       "artist": "Monophonics",
@@ -6454,26 +5988,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/39/79/0b39790d-b6b8-2e4c-eb52-4be26a1f576f/mzaf_6126660402020535656.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/db/68/77db6860-5e0f-08ef-47e3-eb5915771dab/886445447897.jpg/600x600bb.jpg",
       "albumId": 1030115907
-    },
-    {
-      "id": "tidal-45151761",
-      "title": "Reconfiguration",
-      "artist": "Other Lives",
-      "album": "Rituals",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/86/9d/f1869dc6-fa90-db9c-a680-9af468a4b33f/mzaf_9220978559078016253.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c2/9a/46/c29a46ab-1f08-dc8e-ee8f-8dc71da556cf/dj.poxymsce.jpg/600x600bb.jpg",
-      "albumId": 1206645745
-    },
-    {
-      "id": "tidal-103317719",
-      "title": "Recovery",
-      "artist": "Rival Consoles",
-      "album": "Odyssey / Sonne",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/e5/01/8ee5012a-1981-2f85-f914-41b263c1f3a9/mzaf_8331549723078354188.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/74/5b/c0745bb2-9c54-5814-75cf-c843c31970ff/4050486110454_cover.jpg/600x600bb.jpg",
-      "albumId": 1451073712
     },
     {
       "id": "tidal-142986067",
@@ -6504,16 +6018,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/dd/56/b7dd565a-c2f0-7fc8-adb1-0e62aa64795f/mzaf_892105501271980877.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/4e/25/a44e2551-a6e7-61c0-d458-e2e58c9161b5/634904066598.png/600x600bb.jpg",
       "albumId": 1022153775
-    },
-    {
-      "id": "tidal-162531594",
-      "title": "Sometimes I Hear Sirens",
-      "artist": "Raär",
-      "album": "Sometimes I Hear Sirens",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/7d/a6/8b/7da68bcd-7bb8-30de-dcbd-345a2efecb4b/mzaf_6359113507064858276.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d5/a1/3d/d5a13d37-2ba9-ceff-3929-e7e80e18dadd/cover.jpg/600x600bb.jpg",
-      "albumId": 1540773217
     },
     {
       "id": "tidal-51486279",
@@ -6586,14 +6090,6 @@
       "albumId": 1589760454
     },
     {
-      "id": "tidal-121006659",
-      "title": "Anotherclock",
-      "artist": "Parcels",
-      "album": "Anotherclock",
-      "year": 2016,
-      "noPreview": true
-    },
-    {
       "id": "tidal-67659518",
       "title": "Aviation",
       "artist": "The Last Shadow Puppets",
@@ -6630,24 +6126,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/1f/7c/681f7c2a-f9ff-f7f9-e318-7af0f031e0c9/mzaf_592376733614283447.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/eb/c0/ab/ebc0ab80-e4df-08fd-64fd-e3c464e6c607/603497909629.jpg/600x600bb.jpg",
       "albumId": 847972873
-    },
-    {
-      "id": "tidal-423199031",
-      "title": "Better Ash Than Dust",
-      "artist": "Stick To Your Guns",
-      "album": "Better Ash Than Dust",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/98/1e/b3981e8a-0a94-17af-eb6e-5492d727a25c/mzaf_2659394754736910405.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a5/58/8a/a5588a80-8cbd-1d16-f932-4b501d7a2046/886446042589.png/600x600bb.jpg",
-      "albumId": 1798815379
-    },
-    {
-      "id": "tidal-102979890",
-      "title": "Blockhead",
-      "artist": "Mazette",
-      "album": "Multi facettes",
-      "year": 2016,
-      "noPreview": true
     },
     {
       "id": "tidal-60620648",
@@ -6738,16 +6216,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/c7/89/20c789b9-983c-2cb1-f1dd-c4964e84c250/mzaf_10273291510119717849.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bb/47/a3/bb47a36e-57b8-9260-f9a4-d09851145c45/00602557100556.rgb.jpg/600x600bb.jpg",
       "albumId": 1440863506
-    },
-    {
-      "id": "tidal-199528324",
-      "title": "Cockroach",
-      "artist": "Red Axes",
-      "album": "Sun My Sweet Sun",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/43/bf/88/43bf88d6-06dd-75e3-8d30-070b51c48e74/mzaf_12151254841452001912.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9a/f5/f2/9af5f2b2-f5a6-3109-e4e1-0a2af265bfff/cover.jpg/600x600bb.jpg",
-      "albumId": 1676023670
     },
     {
       "id": "tidal-63263783",
@@ -6892,16 +6360,6 @@
       "albumId": 1487726834
     },
     {
-      "id": "tidal-64737651",
-      "title": "Five Minutes",
-      "artist": "Her",
-      "album": "Her Tape #1",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/f6/01/59f60107-dfbc-0b00-ee9c-668b81650763/mzaf_13008276019753608827.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c6/0c/0b/c60c0b75-e179-cb97-4540-aca039644589/00602567358800.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440910457
-    },
-    {
       "id": "tidal-68002084",
       "title": "Follow You",
       "artist": "Zodiac",
@@ -6920,16 +6378,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/68/4d/53684d3f-d201-816d-117c-8db312a8543b/mzaf_13925755297372160813.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a5/96/c1/a596c18c-3254-e074-69a4-1547472579af/889326507635_cover.jpg/600x600bb.jpg",
       "albumId": 1729323180
-    },
-    {
-      "id": "tidal-144527134",
-      "title": "Glow (Acoustic)",
-      "artist": "Moose blood",
-      "album": "Stay Beautiful",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/3e/7e/68/3e7e68b2-37ca-55ab-9a86-4ea221073639/mzaf_6807080073455243430.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/d6/e6/37/d6e637cb-20f9-003c-ac6e-8458e1369ce8/790692233465.jpg/600x600bb.jpg",
-      "albumId": 1151641313
     },
     {
       "id": "tidal-55876566",
@@ -6992,16 +6440,6 @@
       "albumId": 1117483408
     },
     {
-      "id": "tidal-184827365",
-      "title": "Here My Dear",
-      "artist": "TRICKY",
-      "album": "Skilled Mechanics",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/77/25/947725c8-4b0b-3437-0454-d9a0eb3c176c/mzaf_17880618465102807908.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1c/61/72/1c61728e-10f4-4b47-d8c3-cde6e04910ef/mzm.himhrarv.jpg/600x600bb.jpg",
-      "albumId": 1052231858
-    },
-    {
       "id": "tidal-121006653",
       "title": "Herefore",
       "artist": "Parcels",
@@ -7010,16 +6448,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/05/8b/05/058b05d3-2e96-cc1c-df50-934759741afe/mzaf_13084558921186884273.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/b4/b9/83b4b927-cb3f-ecac-3acf-b59f62c04ddf/5060686505454_cover.jpg/600x600bb.jpg",
       "albumId": 1484848735
-    },
-    {
-      "id": "tidal-118551170",
-      "title": "Highway",
-      "artist": "Bleeker",
-      "album": "Erase You",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/fd/2f/1dfd2fc2-0ead-a002-afd3-2a5c19073d90/mzaf_7154567464482181754.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/22/8f/a2/228fa23a-ce30-63d8-5f4f-f92359f3d631/849320024286.png/600x600bb.jpg",
-      "albumId": 1692929924
     },
     {
       "id": "tidal-58487389",
@@ -7038,36 +6466,6 @@
       "album": "Weezer (White Album)",
       "year": 2016,
       "noPreview": true
-    },
-    {
-      "id": "tidal-61724375",
-      "title": "Incognito (Il Est Vilaine Remix)",
-      "artist": "Red Axes",
-      "album": "Caraxes",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/48/ac/76/48ac76e5-5f2e-7078-5781-9b013359c0aa/mzaf_18358565874197839710.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music60/v4/0e/93/d1/0e93d1a1-7cb8-d39d-4a58-e8fa94e6812c/3700398715537_cover.jpg/600x600bb.jpg",
-      "albumId": 1121582590
-    },
-    {
-      "id": "tidal-244922858",
-      "title": "Jungle",
-      "artist": "Tash Sultana",
-      "album": "Notion",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/07/d5/fe07d5a0-cb93-2351-e793-e5abba3df500/mzaf_17201842603288209474.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/6b/29/8c6b2947-386a-362f-f3de-8a60bdac3991/112239.jpg/600x600bb.jpg",
-      "albumId": 1881397733
-    },
-    {
-      "id": "tidal-144527494",
-      "title": "Keeper",
-      "artist": "With Confidence",
-      "album": "Better Weather",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/96/a2/1b96a279-e8b8-7dde-e190-36365718def9/mzaf_213305218514018141.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/51/aa/fb/51aafb3a-2eb6-9c92-b3be-1997728b4143/Better_Weather.jpg/600x600bb.jpg",
-      "albumId": 1098015407
     },
     {
       "id": "tidal-61816428",
@@ -7110,26 +6508,6 @@
       "albumId": 1676286487
     },
     {
-      "id": "tidal-58812809",
-      "title": "Le Cœur",
-      "artist": "Galatée",
-      "album": "Le Cœur",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/95/36/659536ab-dc2a-b3a2-58f8-b626a4bde69a/mzaf_6471870909426341070.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/6b/23/90/6b239002-38d9-3995-07d0-0b274b9add9d/artwork.jpg/600x600bb.jpg",
-      "albumId": 1097383474
-    },
-    {
-      "id": "tidal-212282593",
-      "title": "Lucien",
-      "artist": "Young Magic",
-      "album": "Still Life",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/be/9e/f3/be9ef360-61fe-51f5-b424-7aefbb2a4c25/mzaf_866946489149210936.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d3/1d/55/d31d55a7-e04b-e793-aa27-062e5dc9285f/677517011456.png/600x600bb.jpg",
-      "albumId": 1583619558
-    },
-    {
       "id": "tidal-66421431",
       "title": "Lyrics",
       "artist": "Skepta",
@@ -7146,16 +6524,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/b1/26/15b126e0-2341-1dfe-2c3a-616f80963134/mzaf_15245465328426976911.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5a/78/86/5a788626-308e-eb19-80e3-1b3b78ef1fe8/886446194783.jpg/600x600bb.jpg",
       "albumId": 1175093890
-    },
-    {
-      "id": "tidal-390695106",
-      "title": "Me and Your Mama",
-      "artist": "Childish Gambino",
-      "album": "\"Awaken, My Love!\"",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/c7/c3/57c7c31f-ab47-0135-ddcf-174f8428bcd2/mzaf_11827603781619567780.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/3c/d7/f13cd7ab-7319-028a-8807-5991d0b308d4/0044003187658_Cover.jpg/600x600bb.jpg",
-      "albumId": 1771719334
     },
     {
       "id": "tidal-374752038",
@@ -7184,16 +6552,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/98/3e/23983ef4-745b-78a5-46f7-3fc96fcb7d3c/mzaf_14035308181370380684.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/db/ce/26/dbce26ef-f124-69d8-f774-9c6198033a8a/5060686505492_cover.jpg/600x600bb.jpg",
       "albumId": 1484100224
-    },
-    {
-      "id": "tidal-70320991",
-      "title": "New Romantic",
-      "artist": "Andy Stott",
-      "album": "Too Many Voices",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d0/2e/a0/d02ea0b7-010e-9714-a10f-e44d21c1575a/mzaf_9934169701348490238.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/7b/83/a5/7b83a51c-e704-de26-76e5-073093c5f30d/LOVE101_Cover_Image.jpg/600x600bb.jpg",
-      "albumId": 1103405497
     },
     {
       "id": "tidal-356088543",
@@ -7226,16 +6584,6 @@
       "albumId": 1118990825
     },
     {
-      "id": "tidal-56710071",
-      "title": "Opus",
-      "artist": "Eric Prydz",
-      "album": "Opus",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/89/b1/7689b1ff-209b-5d2b-0c39-5d1f60eb8c42/mzaf_15472529562433833316.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e9/6e/5d/e96e5de7-f9ca-792c-014c-646017c2d854/00602547503701.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440850027
-    },
-    {
       "id": "tidal-57891163",
       "title": "Pallid Eyes",
       "artist": "Emily Jane White",
@@ -7264,24 +6612,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-108361692",
-      "title": "Paris",
-      "artist": "Else",
-      "album": "Paris",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/6b/94/a46b94ba-1d32-e337-dc5c-76334c001b96/mzaf_1363862803596517932.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ec/e3/4b/ece34bb9-4e30-ddbb-d7ae-1abebba10b6d/3614598622468_cover.jpg/600x600bb.jpg",
-      "albumId": 1461085625
-    },
-    {
-      "id": "tidal-88179246",
-      "title": "Pascià",
-      "artist": "V.I.C.A.R.I.",
-      "album": "Pascià",
-      "year": 2016,
-      "noPreview": true
-    },
-    {
       "id": "tidal-99461085",
       "title": "Porcelain",
       "artist": "The Agnes Circle",
@@ -7300,16 +6630,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview62/v4/df/85/0a/df850a67-8bc5-a64b-a061-31532b788bd6/mzaf_5190277447250811825.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/ce/2d/d8/ce2dd82c-be91-aace-ce61-6c0427030e0b/Cover.jpg/600x600bb.jpg",
       "albumId": 1156039664
-    },
-    {
-      "id": "tidal-62307773",
-      "title": "Pride",
-      "artist": "American Authors",
-      "album": "What We Live For",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/50/ba/0b50bab9-6b6d-10d0-7557-d95dc9d92025/mzaf_11883807257117891354.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/03/79/dc/0379dc08-7dfc-99a5-f9d5-230226487457/00602547860187.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440844649
     },
     {
       "id": "tidal-87022930",
@@ -7340,16 +6660,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-67806519",
-      "title": "Raining Day",
-      "artist": "Trinix",
-      "album": "Raining Day",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/04/73/33/047333f6-a5d4-cf47-c87a-bce0927d0ccc/mzaf_5608237414339749027.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/34/2a/e7/342ae779-515a-5f31-9a48-121bebe75acc/886446276182.jpg/600x600bb.jpg",
-      "albumId": 1182091060
-    },
-    {
       "id": "tidal-65023723",
       "title": "Recto Verso",
       "artist": "paradis",
@@ -7358,16 +6668,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/fb/5b/63fb5bca-fdfb-a6eb-ca36-51780a48f5a7/mzaf_16014270464645032817.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7f/81/59/7f815952-5353-54c8-25ab-9d42a2f87eb0/00602557169669.rgb.jpg/600x600bb.jpg",
       "albumId": 1440870000
-    },
-    {
-      "id": "tidal-64684088",
-      "title": "Revolution Radio",
-      "artist": "Green Day",
-      "album": "Revolution Radio",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/c5/2d/dac52de8-50d5-36e7-7707-36e4c7e67630/mzaf_17767612566061670869.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0e/59/24/0e592408-9935-844d-3516-344b97e95b86/093624920045.jpg/600x600bb.jpg",
-      "albumId": 1140560324
     },
     {
       "id": "tidal-199635024",
@@ -7430,14 +6730,6 @@
       "albumId": 1770508903
     },
     {
-      "id": "tidal-57183280",
-      "title": "Somebody Else",
-      "artist": "The 1975",
-      "album": "Somebody Else",
-      "year": 2016,
-      "noPreview": true
-    },
-    {
       "id": "tidal-57235804",
       "title": "Somebody Else",
       "artist": "The 1975",
@@ -7472,16 +6764,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-57663265",
-      "title": "Strange Love",
-      "artist": "LIKE",
-      "album": "Emeralds",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d9/eb/5e/d9eb5e81-d37b-9c2d-2636-fbe25deacebd/mzaf_8024537922199768443.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/85/41/34/854134d6-8353-cb3b-acc5-c6d811418116/889326564751_Cover.jpg/600x600bb.jpg",
-      "albumId": 1086810689
-    },
-    {
       "id": "tidal-64340728",
       "title": "Stranger Things",
       "artist": "Kyle Dixon",
@@ -7500,16 +6782,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/da/7b/c9/da7bc9bd-66de-789d-50b6-921f7f791655/mzaf_4300858319210214908.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d6/fb/41/d6fb4120-7a08-6779-419e-e23a045da49a/cover.jpg/600x600bb.jpg",
       "albumId": 1105956500
-    },
-    {
-      "id": "tidal-70828192",
-      "title": "Sunday Vibes",
-      "artist": "Masego",
-      "album": "The Pink Polo EP",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/de/fd/c8defd6b-529a-5338-38d3-221418d0264b/mzaf_6470385097687787818.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2c/54/25/2c542519-a929-905d-225b-db3be84caf5b/The_Pink_Polo_EP.jpg/600x600bb.jpg",
-      "albumId": 1099376295
     },
     {
       "id": "tidal-144527181",
@@ -7572,16 +6844,6 @@
       "album": "Bad Omens",
       "year": 2016,
       "noPreview": true
-    },
-    {
-      "id": "tidal-243086066",
-      "title": "This Is Heaven",
-      "artist": "White Haus",
-      "album": "Modern Dancing",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/62/b1/69/62b16991-e2ac-83d8-e933-198eed3d284b/mzaf_17470304475352636934.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/13/5c/1c/135c1cec-1892-54b2-1525-c139d65f0cd1/5054526767553_1.jpg/600x600bb.jpg",
-      "albumId": 1154544179
     },
     {
       "id": "tidal-59929264",
@@ -7850,16 +7112,6 @@
       "albumId": 1278284363
     },
     {
-      "id": "tidal-82178544",
-      "title": "Cabrioli",
-      "artist": "Moussa",
-      "album": "Cabrioli",
-      "year": 2017,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/5c/66/335c6692-e860-0310-e08b-2fe9e22af3fa/mzaf_16979035251837672877.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/71/5b/e5/715be54e-67f8-133b-45a3-c88d13220520/cover.jpg/600x600bb.jpg",
-      "albumId": 1321911669
-    },
-    {
       "id": "tidal-70806516",
       "title": "Cease Fire",
       "artist": "Thurston Moore",
@@ -7946,16 +7198,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-76474551",
-      "title": "Deep Eyes Blue Skies",
-      "artist": "Trudge",
-      "album": "When The Rain",
-      "year": 2017,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/45/20/45/4520453f-1c11-b1fc-422e-83ab28f12e14/mzaf_13677600572695052436.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/d3/1a/f9/d31af94d-369f-fe8f-116b-9c532155272a/5056163064491_cover.jpg/600x600bb.jpg",
-      "albumId": 1514274220
-    },
-    {
       "id": "tidal-406871218",
       "title": "Desarmonía",
       "artist": "The Gardener",
@@ -7974,14 +7216,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/87/26/b4/8726b4c0-825e-3c61-cf89-2cbfcde2e34a/mzaf_13892191691629601345.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/d7/e2/1bd7e22d-a4ae-efb1-a5e4-aa016973b3c2/3663729029003_cover.jpg/600x600bb.jpg",
       "albumId": 1224584335
-    },
-    {
-      "id": "tidal-81360136",
-      "title": "DX7",
-      "artist": "Dabeull",
-      "album": "Indastudio",
-      "year": 2017,
-      "noPreview": true
     },
     {
       "id": "tidal-412826150",
@@ -8216,16 +7450,6 @@
       "albumId": 1334814526
     },
     {
-      "id": "tidal-211712367",
-      "title": "Little Deaths",
-      "artist": "IAMX",
-      "album": "Unfall",
-      "year": 2017,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ef/c8/23/efc82346-9c6e-c59a-20dd-07e098ec3434/mzaf_9115653211831931694.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8e/fd/7b/8efd7b32-81b8-3b86-c569-9f9b78fe4727/602557878615_IAMXUnFallcover.jpg/600x600bb.jpg",
-      "albumId": 1603928909
-    },
-    {
       "id": "tidal-77731673",
       "title": "Lonely World",
       "artist": "Moses Sumney",
@@ -8236,16 +7460,6 @@
       "albumId": 1248865596
     },
     {
-      "id": "tidal-77497341",
-      "title": "Looking for the Rain",
-      "artist": "UNKLE",
-      "album": "The Road, Pt. 1",
-      "year": 2017,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/12/7d/2c127db7-cd54-b92c-b2f9-71e553a9c7e7/mzaf_7238985518312741892.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f1/e3/89/f1e38983-129e-4a3b-a0ab-2b9117bccfc8/118601.jpg/600x600bb.jpg",
-      "albumId": 1852603636
-    },
-    {
       "id": "tidal-242185409",
       "title": "Looks",
       "artist": "Steve Lacy",
@@ -8254,14 +7468,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/c9/49/57c949d1-f699-1c86-cb23-8aa28d47b6a7/mzaf_1458132041882644044.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/c2/86/6dc286d1-057e-c014-e42f-dbf4e829867b/5054526102712.jpg/600x600bb.jpg",
       "albumId": 1207820151
-    },
-    {
-      "id": "tidal-198744410",
-      "title": "Love Drug",
-      "artist": "Die Antwoord",
-      "album": "Love Drug",
-      "year": 2017,
-      "noPreview": true
     },
     {
       "id": "tidal-70791338",
@@ -8329,14 +7535,7 @@
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/db/7b/8e/db7b8e26-c198-903e-671e-e6b56859db5b/43396499461.jpg/600x600bb.jpg",
       "albumId": 1816014310
     },
-    {
-      "id": "tidal-69140291",
-      "title": "Nobody Knows",
-      "artist": "Autograf",
-      "album": "Nobody Knows",
-      "year": 2017,
-      "noPreview": true
-    },
+
     {
       "id": "tidal-241864023",
       "title": "Nothing Burns Like The Cold",
@@ -8476,14 +7675,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/c2/f9/22c2f933-298d-94c6-6bde-53eebfa26923/mzaf_9817728416411573033.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/9c/5a/e2/9c5ae2ba-2a29-f127-5561-c7217d7583b5/cover.jpg/600x600bb.jpg",
       "albumId": 1210146051
-    },
-    {
-      "id": "tidal-319214764",
-      "title": "Save That Shit",
-      "artist": "Lil Peep",
-      "album": "Come Over When You're Sober, Pt. 1",
-      "year": 2017,
-      "noPreview": true
     },
     {
       "id": "tidal-336752466",
@@ -10084,16 +9275,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-328949488",
-      "title": "Hold Me To The Light",
-      "artist": "KAS:ST",
-      "album": "Hold Me To The Light",
-      "year": 2019,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/6c/53/d2/6c53d253-26cd-a238-6a43-1717d2803071/mzaf_10850270273950715897.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b4/55/ad/b455ade9-2781-04c8-6a8f-d519a95c2c22/425135323211_Cover.jpg/600x600bb.jpg",
-      "albumId": 1716709023
-    },
-    {
       "id": "tidal-106764050",
       "title": "Horse",
       "artist": "Salvatore Ganacci",
@@ -10272,24 +9453,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-111566224",
-      "title": "Night Thoughts",
-      "artist": "Else",
-      "album": "Sequence, Pt. I",
-      "year": 2019,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b7/45/6a/b7456acf-f164-2da9-7029-dfe55becad78/mzaf_8584179163802153409.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1f/41/18/1f41180e-16ef-a506-2353-d7fa72e34e9f/3663729089984_cover.jpg/600x600bb.jpg",
-      "albumId": 1469251519
-    },
-    {
-      "id": "tidal-114970271",
-      "title": "Niveau 1",
-      "artist": "Népal",
-      "album": "2016 - 2018",
-      "year": 2019,
-      "noPreview": true
-    },
-    {
       "id": "tidal-113758048",
       "title": "No Goodbye",
       "artist": "Paul Kalkbrenner",
@@ -10338,14 +9501,6 @@
       "albumId": 1778230827
     },
     {
-      "id": "tidal-112223409",
-      "title": "Parola (Rework)",
-      "artist": "Donato Dozzy featuring Anna Caragnano",
-      "album": "Variations",
-      "year": 2019,
-      "noPreview": true
-    },
-    {
       "id": "tidal-137942026",
       "title": "Passa",
       "artist": "See Maw",
@@ -10382,16 +9537,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/44/0e/f3/440ef31e-8661-9f2f-f5b1-a34f26e20d2e/mzaf_7917399235855604509.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9e/28/9f/9e289f61-d326-7363-73aa-673c3d95f676/3596973622327_cover.jpg/600x600bb.jpg",
       "albumId": 1440606531
-    },
-    {
-      "id": "tidal-102642441",
-      "title": "Ratas",
-      "artist": "La Chica",
-      "album": "Ratas",
-      "year": 2019,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1a/eb/ba/1aebbaa5-02a4-3d44-67eb-b442ebe9f875/mzaf_2247839980190605699.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ed/c9/d0/edc9d0d2-9967-2f51-b75b-b70adb8e524c/8445162013536.jpg/600x600bb.jpg",
-      "albumId": 1497055674
     },
     {
       "id": "tidal-121006391",
@@ -11372,14 +10517,6 @@
       "albumId": 1514478513
     },
     {
-      "id": "tidal-144307706",
-      "title": "Os Tincoas Deixa a Gira Gira",
-      "artist": "Mazette",
-      "album": "Ailleurs",
-      "year": 2020,
-      "noPreview": true
-    },
-    {
       "id": "tidal-329187081",
       "title": "Oui mais Non",
       "artist": "SM:LY",
@@ -11870,16 +11007,6 @@
       "albumId": 1675374295
     },
     {
-      "id": "tidal-313516104",
-      "title": "Beat Cari",
-      "artist": "CERO39",
-      "album": "Beat Cari",
-      "year": 2021,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/4b/cf/ba/4bcfba83-dadf-ead5-4e2c-6992dbdbbfd7/mzaf_6380272714551054489.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e1/fb/cf/e1fbcf2b-70c4-1c8c-2e44-65c6877302d4/759159429926.jpg/600x600bb.jpg",
-      "albumId": 1704913055
-    },
-    {
       "id": "tidal-324580184",
       "title": "Bold Courage",
       "artist": "Waeys",
@@ -11898,16 +11025,6 @@
       "noPreview": true
     },
     {
-      "id": "tidal-175125845",
-      "title": "Burnt Orange",
-      "artist": "elkka",
-      "album": "Burnt Orange",
-      "year": 2021,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/30/5e/45/305e451f-22eb-580e-b9f9-7509445851df/mzaf_12837424976322532504.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d8/83/6d/d8836dbb-247d-6139-7f2b-d6534152ad4a/5054429144468.png/600x600bb.jpg",
-      "albumId": 1555709072
-    },
-    {
       "id": "tidal-185713825",
       "title": "Chaise Longue",
       "artist": "Wet Leg",
@@ -11916,14 +11033,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/28/de/9d/28de9d70-b9c9-be23-5529-df4b10c5030f/mzaf_18047850957021090475.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/c5/a0/22c5a086-f246-98fd-c26e-2db44f39aef2/887829123284.png/600x600bb.jpg",
       "albumId": 1569685744
-    },
-    {
-      "id": "tidal-199897414",
-      "title": "Chasseur d'acid",
-      "artist": "Rebeka Warrior",
-      "album": "Showgirl, the play (Original Soundtrack Recording)",
-      "year": 2021,
-      "noPreview": true
     },
     {
       "id": "tidal-194488485",
@@ -12470,16 +11579,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/ae/2a/01/ae2a01bb-5be2-ee0d-f76a-11c48eefa8a2/mzaf_17308425984599104062.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b3/84/09/b3840963-f0f1-4c1a-362d-113c63de9063/artwork.jpg/600x600bb.jpg",
       "albumId": 1556353437
-    },
-    {
-      "id": "tidal-197963698",
-      "title": "Skyscrapers",
-      "artist": "Nina Kraviz",
-      "album": "Skyscrapers (Hi-Lo Remix)",
-      "year": 2021,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/27/62/7627627e-e295-f9f8-a6cd-443597580667/mzaf_3493573451879142104.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/10/0d/c8/100dc8b6-8b96-c03d-57d0-39e920940447/196006952228.jpg/600x600bb.jpg",
-      "albumId": 1573437779
     },
     {
       "id": "tidal-169327935",
@@ -16654,14 +15753,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/fd/bc/4cfdbc05-8385-dcca-13d7-c15b0b81d644/mzaf_343675252092765252.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/6f/a2/576fa272-91c5-658d-9d05-88d9787c0f1d/196873662978.jpg/600x600bb.jpg",
       "albumId": 1842957385
-    },
-    {
-      "id": "tidal-445484468",
-      "title": "Mar-a-Lago",
-      "artist": "Freddie Gibbs",
-      "album": "Alfredo 2",
-      "year": 2025,
-      "noPreview": true
     },
     {
       "id": "tidal-463024001",
