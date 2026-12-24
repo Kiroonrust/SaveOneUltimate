@@ -1,2 +1,4 @@
+node_modules/
+.DS_Store
 scripts/.import-cache.json
 scripts/import-report.txt
