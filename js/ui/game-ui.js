@@ -144,6 +144,7 @@ export function startGame({ songs, onFinish }) {
   const count = document.getElementById('hud-count');
   let token = 0; // invalidates stale async renders (e.g. user left the game)
   let sequence = null;
+  let teaserTimer = null;
 
   // Replace a song everywhere it lives in the game state (battles, survivors).
   function applySwap(song, replacement) {
@@ -389,10 +390,61 @@ export function startGame({ songs, onFinish }) {
     renderYearCards(b, my);
   }
 
+  function showNameEntry(my, duel) {
+    arena.classList.remove('has-overflow');
+    const form = el('form', 'final-name');
+    form.append(el('p', 'eyebrow', 'The final is next'), el('h2', 'final-name__title', 'Who made it to the final?'), el('p', 'card__meta', 'Enter your name before the finalists are revealed.'));
+    const input = el('input', 'final-name__input');
+    input.type = 'text'; input.name = 'playerName'; input.required = true; input.maxLength = 32; input.autocomplete = 'nickname';
+    input.placeholder = 'Your name'; input.setAttribute('aria-label', 'Your name');
+    const error = el('p', 'final-name__error'); error.setAttribute('aria-live', 'polite');
+    const submit = el('button', 'btn btn--primary', 'Reveal the final'); submit.type = 'submit';
+    form.append(input, error, submit);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (my !== token || game.phase !== 'deathmatch') return;
+      const name = input.value.trim();
+      if (!name) { error.textContent = 'Please enter your name.'; input.focus(); return; }
+      if (name.length > 32) { error.textContent = 'Please keep your name to 32 characters or fewer.'; input.focus(); return; }
+      game.playerName = name;
+      game.finalTeaserShown = true;
+      showTransition('FINAL', `${name} presents the finalists`);
+      teaserTimer = setTimeout(() => {
+        teaserTimer = null;
+        if (my === token && game.phase === 'deathmatch') renderDuelChoices(duel, my);
+      }, 3600);
+    });
+    arena.replaceChildren(form);
+    input.focus();
+  }
+
+  function renderDuelChoices(duel, my) {
+    if (my !== token) return;
+    const wrap = el('div', 'duel');
+    duel.contenders.forEach((s, i) => {
+      wrap.append(card(s, 'duel', (x) => { if (my !== token) return; pickDuelWinner(game, x.id); render(); }));
+      if (i === 0) wrap.append(el('div', 'duel__vs', 'VS'));
+    });
+    arena.replaceChildren(el('p', 'arena__hint', 'The loser is eliminated.'), wrap);
+  }
+
   async function renderDuel(my) {
     const duel = currentDuel(game);
     const p = progress(game);
-    setHud(`${currentDuel(game)?.round || 'Deathmatch'} · Match ${p.step}/${p.total}`, p);
+    setHud(`${duel.round} · Match ${p.step}/${p.total}`, p);
+    if (duel.round === 'Final' && !game.playerName) {
+      showNameEntry(my, duel);
+      return;
+    }
+    if (duel.round === 'Final' && game.playerName && !game.finalTeaserShown) {
+      game.finalTeaserShown = true;
+      showTransition('FINAL', `${game.playerName} presents the finalists`);
+      teaserTimer = setTimeout(() => {
+        teaserTimer = null;
+        if (my === token && game.phase === 'deathmatch') renderDuelChoices(duel, my);
+      }, 3600);
+      return;
+    }
     if (duel.overallNumber === 1) {
       showTransition('Deathmatch', 'The survivors face off');
       await Promise.all([preloadCovers(game.survivors), wait(1200)]);
@@ -401,15 +453,11 @@ export function startGame({ songs, onFinish }) {
       await preloadCovers(duel.contenders, 4000);
       if (my !== token) return;
     }
-    const wrap = el('div', 'duel');
-    duel.contenders.forEach((s, i) => {
-      wrap.append(card(s, 'duel', (x) => { pickDuelWinner(game, x.id); render(); }));
-      if (i === 0) wrap.append(el('div', 'duel__vs', 'VS'));
-    });
-    arena.replaceChildren(el('p', 'arena__hint', 'The loser is eliminated.'), wrap);
+    renderDuelChoices(duel, my);
   }
 
   function render() {
+    if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; }
     stopAudio();
     const my = ++token;
     if (game.phase === 'done') { onFinish(game); return; }
@@ -417,6 +465,17 @@ export function startGame({ songs, onFinish }) {
     renderDuel(my);
   }
   function onKeydown(e) {
+    if (arena.querySelector('.transition__title')?.textContent === 'FINAL') {
+      // No keyboard interaction can reveal or select a finalist before the timer expires.
+      e.preventDefault(); e.stopImmediatePropagation();
+      return;
+    }
+    if (arena.querySelector('.final-name')) {
+      if (e.code === 'Space' || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '1' || e.key === '2' || (e.key === 'Enter' && !e.target?.matches?.('input, button'))) {
+        e.preventDefault(); e.stopPropagation();
+      }
+      return;
+    }
     if (sequence && e.code === 'Space' && !e.repeat) { const t=e.target; if (t.closest?.('button, a, input, select, textarea, [role=button]')) { e.preventDefault(); e.stopPropagation(); return; } e.preventDefault(); e.stopPropagation(); if (sequence) advanceYearSequence(sequence, sequence.revealed - 1); return; }
     if (e.key === 'Escape') { if (confirm('Leave this game and return to the main menu?')) { stopAudio(); document.getElementById('btn-home-game').click(); } return; }
     if (e.code === 'Space' && !e.repeat) { const t=e.target; if (t.closest?.('button, a, input, select, textarea, [role=button]')) { e.preventDefault(); e.stopPropagation(); return; } e.preventDefault(); toggleAudio(); return; }
@@ -427,7 +486,7 @@ export function startGame({ songs, onFinish }) {
   window.addEventListener('resize', updateOverflow);
   document.addEventListener('keydown', onKeydown);
   render();
-  return { stop() { window.removeEventListener('resize', updateOverflow); arena.removeEventListener('click', onArenaClick); document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
+  return { stop() { if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; } window.removeEventListener('resize', updateOverflow); arena.removeEventListener('click', onArenaClick); document.removeEventListener('keydown', onKeydown); token++; stopAudio(); }
   };
 }
 
