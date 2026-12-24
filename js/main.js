@@ -10,9 +10,9 @@ let playlist=null,activeGame=null,current=null,audio=null;
 // Four two-song year battles guarantee four survivors and a complete semifinal/final bracket.
 const TEST_SONG_IDS=['foo-fighters-foo-fighters','radiohead-the-bends','foo-fighters-colour-and-the-shape','radiohead-ok-computer','beach-house-teen-dream','massive-attack-heligoland','foo-fighters-wasting-light','nicolas-jaar-space-is-only-noise'];
 function selectTestSongs(songs){const byId=new Map(songs.map(s=>[s.id,s]));const selected=TEST_SONG_IDS.map(id=>byId.get(id));if(selected.some(song=>!song))throw Error('Test run songs are missing from the loaded playlist.');return selected;}
-const node=(tag,cls='',text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
+const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const key='saveoneultimate.results.v1';
-function runs(){try{return JSON.parse(localStorage.getItem(key)||'[]');}catch(_){return[];}}
+function runs(){try{return JSON.parse(localStorage.getItem(key)||'[]')||[];}catch(_){return[];}}
 function save(list){try{localStorage.setItem(key,JSON.stringify(list));return true;}catch(_){return false;}}
 export function showScreen(name){if(name!=='game'){stopAudio();activeGame?.stop();activeGame=null;}for(const[k,v]of Object.entries(screens))v.classList.toggle('is-active',k===name);if(name==='start')historyList();}
 function historyList(){let box=document.getElementById('past-results');if(!box){box=node('section','past-results');box.id='past-results';const start=screens.start;start.append(node('h2','', 'Past results'),box);}box.replaceChildren();runs().forEach(r=>{const row=node('p');const open=node('button','btn',`${r.playerName ? `${r.playerName} · ` : ''}${r.champion?.title||'Champion'} · ${new Date(r.timestamp).toLocaleString()}`);open.onclick=()=>renderResults(r);const del=node('button','btn btn--ghost','Delete');del.onclick=()=>{save(runs().filter(x=>x.id!==r.id));historyList();};row.append(open,del);box.append(row);});if(!box.childElementCount)box.append(node('p','card__meta','No saved runs yet.'));}
@@ -23,20 +23,26 @@ if(s.previewUrl&&!s.noPreview){const b=node('button','btn','▶ Preview');b.oncl
 const heading=node('h3','','Final ranking'),ol=node('ol','ranking');(r.ranking||[]).slice(1,5).forEach((x,j)=>{const i=j+1;ol.append(node('li',i<3?`rank-${i+1}`:'',`${i+1}. ${x.title} — ${x.artist}`));});champion.append(heading,ol,node('h3','','Run stats'),node('p','',`Survivors per year: ${Object.entries(r.survivorsPerYear||{}).map(([y,n])=>`${y}: ${n}`).join(' · ')}`));
 let actions=document.getElementById('result-sharing');if(!actions){actions=node('div','result-actions');actions.id='result-sharing';document.getElementById('btn-again').before(actions);}actions.replaceChildren();const btn=(label,fn)=>{const b=node('button','btn',label);b.type='button';b.onclick=fn;actions.append(b);};btn('Copy results as text',async()=>{const t=describe(r);try{await navigator.clipboard.writeText(t);}catch(_){const x=node('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();}});btn('Download results as JSON',()=>download('saveoneultimate-results.json',new Blob([JSON.stringify(r,null,2)],{type:'application/json'})));btn('Download results as image',()=>imageCard(r));if(navigator.share)btn('Share',()=>navigator.share({title:'Save One Ultimate',text:describe(r)}).catch(()=>{}));showScreen('results');}
 function imageCard(r){
- const c=document.createElement('canvas'),ctx=c.getContext('2d'),w=1080,h=1350;c.width=w;c.height=h;
- const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#071016');g.addColorStop(1,'#12313a');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- ctx.strokeStyle='rgba(94,231,240,.35)';ctx.lineWidth=3;for(let y=100;y<h;y+=72){ctx.beginPath();ctx.moveTo(60,y);ctx.lineTo(w-60,y);ctx.stroke();}
- ctx.textAlign='center';ctx.fillStyle='#5ee7f0';ctx.font='700 28px sans-serif';ctx.fillText('SAVE ONE ULTIMATE',w/2,95);
- if(r.playerName){ctx.fillStyle='#d8edf0';ctx.font='600 24px sans-serif';ctx.fillText(`Played by ${r.playerName}`,w/2,143);}
- let y=210;ctx.fillStyle='#ffb347';ctx.font='900 58px sans-serif';ctx.fillText('ULTIMATE CHAMPION',w/2,y);y+=82;
- ctx.fillStyle='#fff';ctx.font='900 48px sans-serif';fitText(r.champion?.title||'Champion',ctx,w/2,y,w-120,48);y+=55;
- ctx.fillStyle='#a8c7cc';ctx.font='600 30px sans-serif';fitText(r.champion?.artist||'',ctx,w/2,y,w-120,30);y+=45;
- ctx.font='500 24px sans-serif';fitText([r.champion?.album,r.champion?.year].filter(Boolean).join(' · '),ctx,w/2,y,w-120,24);y+=80;
- ctx.fillStyle='#5ee7f0';ctx.font='700 24px sans-serif';ctx.fillText('TOP 5',w/2,y);y+=46;
- const list=(r.ranking||[]).slice(0,5);for(let i=0;i<list.length;i++,y+=58){const s=list[i];ctx.fillStyle=i===0?'#ffb347':'#e7f3f4';ctx.font=i===0?'700 24px sans-serif':'500 23px sans-serif';fitText(`${i+1}. ${s.title} — ${s.artist}`,ctx,w/2,y,w-100,i===0?24:23);}
- ctx.fillStyle='rgba(94,231,240,.7)';ctx.font='500 19px sans-serif';ctx.fillText('Keep one. Drop the rest.',w/2,h-58);
- c.toBlob(blob=>blob&&download('saveoneultimate-results.png',blob),'image/png');
+  const c=document.createElement('canvas');c.width=1200;c.height=900;const x=c.getContext('2d');
+  const entries=(r.ranking||[]).slice(0,5);const championSong=r.champion||entries[0]||{};
+  const imageFor=(song)=>new Promise(resolve=>{if(!song?.cover){resolve(null);return;}const img=new Image();img.crossOrigin='anonymous';let settled=false;const done=v=>{if(!settled){settled=true;resolve(v);}};img.onload=()=>done(img);img.onerror=()=>done(null);img.src=song.cover;setTimeout(()=>done(null),7000);});
+  Promise.all([imageFor(championSong),...entries.slice(1).map(imageFor)]).then(([hero,...others])=>{
+    x.fillStyle='#071016';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#ffb347';x.lineWidth=5;x.strokeRect(24,24,1152,852);
+    x.fillStyle='#ffb347';x.font='bold 30px sans-serif';x.fillText('SUPER SMASH SONGS BRAWL ULTIMATE',62,78);
+    x.fillStyle='#5ee7f0';fitText(r.playerName||'Player',x,62,119,1070,22);if(r.testRun){x.fillStyle='#ffb347';x.font='bold 18px sans-serif';x.fillText('TEST RUN · NOT SAVED TO HISTORY',62,155);}
+    x.fillStyle='#ffb347';x.font='bold 22px sans-serif';x.fillText('ULTIMATE CHAMPION',62,208);
+    if(hero)drawCover(x,hero,62,230,190);else drawPlaceholder(x,62,230,190);
+    x.fillStyle='#fff';x.font='bold 38px sans-serif';drawWrapped(x,championSong.title||'Champion',280,278,830,42,2);
+    x.fillStyle='#b9d9df';x.font='26px sans-serif';drawWrapped(x,championSong.artist||'',280,355,830,32,2);
+    x.fillStyle='#91aab0';x.font='21px sans-serif';drawWrapped(x,[championSong.album,championSong.year].filter(Boolean).join(' · '),280,414,830,27,2);
+    x.strokeStyle='rgba(94,231,240,.35)';x.lineWidth=2;x.beginPath();x.moveTo(62,455);x.lineTo(1138,455);x.stroke();
+    x.fillStyle='#ffb347';x.font='bold 23px sans-serif';x.fillText('TOP 5',62,493);
+    entries.slice(1,5).forEach((song,j)=>{const y=510+j*84;const img=others[j];if(img)drawCover(x,img,64,y,64);else drawPlaceholder(x,64,y,64);x.fillStyle=j===0?'#ffb347':'#fff';x.font='bold 20px sans-serif';x.fillText(`#${j+2}`,148,y+27);x.fillStyle='#fff';x.font='bold 21px sans-serif';drawWrapped(x,`${song.title||'Untitled'} — ${song.artist||''}`,205,y+25,900,25,2);});
+    c.toBlob(b=>{if(b)download('saveoneultimate-results.png',b);});
+  });
 }
+function drawPlaceholder(ctx,x,y,size){ctx.fillStyle='#10252c';ctx.fillRect(x,y,size,size);ctx.strokeStyle='#5ee7f0';ctx.strokeRect(x,y,size,size);ctx.fillStyle='#ffb347';ctx.font=`bold ${Math.round(size*.55)}px sans-serif`;ctx.textAlign='center';ctx.fillText('♪',x+size/2,y+size*.7);ctx.textAlign='left';}
+function drawCover(ctx,img,x,y,size){ctx.save();ctx.beginPath();ctx.rect(x,y,size,size);ctx.clip();const scale=Math.max(size/img.width,size/img.height);const w=img.width*scale,h=img.height*scale;ctx.drawImage(img,x+(size-w)/2,y+(size-h)/2,w,h);ctx.restore();}
 function fitText(text,ctx,x,y,max,fontSize){ctx.font=`bold ${fontSize}px sans-serif`;let out=String(text);while(out.length>1&&ctx.measureText(out).width>max)out=out.slice(0,-2)+'…';ctx.fillText(out,x,y);}
 function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines){let lines=[],line='';for(const word of String(text||'').split(/\s+/)){let pieces=[];let rest=word;while(ctx.measureText(rest).width>maxWidth&&rest.length>1){let cut=1;while(cut<rest.length&&ctx.measureText(rest.slice(0,cut+1)).width<=maxWidth)cut++;pieces.push(rest.slice(0,cut));rest=rest.slice(cut);}pieces.push(rest);for(const piece of pieces){const test=line?`${line} ${piece}`:piece;if(ctx.measureText(test).width<=maxWidth||!line)line=test;else{lines.push(line);line=piece;}}}if(line)lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(last.length>1&&ctx.measureText(`${last}…`).width>maxWidth)last=last.slice(0,-1);lines[maxLines-1]=`${last}…`;}lines.forEach((part,i)=>ctx.fillText(part,x,y+i*lineHeight));}
 
