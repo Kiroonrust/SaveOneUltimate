@@ -137,7 +137,7 @@ function card(song, mode, onChoose, onSwap) {
 }
 
 export function startGame({ songs, onFinish, testRun = false }) {
-  const game = createGame(songs);
+  const game = createGame(songs, { applyRunLength: !testRun });
   game.testRun = Boolean(testRun);
   const arena = document.getElementById('arena');
   const round = document.getElementById('hud-round');

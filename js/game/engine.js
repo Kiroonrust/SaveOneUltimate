@@ -1,4 +1,4 @@
-// Game logic: one favourite per year, then a shuffled single-elimination bracket.
+// Pure game logic: one favourite per year, then a shuffled single-elimination bracket.
 import { applyLength } from '../data/mode.js';
 function shuffle(items) {
   const result = [...items];
@@ -8,9 +8,10 @@ function shuffle(items) {
   }
   return result;
 }
-export function createGame(songs) {
+export function createGame(songs, { applyRunLength = true } = {}) {
+  const runSongs = applyRunLength ? applyLength(songs) : songs;
   const byYear = new Map();
-  for (const song of applyLength(songs)) { const year = song.year || 'Unknown'; if (!byYear.has(year)) byYear.set(year, []); byYear.get(year).push(song); }
+  for (const song of runSongs) { const year = song.year || 'Unknown'; if (!byYear.has(year)) byYear.set(year, []); byYear.get(year).push(song); }
   const battles = [], survivors = [];
   [...byYear.keys()].sort().forEach((year) => { const group = byYear.get(year); if (group.length === 1) survivors.push(group[0]); else battles.push({ label: String(year), contenders: shuffle(group), kind: 'year' }); });
   const game = { battles, survivors, index: 0, phase: 'years', deathmatch: null, champion: null, ranking: [] };

@@ -1,5 +1,7 @@
 // Playlist and length choices on the main screen.
 const PLAYLISTS = { hand: 'data/songs.json', tidal: 'data/friend.json' };
+const TARGET_SONGS = 128;
+const SONGS_PER_YEAR = 3;
 const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
 const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
 
@@ -11,15 +13,32 @@ function shuffle(items) {
   return a;
 }
 
-// Short brawl: up to 8 random years, up to 4 random songs each, so at most 32 songs and 8 survivors.
-export function applyLength(songs) {
-  if (read('ssbu:length', 'full') !== 'short') return songs;
+function songsByYear(songs) {
   const years = new Map();
-  songs.forEach((s) => { const y = s.year || 'Unknown'; if (!years.has(y)) years.set(y, []); years.get(y).push(s); });
+  songs.forEach((song) => { const year = song.year || 'Unknown'; if (!years.has(year)) years.set(year, []); years.get(year).push(song); });
+  return years;
+}
+
+export function midSongCount(songs) {
+  return [...songsByYear(songs).values()].reduce((total, group) => total + Math.min(SONGS_PER_YEAR, group.length), 0);
+}
+
+// A random, year-balanced run. The three-per-year floor wins when it exceeds the target.
+export function applyLength(songs, mode = read('ssbu:length', 'medium')) {
+  if (mode === 'full') return songs;
+  const years = songsByYear(songs);
+  if (mode === 'medium') {
+    const groups = [...years.values()].map((group) => shuffle(group));
+    const selected = groups.flatMap((group) => group.slice(0, SONGS_PER_YEAR));
+    if (selected.length >= TARGET_SONGS) return shuffle(selected);
+    const selectedIds = new Set(selected.map((song) => song.id));
+    const extras = shuffle(songs.filter((song) => !selectedIds.has(song.id)));
+    return shuffle([...selected, ...extras.slice(0, TARGET_SONGS - selected.length)]);
+  }
+  if (mode !== 'short') return songs;
   const groups = shuffle([...years.values()]);
-  // Prefer years that give a real battle.
   groups.sort((a, b) => Number(b.length > 1) - Number(a.length > 1));
-  return groups.slice(0, 8).flatMap((g) => shuffle(g).slice(0, 4));
+  return groups.slice(0, 8).flatMap((group) => shuffle(group).slice(0, 4));
 }
 
 async function mount() {
@@ -31,16 +50,18 @@ async function mount() {
   const choices = document.createElement('div');
   choices.className = 'run-settings__choices';
   const activePlaylist = read('ssbu:playlist', 'tidal');
+  const file = PLAYLISTS[activePlaylist] || PLAYLISTS.tidal;
   const options = [
-    { value: 'full', title: 'Ultimate', note: 'Every song. Every year.', file: PLAYLISTS[activePlaylist] || PLAYLISTS.tidal },
-    { value: 'short', title: 'Short Brawl', note: 'Up to 8 years · 4 tracks per year', file: PLAYLISTS[activePlaylist] || PLAYLISTS.tidal },
+    { value: 'short', title: 'Short Brawl', note: 'Up to 8 years · 4 tracks per year' },
+    { value: 'medium', title: 'Mid Brawl', note: 'Random selection · at least 3 tracks per year' },
+    { value: 'full', title: 'Ultimate', note: 'Every song. Every year.' },
   ];
-  let fullCount = null;
+  let songs = null;
   try {
-    const response = await fetch(new URL(options[0].file, document.baseURI));
-    if (response.ok) { const data = await response.json(); fullCount = data.songs?.length ?? null; }
-  } catch { /* count will be announced as unavailable */ }
-  const selected = read('ssbu:length', 'full');
+    const response = await fetch(new URL(file, document.baseURI));
+    if (response.ok) { const data = await response.json(); songs = data.songs || null; }
+  } catch { /* song counts will be announced as unavailable */ }
+  const selected = read('ssbu:length', 'medium');
   for (const option of options) {
     const label = document.createElement('label');
     label.className = 'run-choice';
@@ -51,7 +72,11 @@ async function mount() {
     const title = document.createElement('span'); title.className = 'run-choice__title'; title.textContent = option.title;
     const note = document.createElement('span'); note.className = 'run-choice__note'; note.textContent = option.note;
     const count = document.createElement('span'); count.className = 'run-choice__count';
-    count.textContent = option.value === 'full' ? (fullCount === null ? 'Song count unavailable' : `${fullCount.toLocaleString()} songs`) : (fullCount === null ? 'Random selection' : `Random selection · up to ${Math.min(32, fullCount)} songs`);
+    const fullCount = songs?.length;
+    if (fullCount == null) count.textContent = 'Song count unavailable';
+    else if (option.value === 'full') count.textContent = `${fullCount.toLocaleString()} songs`;
+    else if (option.value === 'short') count.textContent = `Random selection · up to ${Math.min(32, fullCount)} songs`;
+    else count.textContent = `Random selection · ${midSongCount(songs).toLocaleString()} songs`;
     content.append(title, note, count); label.append(input, content); choices.append(label);
   }
   settings.append(choices);
