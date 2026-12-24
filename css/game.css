@@ -178,3 +178,35 @@
 }
 .year-skip { justify-self: center; grid-column: 1 / -1; }
 .year-audio-prompt { position: fixed; z-index: 5; left: 50%; bottom: 1rem; transform: translateX(-50%); }
+
+/* Desktop-first year battles: five compact cards with legible type and complete controls. */
+@media (min-width: 1301px) { .grid--year { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 981px) and (max-width: 1300px) { .grid--year { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 701px) and (max-width: 980px) { .grid--year { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.grid--year > .card { padding: clamp(.45rem, .7vw, .75rem); gap: .3rem; }
+.grid--year .card__artwork,
+.grid--year .card__artwork--placeholder { width: min(100%, 19vh, 200px); }
+.grid--year .card__title { font-size: clamp(1rem, 1.15vw, 1.25rem); line-height: 1.12; }
+.grid--year .card__artist { font-size: clamp(.86rem, .9vw, 1rem); line-height: 1.12; }
+.grid--year .card__meta { font-size: clamp(.78rem, .82vw, .92rem); line-height: 1.12; }
+.grid--year .card__actions .btn { min-height: 2.15rem; padding: .38rem .5rem; font-size: clamp(.78rem, .8vw, .9rem); line-height: 1.08; }
+.grid--year .card__actions { gap: .25rem; }
+.grid--year { scrollbar-color: var(--amber, #ffb347) rgba(94, 231, 240, .14); }
+.grid--year::-webkit-scrollbar-track { background: rgba(94, 231, 240, .12); border-radius: 8px; }
+.grid--year::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--amber, #ffb347), var(--cyan, #5ee7f0)); border-radius: 8px; }
+
+/* Year interstitial is a deliberate, full-arena beat (no card/song-swap animation). */
+#arena:has(.transition) { display: flex; align-items: stretch; justify-content: stretch; padding: 0; border-color: rgba(120,220,230,.4); background: radial-gradient(ellipse at 50% 42%, rgba(94,231,240,.12), transparent 48%), linear-gradient(145deg, rgba(8,18,25,.98), rgba(3,9,14,.98)); }
+.transition { position: relative; isolation: isolate; flex: 1; width: 100%; min-height: 100%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1rem, 3vh, 2rem); text-align: center; border: 1px solid rgba(94,231,240,.24); background: radial-gradient(circle at 50% 45%, rgba(255,179,71,.09), transparent 32%); animation: year-arrive .65s ease-out both; }
+.transition::before, .transition::after { content: ''; position: absolute; inset: 8% 12%; z-index: -1; border: 1px solid rgba(94,231,240,.2); clip-path: polygon(0 0, 23% 0, 23% 1px, 1px 1px, 1px 24%, 0 24%, 0 0, 100% 0, 100% 24%, calc(100% - 1px) 24%, calc(100% - 1px) 1px, 77% 1px, 77% 0); opacity: .72; }
+.transition::after { inset: 11% 15%; border-color: rgba(255,179,71,.2); opacity: .52; animation: year-frame 3s ease-in-out infinite alternate; }
+.transition .eyebrow { font-size: clamp(1rem, 1.5vw, 1.35rem); letter-spacing: .24em; color: var(--cyan, #5ee7f0); text-shadow: 0 0 14px rgba(94,231,240,.6); }
+.transition__title { margin: 0; font-family: 'Orbitron', sans-serif; font-size: clamp(6rem, 18vw, 15rem); line-height: .9; letter-spacing: .06em; color: var(--amber, #ffb347); text-shadow: 0 0 18px rgba(255,179,71,.8), 0 0 64px rgba(255,179,71,.38); animation: year-pulse 1.8s ease-in-out infinite alternate; }
+.transition .loader { position: relative; width: clamp(180px, 30vw, 420px); height: 3px; overflow: hidden; background: rgba(94,231,240,.2); box-shadow: 0 0 16px rgba(94,231,240,.18); }
+.transition .loader::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, var(--cyan, #5ee7f0), var(--amber, #ffb347), transparent); box-shadow: 0 0 18px rgba(94,231,240,.65); animation: year-scan 1.1s ease-in-out infinite; }
+@keyframes year-arrive { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+@keyframes year-pulse { from { text-shadow: 0 0 12px rgba(255,179,71,.55), 0 0 34px rgba(255,179,71,.2); } to { text-shadow: 0 0 24px rgba(255,179,71,.95), 0 0 76px rgba(255,179,71,.5); } }
+@keyframes year-frame { from { transform: scale(.98); opacity: .3; } to { transform: scale(1.02); opacity: .8; } }
+@keyframes year-scan { from { transform: translateX(-110%); } to { transform: translateX(320%); } }
+@media (max-width: 640px) { .grid--year { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid--year .card__artwork, .grid--year .card__artwork--placeholder { width: min(100%, 18vh, 170px); } .transition__title { font-size: clamp(4.5rem, 24vw, 8rem); } }
+@media (prefers-reduced-motion: reduce) { .transition, .transition::after, .transition__title, .transition .loader::after { animation: none !important; } }

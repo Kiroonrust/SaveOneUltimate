@@ -383,8 +383,8 @@ export function startGame({ songs, onFinish }) {
     const p = progress(game);
     setHud(`Battle ${p.label}`, p);
     showTransition(p.label, 'Next battle');
-    // Load this year's covers now (not all years at the start), but show the screen at least briefly.
-    await Promise.all([preloadCovers(b.contenders), wait(900)]);
+    // Load this year's covers during a visible interstitial; reveal starts only after both gates.
+    await Promise.all([preloadCovers(b.contenders, 8000), wait(2800)]);
     if (my !== token) return;
     renderYearCards(b, my);
   }
