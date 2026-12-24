@@ -25,6 +25,10 @@ export function midSongCount(songs) {
 
 // A random, year-balanced run. The three-per-year floor wins when it exceeds the target.
 export function applyLength(songs, mode = read('ssbu:length', 'medium')) {
+  if (mode === 'decade') {
+    const decade = read('ssbu:decade', '2000');
+    return songs.filter((song) => { const year = Number(song.year); return Number.isFinite(year) && Math.floor(year / 10) * 10 === Number(decade); });
+  }
   if (mode === 'full') return songs;
   const years = songsByYear(songs);
   if (mode === 'medium') {
@@ -55,6 +59,7 @@ async function mount() {
     { value: 'short', title: 'Short Brawl', note: 'Up to 8 years · 4 tracks per year' },
     { value: 'medium', title: 'Mid Brawl', note: 'Random selection · at least 3 tracks per year' },
     { value: 'full', title: 'Ultimate', note: 'Every song. Every year.' },
+    { value: 'decade', title: 'Decade', note: 'One decade · year battles into a final bracket' },
   ];
   let songs = null;
   try {
@@ -62,12 +67,19 @@ async function mount() {
     if (response.ok) { const data = await response.json(); songs = data.songs || null; }
   } catch { /* song counts will be announced as unavailable */ }
   const selected = read('ssbu:length', 'medium');
+  const decadeGroups = new Map();
+  for (const song of songs || []) { const year = Number(song.year); if (!Number.isFinite(year)) continue; const decade = Math.floor(year / 10) * 10; decadeGroups.set(decade, (decadeGroups.get(decade) || 0) + 1); }
+  const decadePicker = document.createElement('div'); decadePicker.className = 'decade-picker'; decadePicker.setAttribute('aria-label', 'Choose a decade');
+  const decadeLabel = document.createElement('p'); decadeLabel.className = 'run-settings__intro'; decadeLabel.textContent = 'Choose a decade:'; decadePicker.append(decadeLabel);
+  const savedDecade = Number(read('ssbu:decade', decadeGroups.has(2000) ? '2000' : [...decadeGroups.keys()].sort((a,b)=>a-b)[0] || '2000'));
+  for (const [decade, count] of [...decadeGroups.entries()].sort((a,b)=>a[0]-b[0])) { const chip = document.createElement('label'); chip.className='decade-chip'; const input=document.createElement('input'); input.type='radio'; input.name='run-decade'; input.value=String(decade); input.checked=decade===savedDecade; input.addEventListener('change',()=>write('ssbu:decade',String(decade))); const text=document.createElement('span'); text.textContent=`${decade}s · ${count} songs`; chip.append(input,text); decadePicker.append(chip); }
+  decadePicker.hidden = selected !== 'decade';
   for (const option of options) {
     const label = document.createElement('label');
     label.className = 'run-choice';
     const input = document.createElement('input');
     input.type = 'radio'; input.name = 'run-length'; input.value = option.value; input.checked = selected === option.value;
-    input.addEventListener('change', () => write('ssbu:length', option.value));
+    input.addEventListener('change', () => { write('ssbu:length', option.value); decadePicker.hidden = option.value !== 'decade'; });
     const content = document.createElement('span'); content.className = 'run-choice__content';
     const title = document.createElement('span'); title.className = 'run-choice__title'; title.textContent = option.title;
     const note = document.createElement('span'); note.className = 'run-choice__note'; note.textContent = option.note;
@@ -75,11 +87,12 @@ async function mount() {
     const fullCount = songs?.length;
     if (fullCount == null) count.textContent = 'Song count unavailable';
     else if (option.value === 'full') count.textContent = `${fullCount.toLocaleString()} songs`;
+    else if (option.value === 'decade') count.textContent = `${decadeGroups.size} decades available`;
     else if (option.value === 'short') count.textContent = `Random selection · up to ${Math.min(32, fullCount)} songs`;
     else count.textContent = `Random selection · ${midSongCount(songs).toLocaleString()} songs`;
     content.append(title, note, count); label.append(input, content); choices.append(label);
   }
-  settings.append(choices);
+  settings.append(choices, decadePicker);
   menu.after(settings);
 }
 
