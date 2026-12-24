@@ -1,6 +1,5 @@
 // Pure game logic: one favourite per year, then a shuffled single-elimination bracket.
 import { applyLength } from '../data/mode.js';
-const TEST_SONG_IDS = new Set(['foo-fighters-foo-fighters','radiohead-the-bends','foo-fighters-colour-and-the-shape','radiohead-ok-computer','beach-house-teen-dream','massive-attack-heligoland','foo-fighters-wasting-light','nicolas-jaar-space-is-only-noise']);
 function shuffle(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -9,10 +8,8 @@ function shuffle(items) {
   }
   return result;
 }
-export function createGame(songs) {
-  // The fixed eight-song test fixture bypasses the selected run length.
-  const testRun = songs.length === TEST_SONG_IDS.size && songs.every((song) => TEST_SONG_IDS.has(song.id));
-  const runSongs = testRun ? songs : applyLength(songs);
+export function createGame(songs, { applyRunLength = true } = {}) {
+  const runSongs = applyRunLength ? applyLength(songs) : songs;
   const byYear = new Map();
   for (const song of runSongs) { const year = song.year || 'Unknown'; if (!byYear.has(year)) byYear.set(year, []); byYear.get(year).push(song); }
   const battles = [], survivors = [];
