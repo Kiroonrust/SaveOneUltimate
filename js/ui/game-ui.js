@@ -136,8 +136,9 @@ function card(song, mode, onChoose, onSwap) {
   return c;
 }
 
-export function startGame({ songs, onFinish }) {
+export function startGame({ songs, onFinish, testRun = false }) {
   const game = createGame(songs);
+  game.testRun = Boolean(testRun);
   const arena = document.getElementById('arena');
   const round = document.getElementById('hud-round');
   const bar = document.getElementById('hud-bar');
@@ -155,7 +156,7 @@ export function startGame({ songs, onFinish }) {
   }
 
   function setHud(label, p) {
-    round.textContent = label;
+    round.textContent = `${testRun ? 'TEST RUN · ' : ''}${label}`;
     bar.style.width = `${Math.round(((p.step - 1) / Math.max(p.total, 1)) * 100)}%`;
     count.textContent = `${p.step} / ${p.total}`;
   }
