@@ -1,5 +1,5 @@
 // Playlist and length choices on the main screen.
-const DEFAULT_PLAYLIST = 'data/songs.json';
+const DEFAULT_PLAYLIST = 'data/curated.json';
 const TARGET_SONGS = 128;
 const SONGS_PER_YEAR = 3;
 const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
