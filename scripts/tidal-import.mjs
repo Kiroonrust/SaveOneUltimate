@@ -172,6 +172,7 @@ for (const [i, t] of picked.entries()) {
   songs.push({ id: `tidal-${t.id}`, title: t.title, artist: t.artist, album: clean(t.album), year: year || t.tidalYear, ...media });
   if ((i + 1) % 10 === 0) console.log(`${i + 1}/${picked.length}`);
 }
+songs.sort((a, b) => (Number(a.year) || Number.MAX_SAFE_INTEGER) - (Number(b.year) || Number.MAX_SAFE_INTEGER) || String(a.artist || '').localeCompare(String(b.artist || ''), undefined, { sensitivity: 'base' }) || String(a.title || '').localeCompare(String(b.title || ''), undefined, { sensitivity: 'base' }));
 fs.writeFileSync(OUT, JSON.stringify({ songs }, null, 2));
 fs.writeFileSync(REPORT, report.join('\n'));
 console.log(`Wrote ${songs.length} songs to data/friend.json. Check scripts/import-report.txt.`);

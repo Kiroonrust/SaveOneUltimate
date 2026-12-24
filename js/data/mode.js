@@ -3,7 +3,7 @@ const PLAYLISTS = { hand: 'data/songs.json', tidal: 'data/friend.json' };
 const read = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
 const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
 
-export const playlistUrl = () => PLAYLISTS[read('ssbu:playlist', 'hand')] || PLAYLISTS.hand;
+export const playlistUrl = () => PLAYLISTS.tidal;
 
 function shuffle(items) {
   const a = [...items];
@@ -22,35 +22,40 @@ export function applyLength(songs) {
   return groups.slice(0, 8).flatMap((g) => shuffle(g).slice(0, 4));
 }
 
-function select(label, key, fallback, options, onChange) {
-  const wrap = document.createElement('label');
-  wrap.className = 'hint';
-  wrap.textContent = `${label} `;
-  const s = document.createElement('select');
-  s.className = 'btn';
-  options.forEach(([value, text]) => s.add(new Option(text, value)));
-  s.value = read(key, fallback);
-  s.onchange = () => { write(key, s.value); onChange?.(); };
-  wrap.append(s);
-  return wrap;
-}
-
 async function mount() {
   const menu = document.querySelector('#screen-start .menu');
   if (!menu) return;
-  // The friend list is only offered once data/friend.json has been published.
-  const hasFriend = await fetch(PLAYLISTS.tidal, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
-  if (!hasFriend) write('ssbu:playlist', 'hand');
-  const lists = [['hand', 'Hand-picked']];
-  if (hasFriend) lists.push(['tidal', "Friend's Tidal"]);
-  menu.after(
-    // Reload so the newly chosen list is loaded.
-    select('Playlist', 'ssbu:playlist', 'hand', lists, () => location.reload()),
-    select('Length', 'ssbu:length', 'full', [['full', 'Ultimate (all songs)'], ['short', 'Short (random, up to 32)']]),
-  );
-  // The 8-song test run uses fixed songs from the hand-picked list.
-  const test = document.getElementById('btn-test-run');
-  if (test) test.hidden = playlistUrl() !== PLAYLISTS.hand;
+  const settings = document.createElement('fieldset');
+  settings.className = 'run-settings';
+  settings.innerHTML = '<legend>Choose your run</legend><p class="run-settings__intro">Pick the size of your soundtrack battle.</p>';
+  const choices = document.createElement('div');
+  choices.className = 'run-settings__choices';
+  const activePlaylist = read('ssbu:playlist', 'tidal');
+  const options = [
+    { value: 'full', title: 'Ultimate', note: 'Every song. Every year.', file: PLAYLISTS[activePlaylist] || PLAYLISTS.tidal },
+    { value: 'short', title: 'Short Brawl', note: 'Up to 8 years · 4 tracks per year', file: PLAYLISTS[activePlaylist] || PLAYLISTS.tidal },
+  ];
+  let fullCount = null;
+  try {
+    const response = await fetch(new URL(options[0].file, document.baseURI));
+    if (response.ok) { const data = await response.json(); fullCount = data.songs?.length ?? null; }
+  } catch { /* count will be announced as unavailable */ }
+  const selected = read('ssbu:length', 'full');
+  for (const option of options) {
+    const label = document.createElement('label');
+    label.className = 'run-choice';
+    const input = document.createElement('input');
+    input.type = 'radio'; input.name = 'run-length'; input.value = option.value; input.checked = selected === option.value;
+    input.addEventListener('change', () => write('ssbu:length', option.value));
+    const content = document.createElement('span'); content.className = 'run-choice__content';
+    const title = document.createElement('span'); title.className = 'run-choice__title'; title.textContent = option.title;
+    const note = document.createElement('span'); note.className = 'run-choice__note'; note.textContent = option.note;
+    const count = document.createElement('span'); count.className = 'run-choice__count';
+    count.textContent = option.value === 'full' ? (fullCount === null ? 'Song count unavailable' : `${fullCount.toLocaleString()} songs`) : (fullCount === null ? 'Random selection' : `Random selection · up to ${Math.min(32, fullCount)} songs`);
+    content.append(title, note, count); label.append(input, content); choices.append(label);
+  }
+  settings.append(choices);
+  menu.after(settings);
 }
 
 if (typeof document !== 'undefined') mount();

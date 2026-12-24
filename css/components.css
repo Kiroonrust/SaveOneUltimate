@@ -111,3 +111,23 @@
 }
 .dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
 .dialog h2 { margin-top: 0; font-family: var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+
+/* Battle-size chooser: warm arena scorecards, with native radio semantics. */
+.run-settings {
+  width: min(42rem, 100%); margin: 0; padding: 1.1rem; border: 1px solid rgba(255,179,71,.42);
+  background: linear-gradient(145deg, rgba(17,31,34,.92), rgba(7,15,19,.82));
+  box-shadow: 0 14px 40px rgba(0,0,0,.28), inset 0 0 26px rgba(255,179,71,.035); text-align: left;
+}
+.run-settings legend { padding: 0 .65rem; color: var(--amber); font: 700 .82rem var(--font-display); letter-spacing: .16em; text-transform: uppercase; }
+.run-settings__intro { margin: 0 0 .8rem; color: var(--ink-dim); font-size: .95rem; }
+.run-settings__choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.run-choice { position: relative; display: block; cursor: pointer; }
+.run-choice input { position: absolute; top: .85rem; left: .85rem; width: 1.1rem; height: 1.1rem; accent-color: var(--amber); }
+.run-choice__content { display: flex; min-height: 8rem; flex-direction: column; justify-content: center; gap: .32rem; padding: .85rem .8rem .85rem 2.45rem; border: 1px solid rgba(120,220,230,.25); background: rgba(5,12,16,.72); transition: border-color .18s, background .18s, transform .18s; }
+.run-choice:hover .run-choice__content { transform: translateY(-2px); border-color: var(--cyan); }
+.run-choice input:checked + .run-choice__content { border-color: var(--amber); background: linear-gradient(120deg,rgba(255,179,71,.12),rgba(5,12,16,.78)); box-shadow: inset 3px 0 var(--amber); }
+.run-choice input:focus-visible + .run-choice__content { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.run-choice__title { color: var(--ink); font: 700 1.02rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.run-choice__note { color: var(--ink-dim); line-height: 1.2; }
+.run-choice__count { margin-top: .2rem; color: var(--amber); font-size: .88rem; font-weight: 700; }
+@media (max-width: 520px) { .run-settings { padding: .8rem; } .run-settings__choices { grid-template-columns: 1fr; } .run-choice__content { min-height: 6.4rem; } }
