@@ -23,7 +23,7 @@ function imageCard(r){
   Promise.all([imageFor(championSong),...entries.slice(1).map(imageFor)]).then(([hero,...others])=>{
     x.fillStyle='#071016';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#ffb347';x.lineWidth=5;x.strokeRect(24,24,1152,852);
     x.fillStyle='#ffb347';x.font='bold 30px sans-serif';x.fillText('SUPER SMASH SONGS BRAWL ULTIMATE',62,78);
-    x.fillStyle='#5ee7f0';x.font='bold 22px sans-serif';x.fillText('PLAYER',62,119);x.fillStyle='#fff';x.font='bold 28px sans-serif';fitText(r.playerName||'Player',x,160,1070,34);
+    x.fillStyle='#5ee7f0';x.font='bold 22px sans-serif';x.fillText('PLAYER',62,119);x.fillStyle='#fff';fitText(r.playerName||'Player',x,62,160,1070,34);
     x.fillStyle='#ffb347';x.font='bold 22px sans-serif';x.fillText('ULTIMATE CHAMPION',62,208);
     if(hero)drawCover(x,hero,62,230,190);else drawPlaceholder(x,62,230,190);
     x.fillStyle='#fff';x.font='bold 38px sans-serif';drawWrapped(x,championSong.title||'Champion',280,278,830,42,2);
