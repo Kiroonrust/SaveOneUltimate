@@ -1,15 +1,17 @@
 import { validateSongs } from './validate.js';
 import { resolveSongs, getSwaps } from './itunes.js';
+import { playlistUrl } from './mode.js';
 
 // Resolve relative to the page (works on GitHub Pages sub-paths, never file:///).
 function toUrl(path) {
   return new URL(path, document.baseURI).href;
 }
 
-// Loads data/songs.json, validates it, then resolves previews and covers from iTunes.
+// Loads the chosen song list, validates it, then resolves previews and covers from iTunes.
+// Songs already resolved by the Tidal import script are used as they are.
 // Songs with no iTunes preview are kept (flagged noPreview) so a YouTube link can be offered.
 // Swaps chosen earlier by the player (another track from the same album) are re-applied.
-export async function loadPlaylist({ url = 'data/songs.json', onProgress } = {}) {
+export async function loadPlaylist({ url = playlistUrl(), onProgress } = {}) {
   const target = toUrl(url);
   if (location.protocol === 'file:') {
     throw new Error('Open this page through a web server (or GitHub Pages), not by double-clicking the file.');
@@ -19,18 +21,19 @@ export async function loadPlaylist({ url = 'data/songs.json', onProgress } = {})
   const data = await res.json();
 
   const report = validateSongs(data);
-  report.warnings.forEach((w) => console.warn('[songs.json]', w));
+  report.warnings.forEach((w) => console.warn('[songs]', w));
   if (!report.ok) {
-    report.errors.forEach((e) => console.error('[songs.json]', e));
-    throw new Error('songs.json is invalid:\n' + report.errors.join('\n'));
+    report.errors.forEach((e) => console.error('[songs]', e));
+    throw new Error('The song list is invalid:\n' + report.errors.join('\n'));
   }
 
-  const { songs, missing } = await resolveSongs(data.songs, { onProgress });
+  const ready = data.songs.filter((s) => s.previewUrl || s.noPreview);
+  const { songs, missing } = await resolveSongs(data.songs.filter((s) => !s.previewUrl && !s.noPreview), { onProgress });
   missing.forEach((m) => console.warn(`[iTunes] ${m.song.id}: ${m.reason}`));
 
   // Keep unresolved songs, playable through a YouTube link instead of a preview.
   const fallback = missing.map((m) => ({ ...m.song, noPreview: true }));
-  const all = [...songs, ...fallback];
+  const all = [...ready, ...songs, ...fallback];
 
   // Re-apply the player's saved swaps (same album, different track).
   const swaps = getSwaps();
