@@ -201,16 +201,6 @@
       "albumId": 1440798820
     },
     {
-      "id": "tidal-113792119",
-      "title": "Love To Love You Baby",
-      "artist": "Donna Summer",
-      "album": "Love To Love You Baby",
-      "year": 1975,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/e9/2a/30e92a15-050d-b3b2-3a26-fd02466c6de6/mzaf_6133921904415988816.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/16/56/89/16568924-8f4a-0893-e282-f57fa413c44a/00602567831310.rgb.jpg/600x600bb.jpg",
-      "albumId": 1423290574
-    },
-    {
       "id": "tidal-3131351",
       "title": "Radioactivity (2009 Remaster)",
       "artist": "Kraftwerk",
@@ -219,16 +209,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/3b/79/0a3b792e-609f-0357-6ffc-3e34faafdd81/mzaf_3851308600506418119.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/60/c2/96/60c2962c-fc49-bbd9-153b-b6e8de41eb41/5099996601952.jpg/600x600bb.jpg",
       "albumId": 700049905
-    },
-    {
-      "id": "tidal-35986171",
-      "title": "T.N.T.",
-      "artist": "AC/DC",
-      "album": "High Voltage",
-      "year": 1975,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/06/89/450689e7-c41a-6077-aaa2-70ecc80ba7d6/mzaf_11685623573551796541.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/2d/a8/b5/2da8b582-64aa-d25f-2cdf-ad63a3e04920/dj.jnlhrcpf.jpg/600x600bb.jpg",
-      "albumId": 574124734
     },
     {
       "id": "tidal-55391801",
@@ -400,11 +380,11 @@
     },
     {
       "id": "tidal-128446",
-      "title": "The Man with the Child in His Eyes",
+      "title": "Wuthering Heights",
       "artist": "Kate Bush",
       "album": "The Kick Inside",
       "year": 1978,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/80/8e/67808ea3-6941-d9bc-81f0-f52f3f151a31/mzaf_537709673761138498.plus.aac.p.m4a",
+      "previewUrl": "",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c4/64/67/c46467fc-099e-a2f0-d165-f684c12d7cf8/cover.jpg/600x600bb.jpg",
       "albumId": 1675560513
     },
@@ -449,28 +429,8 @@
       "albumId": 1065975633
     },
     {
-      "id": "tidal-35986116",
-      "title": "Highway to Hell",
-      "artist": "AC/DC",
-      "album": "Highway to Hell",
-      "year": 1979,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/54/a9/d054a909-fe00-757a-b5fb-3760ea7cdf13/mzaf_15087080229874880055.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b9/c8/ef/b9c8ef42-bbc9-64df-11f8-717571f6730f/886443673458.jpg/600x600bb.jpg",
-      "albumId": 574043989
-    },
-    {
-      "id": "tidal-107690654",
-      "title": "Message In A Bottle",
-      "artist": "The Police",
-      "album": "Reggatta De Blanc",
-      "year": 1979,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/6f/6f/eb6f6f7b-9e96-b42b-01ff-1c9d85fa2260/mzaf_12652539612063264492.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/74/2a/da/742ada22-9a00-1620-b72e-6667745b010a/16UMGIM60881.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440744161
-    },
-    {
       "id": "tidal-1653030",
-      "title": "She's Lost Control (2007 Remaster)",
+      "title": "She's Lost Control",
       "artist": "Joy Division",
       "album": "Unknown Pleasures",
       "year": 1979,
@@ -547,16 +507,6 @@
       "albumId": 1443923018
     },
     {
-      "id": "tidal-35986105",
-      "title": "Hells Bells",
-      "artist": "AC/DC",
-      "album": "Back In Black",
-      "year": 1980,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/c3/2f/4ac32f48-a005-9e46-5052-399f9d94975b/mzaf_13248563403692727275.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/14/58/1e145814-281a-58e0-3ab1-145f5d1af421/886443673441.jpg/600x600bb.jpg",
-      "albumId": 574050396
-    },
-    {
       "id": "tidal-1653049",
       "title": "Isolation (2007 Remaster)",
       "artist": "Joy Division",
@@ -567,16 +517,6 @@
       "albumId": 266610001
     },
     {
-      "id": "tidal-146861398",
-      "title": "Love Will Tear Us Apart (2020 Remaster)",
-      "artist": "Joy Division",
-      "album": "Love Will Tear Us Apart",
-      "year": 1980,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/b5/30/62b530b1-427b-4dc0-6437-586d00ab6cbe/mzaf_13550148425174636226.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/e5/dc/71/mzi.vibihukg.tif/600x600bb.jpg",
-      "albumId": 313274619
-    },
-    {
       "id": "tidal-299143",
       "title": "The Great Curve (2005 Remaster)",
       "artist": "Talking Heads",
@@ -585,6 +525,16 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/f4/70/26f4703b-bee4-7d82-559c-ddd21e90b409/mzaf_3661346697664886867.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/87/5f/5b/mzi.zzquknhm.jpg/600x600bb.jpg",
       "albumId": 300948043
+    },
+        {
+      "id": "tidal-143445370",
+      "title": "Ashes To Ashes",
+      "artist": "David Bowie",
+      "album": "Scary Monsters",
+      "year": 2018,
+      "previewUrl": "",
+      "cover": "",
+      "albumId": 1347896167
     },
     {
       "id": "tidal-92239140",
@@ -613,16 +563,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2e/be/59/2ebe5939-49e3-966f-370b-8145428a4a36/mzaf_1633696990663487436.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ab/9f/71/ab9f7128-fac2-d3b0-cbdf-7af85e6de8ca/607618927165.png/600x600bb.jpg",
       "albumId": 1501618269
-    },
-    {
-      "id": "tidal-3044242",
-      "title": "Ice Age (2007 Remaster)",
-      "artist": "Joy Division",
-      "album": "Still",
-      "year": 1981,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/dc/73/c7dc738c-4a5f-753d-6614-7c5d783e1c14/mzaf_17755494663758224947.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/9a/aa/19/9aaa1957-49f3-5901-4628-093dc3aeddb1/dj.bctbjisc.jpg/600x600bb.jpg",
-      "albumId": 275968300
     },
     {
       "id": "tidal-2579875",
@@ -1135,16 +1075,6 @@
       "albumId": 996111401
     },
     {
-      "id": "tidal-73398656",
-      "title": "Zobi la mouche",
-      "artist": "Les Négresses Vertes",
-      "album": "Mlah",
-      "year": 1988,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/1b/df/931bdfe5-1106-29ec-9ab1-628d28969678/mzaf_17294704146186598106.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/12/4f/0a/124f0a38-0410-93e0-c742-1045d06efaa7/5060421569659_cover.jpg/600x600bb.jpg",
-      "albumId": 1231281668
-    },
-    {
       "id": "tidal-4076828",
       "title": "Falling",
       "artist": "Julee Cruise",
@@ -1165,14 +1095,6 @@
       "albumId": 1442951646
     },
     {
-      "id": "tidal-32781318",
-      "title": "Frogs",
-      "artist": "Alice In Chains",
-      "album": "Alice In Chains",
-      "year": 1989,
-      "noPreview": true
-    },
-    {
       "id": "tidal-5140778",
       "title": "I Wanna Be Adored",
       "artist": "The Stone Roses",
@@ -1191,16 +1113,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/d3/c6/93d3c688-be91-5f6d-d9d6-88c2377b6039/mzaf_1964262492602114172.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/12/ca/1512ca4a-3f9e-c5e5-2d7f-f342083cdf35/093624816959.jpg/600x600bb.jpg",
       "albumId": 6786871635
-    },
-    {
-      "id": "tidal-44021918",
-      "title": "La gourmandise",
-      "artist": "La Compagnie Créole",
-      "album": "Cayenne Carnaval",
-      "year": 1989,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/48/d6/2d/48d62dd0-ca6e-a611-72e4-903932d661b8/mzaf_14925886351453691069.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/67/27/79/6727792b-bd6e-7e09-2316-5fed3c8e2ff2/5060107729902_cover.jpg/600x600bb.jpg",
-      "albumId": 449760831
     },
     {
       "id": "tidal-147954",
@@ -2865,6 +2777,16 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/88/a1/3a88a1c5-f59f-7522-9745-5ed65be588ad/mzaf_3705909850501261769.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/49/d4/47/49d447c8-7521-59d5-1e2c-3bd69b6f84da/077779850754.jpg/600x600bb.jpg",
       "albumId": 697280344
+    },
+    {
+      "id": "",
+      "title": "Sleep",
+      "artist": "Godspeed You! Black Emperor",
+      "album": " Lift Your Skinny Fists Like Antennas To Heaven",
+      "year": 2000,
+      "previewUrl": "",
+      "cover": "",
+      "albumId": 1347896167
     },
     {
       "id": "tidal-3038601",
@@ -9287,26 +9209,6 @@
       "albumId": 997913392
     },
     {
-      "id": "tidal-47223090",
-      "title": "Special Affair",
-      "artist": "The Internet",
-      "album": "Ego Death",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/4f/7c/104f7c2a-050e-e40d-5917-cb4d45a3a1d0/mzaf_11586936311690566333.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/de/b9/38/deb93827-926d-51a5-f7ad-00c89e4b7273/886445377088.jpg/600x600bb.jpg",
-      "albumId": 1015018428
-    },
-    {
-      "id": "tidal-54584838",
-      "title": "Stay and Play",
-      "artist": "PV Nova",
-      "album": "Rock macabre - EP",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c9/66/aa/c966aacf-39c9-c14f-61dd-60bf8c2078a5/mzaf_17386171176234932833.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/c4/9f/da/c49fda5a-2e50-82d4-93bc-ded464592300/3663729003126_cover.jpg/600x600bb.jpg",
-      "albumId": 1062519072
-    },
-    {
       "id": "tidal-457547332",
       "title": "Stranger",
       "artist": "Anna von Hausswolff",
@@ -9335,90 +9237,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/72/3b/01723b03-75ef-bc59-da6b-190d6e4baa89/mzaf_7250698682940763083.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e1/c5/75/e1c575d5-a629-7607-8a5e-ebda6759d150/14UMGIM13407.rgb.jpg/600x600bb.jpg",
       "albumId": 1440857010
-    },
-    {
-      "id": "tidal-79168535",
-      "title": "Techno toujours pareil",
-      "artist": "Salut C'est Cool",
-      "album": "Sur le thème des grandes découvertes",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/ed/51/bfed51df-029a-d077-79e5-200a2adccc54/mzaf_9248347949901623842.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/66/53/84/66538438-cc60-d45c-9fda-a596afecbc0f/00602547410580.rgb.jpg/600x600bb.jpg",
-      "albumId": 1443123816
-    },
-    {
-      "id": "tidal-189751946",
-      "title": "The End",
-      "artist": "Monolink",
-      "album": "The End",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/a0/51/b0a05196-26c1-e387-5a89-2ec4b27ea9e3/mzaf_12863790919756061110.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a6/c0/9b/a6c09bad-1552-45eb-c673-72a1dbff503e/cover_4064832636185.jpg/600x600bb.jpg",
-      "albumId": 1574892808
-    },
-    {
-      "id": "tidal-44737003",
-      "title": "The Rise & the Fall of the Donkey Dog",
-      "artist": "Laurent Garnier",
-      "album": "La Home Box",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/29/71/60/297160ce-d1e3-1662-4cb9-acd8cd12b890/mzaf_14696232943097309711.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/6d/05/e3/6d05e375-9ebc-2999-ccb9-5e9a7966e0c9/cover.jpg/600x600bb.jpg",
-      "albumId": 986722726
-    },
-    {
-      "id": "tidal-54771750",
-      "title": "Third Quarter Strom",
-      "artist": "Archive",
-      "album": "Unrestricted",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-281200672",
-      "title": "Ugly Cherries",
-      "artist": "PWR BTTM",
-      "album": "Ugly Cherries",
-      "year": 2015,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/e4/8c/d6e48ced-f115-d64a-00f4-e770c43aaea0/mzaf_178585340058670579.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/46/ad/89/46ad8967-cf71-b4a8-39df-19edb490c378/5060366783622_cover.jpg/600x600bb.jpg",
-      "albumId": 1677196182
-    },
-    {
-      "id": "tidal-54611172",
-      "title": "Waiting For A Surprise",
-      "artist": "Red Axes",
-      "album": "Waiting For A Surprise",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-194340565",
-      "title": "You",
-      "artist": "Etienne de Crécy",
-      "album": "Super Discount 3",
-      "year": 2015,
-      "noPreview": true
-    },
-    {
-      "id": "tidal-60712708",
-      "title": "7",
-      "artist": "Catfish and the Bottlemen",
-      "album": "The Ride",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/3d/74/fe3d74b4-5303-5927-55bd-2e3d32a06e50/mzaf_10491441278518965443.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/8f/8b/3c/8f8b3c0c-9f1b-fa17-c70c-48b2b3f4c8d2/00602547814623.rgb.jpg/600x600bb.jpg",
-      "albumId": 1440830496
-    },
-    {
-      "id": "tidal-65641075",
-      "title": "A Thousand Thoughts",
-      "artist": "Archive",
-      "album": "The False Foundation",
-      "year": 2016,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/35/08/fd/3508fdd1-eecd-c8c0-5136-9879e95354b1/mzaf_15987073180182346253.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music20/v4/00/92/b7/0092b7aa-0a64-512e-8cea-be3c07f44623/cover.jpg/600x600bb.jpg",
-      "albumId": 1124427139
     },
     {
       "id": "tidal-329471162",
@@ -10851,14 +10669,6 @@
       "albumId": 1224584335
     },
     {
-      "id": "tidal-444611836",
-      "title": "Drôle de question",
-      "artist": "Roméo Elvis",
-      "album": "Morale 2",
-      "year": 2017,
-      "noPreview": true
-    },
-    {
       "id": "tidal-81360136",
       "title": "DX7",
       "artist": "Dabeull",
@@ -11685,14 +11495,6 @@
       "albumId": 1492386136
     },
     {
-      "id": "tidal-94339646",
-      "title": "300 (Henri) - Colors Session",
-      "artist": "Roméo Elvis",
-      "album": "300 (Henri) - Colors Session (Roméo Elvis x Le Motel)",
-      "year": 2018,
-      "noPreview": true
-    },
-    {
       "id": "tidal-86914370",
       "title": "300000003",
       "artist": "999999999",
@@ -11711,16 +11513,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/e0/c1/5b/e0c15b27-5fa1-247f-a47e-8ab82b060171/mzaf_3761299139239042130.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/64/12/d7/6412d70f-caf3-f697-faca-e417c42a6d07/5055869558624.jpg/600x600bb.jpg",
       "albumId": 1368765548
-    },
-    {
-      "id": "tidal-143445370",
-      "title": "Ashes To Ashes ",
-      "artist": "David Bowie",
-      "album": "Leto",
-      "year": 2018,
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/e9/c7/cee9c775-96fc-4063-b999-d4f9a3631d54/mzaf_9198607778014967326.plus.aac.p.m4a",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/71/fe/14/71fe14df-5d77-9d69-2968-c38b6bfa82a4/190295842598.jpg/600x600bb.jpg",
-      "albumId": 1347896167
     },
     {
       "id": "tidal-95700912",
@@ -19325,14 +19117,6 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/5a/7a/da5a7a38-8fb7-ba2c-ea58-fb85d2966a29/mzaf_14053402976969920968.plus.aac.p.m4a",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/70/06/23700615-1f72-a4cb-146c-b40b47e8152e/191404145081.png/600x600bb.jpg",
       "albumId": 1755430264
-    },
-    {
-      "id": "tidal-386755355",
-      "title": "Talk talk featuring troye sivan",
-      "artist": "Charli xcx",
-      "album": "Talk talk featuring troye sivan",
-      "year": 2024,
-      "noPreview": true
     },
     {
       "id": "tidal-337882758",
